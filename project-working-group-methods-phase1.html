@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>横断プロジェクト・ワーキング向け手法選定ガイド（フェーズ1）</title>
+  <link rel="stylesheet" href="./assets/common.css">
+  <script src="./assets/common.js" defer></script>
   <style>
     :root {
       --bg: #f3f6fb;
@@ -235,8 +237,428 @@
       font-size: 14px;
     }
 
+    .section-header {
+      display: grid;
+      gap: 10px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    .section-header__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(219, 234, 254, 0.88);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .question-grid,
+    .metric-grid,
+    .summary-grid,
+    .repeater-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .question-grid,
+    .summary-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .metric-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-bottom: 18px;
+    }
+
+    .repeater-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 22px;
+    }
+
+    .question-card,
+    .metric-card,
+    .summary-card,
+    .repeater-column,
+    .method-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .question-card,
+    .summary-card,
+    .repeater-column,
+    .method-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.96));
+    }
+
+    .question-card {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+    }
+
+    .question-card__index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .interactive-input,
+    .interactive-select,
+    .interactive-textarea {
+      width: 100%;
+      border: 1px solid rgba(191, 219, 254, 0.98);
+      border-radius: 16px;
+      background: rgba(248, 250, 252, 0.96);
+      color: var(--text);
+      font: inherit;
+      transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+    }
+
+    .interactive-input,
+    .interactive-select {
+      min-height: 48px;
+      padding: 0 14px;
+    }
+
+    .interactive-textarea {
+      min-height: 112px;
+      padding: 14px;
+      resize: vertical;
+    }
+
+    .interactive-input:focus-visible,
+    .interactive-select:focus-visible,
+    .interactive-textarea:focus-visible {
+      outline: none;
+      border-color: rgba(29, 78, 216, 0.56);
+      box-shadow: 0 0 0 4px rgba(191, 219, 254, 0.7);
+    }
+
+    .metric-card {
+      padding: 18px;
+      background: linear-gradient(135deg, rgba(239, 246, 255, 0.9), rgba(255, 255, 255, 0.98));
+    }
+
+    .metric-card__label {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .metric-card strong {
+      display: block;
+      margin: 8px 0 6px;
+      font-size: clamp(28px, 4vw, 36px);
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .metric-card p {
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filter-field,
+    .field-stack {
+      display: grid;
+      gap: 8px;
+    }
+
+    .filter-field {
+      flex: 1 1 280px;
+    }
+
+    .method-grid,
+    .repeater-list,
+    .checklist {
+      display: grid;
+      gap: 16px;
+    }
+
+    .method-grid {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .method-card {
+      display: grid;
+      gap: 14px;
+      padding: 18px;
+    }
+
+    .method-card.is-adopt {
+      border-color: rgba(4, 120, 87, 0.35);
+    }
+
+    .method-card.is-hold {
+      border-color: rgba(180, 83, 9, 0.4);
+    }
+
+    .method-card.is-reject {
+      border-color: rgba(107, 114, 128, 0.4);
+    }
+
+    .method-card__top,
+    .method-card__meta,
+    .method-card__meta-line,
+    .repeater-column__header,
+    .repeater-item__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .method-card__meta {
+      justify-content: flex-start;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .method-tag,
+    .decision-pill,
+    .quick-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .method-tag {
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+    }
+
+    .method-tag--ghost {
+      background: #f8fafc;
+      color: #475569;
+      border-color: #dbe3ee;
+    }
+
+    .decision-pill--unset {
+      background: #eff6ff;
+      color: #1e40af;
+    }
+
+    .decision-pill--adopt {
+      background: var(--good-soft);
+      color: var(--good);
+    }
+
+    .decision-pill--hold {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .decision-pill--reject {
+      background: var(--low-soft);
+      color: var(--low);
+    }
+
+    .method-card__summary,
+    .method-card__meta-line,
+    .repeater-column > p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .method-card__hint {
+      display: grid;
+      gap: 6px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .method-card__hint strong {
+      color: var(--text);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .method-card__fields,
+    .repeater-item {
+      display: grid;
+      gap: 12px;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-chip {
+      border: 1px solid rgba(29, 78, 216, 0.2);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--accent);
+      cursor: pointer;
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+
+    .quick-chip:hover,
+    .quick-chip:focus-visible {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 16px rgba(29, 78, 216, 0.1);
+      outline: none;
+    }
+
+    .summary-card {
+      padding: 18px;
+    }
+
+    .summary-card h3,
+    .status-card h3,
+    .repeater-column h3 {
+      margin-bottom: 8px;
+    }
+
+    .summary-preview {
+      margin-top: 18px;
+      padding: 20px;
+      border: 1px solid #c7d2fe;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(239, 246, 255, 0.96), rgba(255, 255, 255, 0.98));
+      box-shadow: 0 12px 30px rgba(29, 78, 216, 0.08);
+    }
+
+    .summary-preview__label {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(219, 234, 254, 0.92);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .summary-preview__body {
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+    }
+
+    .status-card {
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.96));
+    }
+
+    .status-card--adopt {
+      border-top: 4px solid var(--good);
+    }
+
+    .status-card--hold {
+      border-top: 4px solid var(--warn);
+    }
+
+    .status-card--reject {
+      border-top: 4px solid var(--low);
+    }
+
+    .empty-state {
+      padding: 16px;
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      background: rgba(248, 250, 252, 0.92);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .check-step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px 18px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .check-step.is-complete {
+      border-color: rgba(4, 120, 87, 0.28);
+      background: rgba(236, 253, 245, 0.96);
+    }
+
+    .check-step__status {
+      min-width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(191, 219, 254, 0.92);
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .check-step.is-complete .check-step__status {
+      background: linear-gradient(135deg, var(--good), #059669);
+      color: #fff;
+    }
+
+    .check-step p {
+      margin: 6px 0 0;
+    }
+
+    .hidden-bind {
+      display: none;
+    }
+
     @media (max-width: 960px) {
       .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .question-grid,
+      .metric-grid,
+      .summary-grid,
+      .repeater-grid,
+      .input-row {
         grid-template-columns: 1fr;
       }
 
@@ -254,10 +676,14 @@
       table {
         min-width: 760px;
       }
+
+      .filter-row {
+        flex-direction: column;
+      }
     }
   </style>
 </head>
-<body>
+<body data-spec-page="phase1">
   <main class="container">
     <section class="hero">
       <span class="eyebrow">フェーズ1 / 採用候補手法の整理</span>
@@ -277,6 +703,28 @@
           <h3>使いどころ</h3>
           <p>実際のワーキングセッションで、そのまま印刷・画面共有・転記して使える実用品の土台として設計しています。</p>
         </article>
+      </div>
+    </section>
+
+    <section class="panel spec-panel">
+      <div class="spec-panel__header">
+        <div>
+          <span class="spec-panel__eyebrow">Shared State</span>
+          <h2>フェーズ1の入力メモ</h2>
+        </div>
+        <p>ここで決めた最小メモを shared state に保存し、phase2 と meeting テンプレートへそのまま引き継ぎます。</p>
+      </div>
+      <div class="spec-field-grid">
+        <label class="spec-field">
+          <span class="spec-field__label">今回の検討テーマ</span>
+          <input class="spec-input" type="text" placeholder="例: 在庫確認業務で最初に揃える論点" data-bind="phase1.focusTopic" data-required="true" data-bind-label="フェーズ1の検討テーマ">
+          <span class="spec-field__help">進捗表示に含まれる必須項目です。採用候補の比較軸を一文で残します。</span>
+        </label>
+        <label class="spec-field">
+          <span class="spec-field__label">選定メモ</span>
+          <textarea class="spec-textarea" placeholder="採用候補の絞り込み条件、レビューで確認したい点を短く残す" data-bind="phase1.selectionMemo" data-bind-label="フェーズ1の選定メモ"></textarea>
+          <span class="spec-field__help">後続ページで説明文へ転記しやすい粒度の自由記述欄です。</span>
+        </label>
       </div>
     </section>
 
@@ -337,8 +785,13 @@
     </section>
 
     <section class="panel">
-      <h2>おすすめ採用候補（初期案）</h2>
-      <p>全部盛りではなく、問題発見から要件整理、実行、ふりかえりまでをつなぎやすい組み合わせを優先しています。</p>
+      <div class="section-header">
+        <div>
+          <span class="section-header__eyebrow">Reference Starter</span>
+          <h2>参考になる初期案</h2>
+        </div>
+        <p>既存の情報価値を残すため、初期のおすすめセットは参照用に保持しています。今回の判断はこの下の対話エリアで phase1 配下の state に落とし込みます。</p>
+      </div>
       <div class="pill-row">
         <span class="pill">Double Diamond</span>
         <span class="pill">As-Is / To-Be</span>
@@ -355,182 +808,1408 @@
         <span class="pill">KPT または YWT</span>
       </div>
       <ul class="list" style="margin-top: 18px;">
-        <li>問題発見 → 要件整理 → 実行 → ふりかえりまで切れ目なくつながる</li>
+        <li>問題発見から要件整理、実行、ふりかえりまで切れ目なくつながる</li>
         <li>非専門家にも比較的説明しやすい</li>
         <li>会議でそのまま記入しやすい</li>
         <li>議論だけで終わることを防ぎやすい</li>
         <li>誰が何をやるか、何が決まったかを残しやすい</li>
       </ul>
-      <div class="note">このページはフェーズ1用です。step1-3 の完了条件は、「不要な手法」「採用する手法」「5つの質問への回答」が確定し、関係者レビューで了承されることです。続編として、採用・見送りと工程フローを整理した <code>project-working-group-methods-phase2.html</code> と、会議で直接使う <code>project-working-group-meeting-template.html</code> を追加しました。</div>
+      <div class="note">下のフォームで実際の選定を進めると、採用候補、保留事項、レビュー観点、引き継ぎ要約までフェーズ1の保存データとしてまとまります。</div>
     </section>
 
     <section class="panel">
-      <h2>あなたへの質問</h2>
-      <p>取捨選択を絞るため、まずは以下の質問に答える前提で進めます。</p>
-      <ol class="question-list">
-        <li>
-          <strong>このテンプレートの主用途はどちらに近いですか？</strong>
-          <ul class="list">
-            <li>A. 新規企画・新サービス検討</li>
-            <li>B. 既存業務・既存サービス改善</li>
-            <li>C. 部門横断の課題解決全般</li>
-            <li>D. 上記の混合</li>
-          </ul>
-        </li>
-        <li>
-          <strong>参加者は、顧客/利用者視点の議論に慣れていますか？</strong>
-          <ul class="list">
-            <li>A. 慣れている</li>
-            <li>B. 部分的に慣れている</li>
-            <li>C. 慣れていない</li>
-          </ul>
-        </li>
-        <li>
-          <strong>テンプレートで一番解決したい痛みはどれですか？</strong>
-          <ul class="list">
-            <li>A. 何を議論すべきか分からない</li>
-            <li>B. 優先順位が決まらない</li>
-            <li>C. 誰がやるか曖昧</li>
-            <li>D. 会議後に記録や意思決定が残らない</li>
-            <li>E. 実行が続かない</li>
-            <li>F. その他</li>
-          </ul>
-        </li>
-        <li>
-          <strong>プロジェクトの進め方はどちらに近いですか？</strong>
-          <ul class="list">
-            <li>A. 数週間〜数か月で短く回す</li>
-            <li>B. 半年〜1年以上の中長期</li>
-            <li>C. 案件ごとにばらばら</li>
-          </ul>
-        </li>
-        <li>
-          <strong>HTMLテンプレートはどこまで“軽く”したいですか？</strong>
-          <ul class="list">
-            <li>A. 会議で1〜2時間で使える最小構成</li>
-            <li>B. 要件定義〜実行管理まで一通り入れたい</li>
-            <li>C. かなり網羅的でもよい</li>
-          </ul>
-        </li>
-      </ol>
+      <div class="section-header">
+        <div>
+          <span class="section-header__eyebrow">Interactive Intake</span>
+          <h2>あなたへの質問</h2>
+        </div>
+        <p>既存の5項目を実入力フォーム化しました。回答は phase1.questions に保存され、要約プレビューと進捗表示へ即時反映されます。</p>
+      </div>
+      <div class="question-grid">
+        <label class="question-card">
+          <span class="question-card__index">Q1</span>
+          <span class="spec-field__label">このテンプレートの主用途</span>
+          <select class="interactive-select" data-bind="phase1.questions.primaryUseCase" data-required="true" data-bind-label="フェーズ1の主用途">
+            <option value="">選択してください</option>
+            <option value="A. 新規企画・新サービス検討">A. 新規企画・新サービス検討</option>
+            <option value="B. 既存業務・既存サービス改善">B. 既存業務・既存サービス改善</option>
+            <option value="C. 部門横断の課題解決全般">C. 部門横断の課題解決全般</option>
+            <option value="D. 上記の混合">D. 上記の混合</option>
+          </select>
+          <span class="spec-field__help">会議キャンバス寄りにするか、分析寄りにするかの基準になります。</span>
+        </label>
+        <label class="question-card">
+          <span class="question-card__index">Q2</span>
+          <span class="spec-field__label">参加者の利用者視点への慣れ</span>
+          <select class="interactive-select" data-bind="phase1.questions.userPerspectiveMaturity" data-required="true" data-bind-label="利用者視点の慣れ">
+            <option value="">選択してください</option>
+            <option value="A. 慣れている">A. 慣れている</option>
+            <option value="B. 部分的に慣れている">B. 部分的に慣れている</option>
+            <option value="C. 慣れていない">C. 慣れていない</option>
+          </select>
+          <span class="spec-field__help">探索系の重さをどこまで許容するかを見極める入力です。</span>
+        </label>
+        <label class="question-card">
+          <span class="question-card__index">Q3</span>
+          <span class="spec-field__label">一番解決したい痛み</span>
+          <select class="interactive-select" data-bind="phase1.questions.mainPainPoint" data-required="true" data-bind-label="最大の痛み">
+            <option value="">選択してください</option>
+            <option value="A. 何を議論すべきか分からない">A. 何を議論すべきか分からない</option>
+            <option value="B. 優先順位が決まらない">B. 優先順位が決まらない</option>
+            <option value="C. 誰がやるか曖昧">C. 誰がやるか曖昧</option>
+            <option value="D. 会議後に記録や意思決定が残らない">D. 会議後に記録や意思決定が残らない</option>
+            <option value="E. 実行が続かない">E. 実行が続かない</option>
+            <option value="F. その他">F. その他</option>
+          </select>
+          <input class="interactive-input" type="text" placeholder="その他を選んだ場合の補足" data-bind="phase1.questions.mainPainPointNote" data-bind-label="最大の痛みの補足">
+        </label>
+        <label class="question-card">
+          <span class="question-card__index">Q4</span>
+          <span class="spec-field__label">プロジェクトの進め方</span>
+          <select class="interactive-select" data-bind="phase1.questions.projectCadence" data-required="true" data-bind-label="進め方">
+            <option value="">選択してください</option>
+            <option value="A. 数週間から数か月で短く回す">A. 数週間から数か月で短く回す</option>
+            <option value="B. 半年から1年以上の中長期">B. 半年から1年以上の中長期</option>
+            <option value="C. 案件ごとにばらばら">C. 案件ごとにばらばら</option>
+          </select>
+          <span class="spec-field__help">記録を厚くするか、最小構成に寄せるかを判断する材料です。</span>
+        </label>
+        <label class="question-card">
+          <span class="question-card__index">Q5</span>
+          <span class="spec-field__label">HTMLテンプレートの軽さ</span>
+          <select class="interactive-select" data-bind="phase1.questions.templateWeight" data-required="true" data-bind-label="テンプレートの軽さ">
+            <option value="">選択してください</option>
+            <option value="A. 会議で1から2時間で使える最小構成">A. 会議で1から2時間で使える最小構成</option>
+            <option value="B. 要件定義から実行管理まで一通り入れたい">B. 要件定義から実行管理まで一通り入れたい</option>
+            <option value="C. かなり網羅的でもよい">C. かなり網羅的でもよい</option>
+          </select>
+          <span class="spec-field__help">採用手法をどこまで絞るかの最終基準になります。</span>
+        </label>
+      </div>
     </section>
 
     <section class="panel">
-      <h2>step1-3 完了結果</h2>
-      <p>回答内容を反映し、部門横断・非専門家混在・中長期運用でも回しやすいように、できるだけコンパクトで即効性のある構成に絞り込みました。</p>
+      <div class="section-header">
+        <div>
+          <span class="section-header__eyebrow">Interactive Selection</span>
+          <h2>手法を採用 / 保留 / 見送りで整理する</h2>
+        </div>
+        <p>既存の比較表は参照用に残しつつ、ここで理由・担当者・レビュー状況まで含めて phase1.methodSelections に保存します。</p>
+      </div>
+      <input class="hidden-bind" type="text" data-bind="phase1.methodSelectionSummary" data-required="true" data-bind-label="手法選定の要約" aria-hidden="true" tabindex="-1">
+      <div class="metric-grid">
+        <article class="metric-card">
+          <span class="metric-card__label">採用</span>
+          <strong data-count="adopt">0</strong>
+          <p>phase2 に持ち込む手法</p>
+        </article>
+        <article class="metric-card">
+          <span class="metric-card__label">保留</span>
+          <strong data-count="hold">0</strong>
+          <p>条件付きで再確認する手法</p>
+        </article>
+        <article class="metric-card">
+          <span class="metric-card__label">見送り</span>
+          <strong data-count="reject">0</strong>
+          <p>今回の範囲から外す手法</p>
+        </article>
+        <article class="metric-card">
+          <span class="metric-card__label">未判定</span>
+          <strong data-count="pending">0</strong>
+          <p>まだ話し切れていない候補</p>
+        </article>
+      </div>
+      <div class="filter-row">
+        <label class="filter-field">
+          <span class="spec-field__label">検索</span>
+          <input class="interactive-input" type="search" placeholder="手法名、カテゴリ、説明で絞り込み" data-method-search>
+        </label>
+        <label class="filter-field">
+          <span class="spec-field__label">表示フィルター</span>
+          <select class="interactive-select" data-method-filter>
+            <option value="all">全て表示</option>
+            <option value="adopt">採用のみ</option>
+            <option value="hold">保留のみ</option>
+            <option value="reject">見送りのみ</option>
+            <option value="pending">未判定のみ</option>
+          </select>
+        </label>
+      </div>
+      <div class="method-grid" data-method-grid></div>
+    </section>
 
-      <div class="grid grid-3">
-        <article class="card">
+    <section class="panel">
+      <div class="section-header">
+        <div>
+          <span class="section-header__eyebrow">Team Collaboration</span>
+          <h2>担当者、レビュー状況、引き継ぎメモ</h2>
+        </div>
+        <p>チームで回す前提に合わせ、担当とレビューの持ち方をここで固定します。繰り返し入力は採用候補、保留事項、レビュー観点の3系統です。</p>
+      </div>
+      <div class="spec-field-grid">
+        <label class="spec-field">
+          <span class="spec-field__label">主担当</span>
+          <input class="spec-input" type="text" placeholder="例: 企画G 田中" data-bind="phase1.team.owner" data-required="true" data-bind-label="フェーズ1の主担当">
+          <span class="spec-field__help">フェーズ2へ引き継ぐ際の窓口になります。</span>
+        </label>
+        <label class="spec-field">
+          <span class="spec-field__label">レビュー担当</span>
+          <input class="spec-input" type="text" placeholder="例: IT企画 佐藤 / 現場代表 鈴木" data-bind="phase1.team.reviewer" data-bind-label="フェーズ1のレビュー担当">
+          <span class="spec-field__help">複数名でも自由に記入できます。</span>
+        </label>
+        <label class="spec-field">
+          <span class="spec-field__label">レビュー状況</span>
+          <select class="interactive-select" data-bind="phase1.team.reviewStatus" data-required="true" data-bind-label="フェーズ1のレビュー状況">
+            <option value="">選択してください</option>
+            <option value="not-started">未レビュー</option>
+            <option value="preparing">レビュー準備中</option>
+            <option value="in-review">レビュー中</option>
+            <option value="approved">承認済み</option>
+            <option value="needs-update">要修正</option>
+          </select>
+          <span class="spec-field__help">進捗表示に含まれる必須項目です。</span>
+        </label>
+        <label class="spec-field">
+          <span class="spec-field__label">引き継ぎメモ</span>
+          <textarea class="spec-textarea" placeholder="phase2 で先に見てほしい論点、未解決事項、レビューの前提を残す" data-bind="phase1.team.handoffMemo" data-required="true" data-bind-label="フェーズ1の引き継ぎメモ"></textarea>
+          <span class="spec-field__help">レビュー時に誤解しやすい前提や、次ページで先に確認したい点を書き残します。</span>
+        </label>
+      </div>
+      <div class="repeater-grid">
+        <section class="repeater-column">
+          <div class="repeater-column__header">
+            <div>
+              <span class="section-header__eyebrow">Adopt</span>
+              <h3>採用候補</h3>
+            </div>
+            <button type="button" class="spec-button spec-button--secondary" data-add-list="adoptionCandidates">追加</button>
+          </div>
+          <p>phase2 の採用議論へ直接持ち込みたい候補を並べます。</p>
+          <div class="quick-row">
+            <button type="button" class="quick-chip" data-quick-add="adoptionCandidates" data-template-title="会議キャンバス（Agenda / Decision / Action）">会議キャンバス</button>
+            <button type="button" class="quick-chip" data-quick-add="adoptionCandidates" data-template-title="SMART 目標設定">SMART</button>
+            <button type="button" class="quick-chip" data-quick-add="adoptionCandidates" data-template-title="SIPOC">SIPOC</button>
+            <button type="button" class="quick-chip" data-quick-add="adoptionCandidates" data-template-title="RACI マトリクス">RACI</button>
+          </div>
+          <div class="repeater-list" data-repeater="adoptionCandidates"></div>
+        </section>
+        <section class="repeater-column">
+          <div class="repeater-column__header">
+            <div>
+              <span class="section-header__eyebrow">Hold</span>
+              <h3>保留事項</h3>
+            </div>
+            <button type="button" class="spec-button spec-button--secondary" data-add-list="holdItems">追加</button>
+          </div>
+          <p>今回は決め切らず、条件や追加確認を待つ事項を残します。</p>
+          <div class="quick-row">
+            <button type="button" class="quick-chip" data-quick-add="holdItems" data-template-title="カンバンボードを補助で入れるか">カンバンボード</button>
+            <button type="button" class="quick-chip" data-quick-add="holdItems" data-template-title="RAIDログをどこまで簡略化するか">RAIDログ</button>
+            <button type="button" class="quick-chip" data-quick-add="holdItems" data-template-title="KPTを定例に含めるか">KPT</button>
+          </div>
+          <div class="repeater-list" data-repeater="holdItems"></div>
+        </section>
+        <section class="repeater-column">
+          <div class="repeater-column__header">
+            <div>
+              <span class="section-header__eyebrow">Review</span>
+              <h3>レビュー観点</h3>
+            </div>
+            <button type="button" class="spec-button spec-button--secondary" data-add-list="reviewPoints">追加</button>
+          </div>
+          <p>レビュー担当に見てほしい観点や判断基準を整理します。</p>
+          <div class="quick-row">
+            <button type="button" class="quick-chip" data-quick-add="reviewPoints" data-template-title="1から2時間で回せる分量か">分量</button>
+            <button type="button" class="quick-chip" data-quick-add="reviewPoints" data-template-title="非専門家でも迷わず使えるか">分かりやすさ</button>
+            <button type="button" class="quick-chip" data-quick-add="reviewPoints" data-template-title="担当と次アクションまで自然につながるか">実行性</button>
+          </div>
+          <div class="repeater-list" data-repeater="reviewPoints"></div>
+        </section>
+      </div>
+      <input class="hidden-bind" type="text" data-bind="phase1.adoptionCandidatesSummary" data-required="true" data-bind-label="採用候補の要約" aria-hidden="true" tabindex="-1">
+      <input class="hidden-bind" type="text" data-bind="phase1.holdItemsSummary" data-required="true" data-bind-label="保留事項の要約" aria-hidden="true" tabindex="-1">
+      <input class="hidden-bind" type="text" data-bind="phase1.reviewPointsSummary" data-required="true" data-bind-label="レビュー観点の要約" aria-hidden="true" tabindex="-1">
+    </section>
+
+    <section class="panel">
+      <div class="section-header">
+        <div>
+          <span class="section-header__eyebrow">Live Handoff</span>
+          <h2>phase2 に引き継ぐ要約プレビュー</h2>
+        </div>
+        <p>質問回答、手法判断、チーム情報をもとに、次ページへそのまま渡せる要約をライブ表示します。state には phase1.phase2HandoffSummary として保存されます。</p>
+      </div>
+      <div class="summary-grid">
+        <article class="summary-card">
           <h3>回答要約</h3>
-          <ul class="list">
-            <li>主用途: C. 部門横断の課題解決全般</li>
-            <li>利用者視点の議論: C. 慣れていない</li>
-            <li>最大の痛み: A. 何を議論すべきか分からない</li>
-            <li>進め方: B. 半年〜1年以上の中長期</li>
-            <li>軽さ: A. 会議で1〜2時間で使える最小構成</li>
-          </ul>
+          <ul class="list" data-summary-answers></ul>
         </article>
-        <article class="card">
-          <h3>重視する方針</h3>
-          <ul class="list">
-            <li>最初に議題と到達点を明確にする</li>
-            <li>難しい用語や利用者調査前提の手法は避ける</li>
-            <li>会議後すぐに担当と次アクションへ落とす</li>
-            <li>中長期でも記録と進捗が残る形にする</li>
-          </ul>
+        <article class="summary-card">
+          <h3>選定状況</h3>
+          <ul class="list" data-summary-selection></ul>
         </article>
-        <article class="card">
-          <h3>結論</h3>
-          <p>今回は「広く考える手法」よりも、「会議で迷わず進める手法」を優先します。探索系・戦略系の重い手法は外し、最小限の実用品セットに絞ります。</p>
+        <article class="summary-card">
+          <h3>チーム連携</h3>
+          <ul class="list" data-summary-team></ul>
+        </article>
+      </div>
+      <div class="summary-preview">
+        <div class="summary-preview__label">phase2 に引き継ぐ要約プレビュー</div>
+        <div class="summary-preview__body" data-phase2-preview></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-header">
+        <div>
+          <span class="section-header__eyebrow">Live Summary</span>
+          <h2>ライブ選定サマリー</h2>
+        </div>
+        <p>採用、保留、見送りを一覧で見直せるようにまとめています。保留事項は method 判定と別枠の論点メモも合わせて表示します。</p>
+      </div>
+      <div class="grid grid-3 live-summary-grid">
+        <article class="card status-card status-card--adopt">
+          <h3>採用</h3>
+          <ul class="list" data-live-adopt></ul>
+        </article>
+        <article class="card status-card status-card--hold">
+          <h3>保留</h3>
+          <ul class="list" data-live-hold></ul>
+        </article>
+        <article class="card status-card status-card--reject">
+          <h3>見送り</h3>
+          <ul class="list" data-live-reject></ul>
         </article>
       </div>
     </section>
 
     <section class="panel">
-      <h2>不要な手法 / 入れたい手法</h2>
-      <div class="grid grid-3">
-        <article class="card">
-          <h3>不要な手法</h3>
-          <ul class="list">
-            <li>FMEA</li>
-            <li>OKR</li>
-            <li>SWOT / TOWS</li>
-            <li>ICONIX プロセス</li>
-            <li>Event Storming</li>
-            <li>Design Thinking 5段階</li>
-            <li>JTBD</li>
-            <li>ユーザージャーニーマップ</li>
-            <li>ユーザーストーリーマッピング</li>
-            <li>Impact Mapping</li>
-            <li>バリューストリームマッピング</li>
-            <li>Change Impact Analysis</li>
-            <li>プロダクトロードマップ</li>
-            <li>スプリント計画＋バックログ管理</li>
-            <li>A3問題解決 / 5 Whys</li>
-            <li>YWT</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>入れたい手法（必須）</h3>
-          <ul class="list">
-            <li>会議キャンバス（Agenda / Decision / Action）</li>
-            <li>SMART 目標設定</li>
-            <li>SIPOC</li>
-            <li>As-Is / To-Be 分析</li>
-            <li>MoSCoW 優先順位付け</li>
-            <li>RACI マトリクス</li>
-            <li>WBS（簡易版）</li>
-            <li>Definition of Done（DoD）</li>
-            <li>デシジョンログ</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>入れたい手法（補助）</h3>
-          <ul class="list">
-            <li>カンバンボード</li>
-            <li>RAIDログ（簡易版）</li>
-            <li>KPT</li>
-          </ul>
-          <p>上の「入れたい手法（必須）」を基本セットとして会議を回し、継続管理が必要な場合だけ補助手法を追加する想定です。</p>
-        </article>
+      <div class="section-header">
+        <div>
+          <span class="section-header__eyebrow">Review Readiness</span>
+          <h2>レビュー前チェック</h2>
+        </div>
+        <p>必須入力の抜け漏れがないかを確認するためのフェーズ1専用チェックです。</p>
       </div>
-      <div class="note">最小構成を優先するため、利用者理解や戦略整理の手法は今回は見送ります。まずは「何を議論するか」「何を決めたか」「次に誰が動くか」を固定することを優先します。</div>
-    </section>
-
-    <section class="panel">
-      <h2>次のステップ</h2>
-      <div class="steps">
-        <div class="step">
-          <div class="step-number">1</div>
+      <div class="checklist">
+        <div class="check-step" data-check="intake">
+          <div class="check-step__status">1</div>
           <div>
-            <strong>不要な手法を整理済み</strong>
-            <p>重い分析系・戦略系・利用者理解前提の手法は今回の最小構成から外しました。</p>
+            <strong>検討テーマと5つの質問に回答する</strong>
+            <p data-check-text="intake">未入力の質問があります。</p>
           </div>
         </div>
-        <div class="step">
-          <div class="step-number">2</div>
+        <div class="check-step" data-check="methods">
+          <div class="check-step__status">2</div>
           <div>
-            <strong>入れたい手法を整理済み</strong>
-            <p>会議キャンバス、SMART、SIPOC、As-Is / To-Be、MoSCoW、RACI、WBS、DoD、Decision Logを中核に据えました。</p>
+            <strong>手法を採用 / 保留 / 見送りで整理する</strong>
+            <p data-check-text="methods">少なくとも1件は判定してください。</p>
           </div>
         </div>
-        <div class="step">
-          <div class="step-number">3</div>
+        <div class="check-step" data-check="repeaters">
+          <div class="check-step__status">3</div>
           <div>
-            <strong>5つの質問への回答を反映済み</strong>
-            <p>部門横断・非専門家向け・中長期・最小構成・即効性重視という条件で絞り込みました。</p>
+            <strong>採用候補、保留事項、レビュー観点を埋める</strong>
+            <p data-check-text="repeaters">3系統の繰り返し入力を確認してください。</p>
           </div>
         </div>
-        <div class="step">
-          <div class="step-number">4</div>
+        <div class="check-step" data-check="team">
+          <div class="check-step__status">4</div>
           <div>
-            <strong>フェーズ2とテンプレート作成まで完了</strong>
-            <p>採用/見送りの整理、工程フロー化、最終確認まで整理し、会議で直接使う単体の実用テンプレートHTMLも追加済みです。</p>
+            <strong>担当者、レビュー状況、引き継ぎメモを確定する</strong>
+            <p data-check-text="team">チーム向け情報がまだ揃っていません。</p>
           </div>
         </div>
       </div>
-      <div class="note">続きは <code>project-working-group-methods-phase2.html</code> と <code>project-working-group-meeting-template.html</code> を参照してください。</div>
+      <div class="note">localStorage と JSON 書き出しに対応しているため、file 直開きでも複数回のワーキングを持ち回せます。</div>
     </section>
   </main>
+  <script>
+    (function () {
+      'use strict';
+
+      document.addEventListener('DOMContentLoaded', function () {
+        if (!window.SpecTempApp) {
+          return;
+        }
+
+        var questionLabels = {
+          primaryUseCase: '主用途',
+          userPerspectiveMaturity: '利用者視点への慣れ',
+          mainPainPoint: '最大の痛み',
+          projectCadence: '進め方',
+          templateWeight: 'テンプレートの軽さ'
+        };
+        var reviewStatusLabels = {
+          '': '未設定',
+          'not-started': '未レビュー',
+          preparing: 'レビュー準備中',
+          'in-review': 'レビュー中',
+          approved: '承認済み',
+          'needs-update': '要修正'
+        };
+        var decisionLabels = {
+          '': '未判定',
+          adopt: '採用',
+          hold: '保留',
+          reject: '見送り'
+        };
+        var repeaterConfigs = {
+          adoptionCandidates: {
+            titleLabel: '候補名',
+            noteLabel: '採用理由',
+            ownerLabel: '担当者',
+            emptyLabel: '採用候補はまだありません。追加ボタンか上の候補チップから作成してください。'
+          },
+          holdItems: {
+            titleLabel: '保留テーマ',
+            noteLabel: '保留理由',
+            ownerLabel: '確認担当',
+            emptyLabel: '保留事項はまだありません。条件付きの論点をここへ残してください。'
+          },
+          reviewPoints: {
+            titleLabel: '観点',
+            noteLabel: '見てほしい理由',
+            ownerLabel: '依頼先',
+            emptyLabel: 'レビュー観点はまだありません。見るべきポイントを明示してください。'
+          }
+        };
+        var methodCatalog = readMethodCatalog();
+        var importCompleteEventName = window.SpecTempApp && window.SpecTempApp.importCompleteEventName
+          ? window.SpecTempApp.importCompleteEventName
+          : 'spec-temp:import-complete';
+        var ui = {
+          methodGrid: document.querySelector('[data-method-grid]'),
+          methodSearch: document.querySelector('[data-method-search]'),
+          methodFilter: document.querySelector('[data-method-filter]'),
+          summaryAnswers: document.querySelector('[data-summary-answers]'),
+          summarySelection: document.querySelector('[data-summary-selection]'),
+          summaryTeam: document.querySelector('[data-summary-team]'),
+          phase2Preview: document.querySelector('[data-phase2-preview]'),
+          adoptList: document.querySelector('[data-live-adopt]'),
+          holdList: document.querySelector('[data-live-hold]'),
+          rejectList: document.querySelector('[data-live-reject]'),
+          counts: {
+            adopt: document.querySelector('[data-count="adopt"]'),
+            hold: document.querySelector('[data-count="hold"]'),
+            reject: document.querySelector('[data-count="reject"]'),
+            pending: document.querySelector('[data-count="pending"]')
+          },
+          checks: {
+            intake: document.querySelector('[data-check="intake"]'),
+            methods: document.querySelector('[data-check="methods"]'),
+            repeaters: document.querySelector('[data-check="repeaters"]'),
+            team: document.querySelector('[data-check="team"]')
+          },
+          checkTexts: {
+            intake: document.querySelector('[data-check-text="intake"]'),
+            methods: document.querySelector('[data-check-text="methods"]'),
+            repeaters: document.querySelector('[data-check-text="repeaters"]'),
+            team: document.querySelector('[data-check-text="team"]')
+          }
+        };
+
+        ensureInitialState();
+        bindEvents();
+        renderAll({ methods: true, repeaters: true });
+
+        function refreshFromSharedState(options) {
+          var run = function () {
+            ensureInitialState();
+            renderAll({ methods: true, repeaters: true });
+          };
+
+          if (options && options.defer) {
+            window.setTimeout(run, 0);
+            return;
+          }
+
+          run();
+        }
+
+        function bindEvents() {
+          if (ui.methodSearch) {
+            ui.methodSearch.addEventListener('input', function () {
+              renderAll({ methods: true });
+            });
+          }
+
+          if (ui.methodFilter) {
+            ui.methodFilter.addEventListener('change', function () {
+              renderAll({ methods: true });
+            });
+          }
+
+          if (ui.methodGrid) {
+            ui.methodGrid.addEventListener('input', handleMethodFieldChange);
+            ui.methodGrid.addEventListener('change', handleMethodFieldChange);
+          }
+
+          document.addEventListener('click', handleActionClick);
+          document.addEventListener('input', handleRepeaterFieldChange);
+          document.addEventListener('change', handleRepeaterFieldChange);
+          document.addEventListener('input', handleBoundFieldEvent);
+          document.addEventListener('change', handleBoundFieldEvent);
+
+          window.addEventListener('storage', function () {
+            refreshFromSharedState({ defer: true });
+          });
+
+          window.addEventListener(importCompleteEventName, function () {
+            refreshFromSharedState();
+          });
+        }
+
+        function ensureInitialState() {
+          updatePhase1(function (phase1) {
+            if (!isPlainObject(phase1.questions)) {
+              phase1.questions = {};
+            }
+
+            if (!isPlainObject(phase1.team)) {
+              phase1.team = {};
+            }
+
+            phase1.questions.primaryUseCase = sanitizeText(phase1.questions.primaryUseCase);
+            phase1.questions.userPerspectiveMaturity = sanitizeText(phase1.questions.userPerspectiveMaturity);
+            phase1.questions.mainPainPoint = sanitizeText(phase1.questions.mainPainPoint);
+            phase1.questions.mainPainPointNote = sanitizeText(phase1.questions.mainPainPointNote);
+            phase1.questions.projectCadence = sanitizeText(phase1.questions.projectCadence);
+            phase1.questions.templateWeight = sanitizeText(phase1.questions.templateWeight);
+
+            phase1.team.owner = sanitizeText(phase1.team.owner);
+            phase1.team.reviewer = sanitizeText(phase1.team.reviewer);
+            phase1.team.reviewStatus = sanitizeText(phase1.team.reviewStatus);
+            phase1.team.handoffMemo = sanitizeText(phase1.team.handoffMemo);
+
+            phase1.methodSelections = sanitizeMethodSelections(phase1.methodSelections);
+            phase1.adoptionCandidates = sanitizeRepeaterItems(phase1.adoptionCandidates, 'adoptionCandidates');
+            phase1.holdItems = sanitizeRepeaterItems(phase1.holdItems, 'holdItems');
+            phase1.reviewPoints = sanitizeRepeaterItems(phase1.reviewPoints, 'reviewPoints');
+
+            if (!phase1.adoptionCandidates.length) {
+              phase1.adoptionCandidates.push(createRepeaterItem('adoptionCandidates'));
+            }
+
+            if (!phase1.holdItems.length) {
+              phase1.holdItems.push(createRepeaterItem('holdItems'));
+            }
+
+            if (!phase1.reviewPoints.length) {
+              phase1.reviewPoints.push(createRepeaterItem('reviewPoints'));
+            }
+
+            normalizeDerivedFields(phase1);
+          });
+        }
+
+        function handleBoundFieldEvent(event) {
+          var path = event.target && event.target.getAttribute('data-bind');
+
+          if (!path || path.indexOf('phase1.') !== 0) {
+            return;
+          }
+
+          renderAll();
+
+          if (event.type === 'change') {
+            updatePhase1(function (phase1) {
+              normalizeDerivedFields(phase1);
+            });
+            renderAll();
+          }
+        }
+
+        function handleMethodFieldChange(event) {
+          var field = event.target && event.target.getAttribute('data-method-field');
+          var card = event.target && event.target.closest('[data-method-name]');
+          var selection;
+
+          if (!field || !card) {
+            return;
+          }
+
+          selection = {
+            decision: card.querySelector('[data-method-field="decision"]').value,
+            reason: card.querySelector('[data-method-field="reason"]').value,
+            owner: card.querySelector('[data-method-field="owner"]').value,
+            reviewStatus: card.querySelector('[data-method-field="reviewStatus"]').value
+          };
+
+          updatePhase1(function (phase1) {
+            upsertMethodSelection(phase1, card.getAttribute('data-method-name'), selection);
+          });
+
+          updateMethodCardVisual(card, selection.decision);
+
+          if (field === 'decision' && ui.methodFilter && ui.methodFilter.value !== 'all') {
+            renderAll({ methods: true });
+            return;
+          }
+
+          renderAll();
+        }
+
+        function handleRepeaterFieldChange(event) {
+          var item = event.target && event.target.closest('[data-repeater-key]');
+          var field = event.target && event.target.getAttribute('data-repeater-field');
+          var key;
+          var index;
+
+          if (!item || !field) {
+            return;
+          }
+
+          key = item.getAttribute('data-repeater-key');
+          index = Number(item.getAttribute('data-index'));
+
+          if (isNaN(index)) {
+            return;
+          }
+
+          updatePhase1(function (phase1) {
+            var list = Array.isArray(phase1[key]) ? phase1[key] : [];
+
+            if (!list[index]) {
+              list[index] = createRepeaterItem(key);
+            }
+
+            list[index][field] = sanitizeText(event.target.value);
+            phase1[key] = list;
+          });
+
+          renderAll();
+        }
+
+        function handleActionClick(event) {
+          var button = event.target && event.target.closest('[data-add-list], [data-remove-item], [data-quick-add]');
+          var key;
+          var index;
+
+          if (!button) {
+            return;
+          }
+
+          if (button.hasAttribute('data-add-list')) {
+            key = button.getAttribute('data-add-list');
+            updatePhase1(function (phase1) {
+              if (!Array.isArray(phase1[key])) {
+                phase1[key] = [];
+              }
+              phase1[key].push(createRepeaterItem(key));
+            });
+            renderAll({ repeaters: true });
+            return;
+          }
+
+          if (button.hasAttribute('data-remove-item')) {
+            key = button.getAttribute('data-remove-item');
+            index = Number(button.getAttribute('data-index'));
+            updatePhase1(function (phase1) {
+              if (!Array.isArray(phase1[key])) {
+                phase1[key] = [];
+                return;
+              }
+              phase1[key].splice(index, 1);
+            });
+            renderAll({ repeaters: true });
+            return;
+          }
+
+          if (button.hasAttribute('data-quick-add')) {
+            key = button.getAttribute('data-quick-add');
+            updatePhase1(function (phase1) {
+              if (!Array.isArray(phase1[key])) {
+                phase1[key] = [];
+              }
+              phase1[key].push(createRepeaterItem(key, button.getAttribute('data-template-title')));
+            });
+            renderAll({ repeaters: true });
+          }
+        }
+
+        function renderAll(options) {
+          options = options || {};
+
+          if (options.methods) {
+            renderMethods();
+          }
+
+          if (options.repeaters) {
+            renderRepeaters();
+          }
+
+          renderCounts();
+          renderSummaries();
+          renderLiveLists();
+          renderChecklist();
+        }
+
+        function renderMethods() {
+          var phase1 = getPhase1();
+          var selectionMap = getMethodSelectionMap(phase1.methodSelections);
+          var searchValue = ui.methodSearch ? ui.methodSearch.value.toLowerCase() : '';
+          var filterValue = ui.methodFilter ? ui.methodFilter.value : 'all';
+          var html = [];
+          var index;
+          var method;
+          var selection;
+          var searchTarget;
+          var decision;
+
+          for (index = 0; index < methodCatalog.length; index += 1) {
+            method = methodCatalog[index];
+            selection = selectionMap[method.name] || { decision: '', reason: '', owner: '', reviewStatus: '' };
+            decision = selection.decision || '';
+            searchTarget = [method.name, method.category, method.description, method.goodFor, method.notGoodFor].join(' ').toLowerCase();
+
+            if (searchValue && searchTarget.indexOf(searchValue) === -1) {
+              continue;
+            }
+
+            if (filterValue === 'pending' && decision) {
+              continue;
+            }
+
+            if (filterValue !== 'all' && filterValue !== 'pending' && decision !== filterValue) {
+              continue;
+            }
+
+            html.push(buildMethodCard(method, selection));
+          }
+
+          if (ui.methodGrid) {
+            ui.methodGrid.innerHTML = html.length ? html.join('') : '<div class="empty-state">条件に一致する手法はありません。検索条件か表示フィルターを見直してください。</div>';
+          }
+        }
+
+        function renderRepeaters() {
+          renderRepeater('adoptionCandidates');
+          renderRepeater('holdItems');
+          renderRepeater('reviewPoints');
+        }
+
+        function renderRepeater(key) {
+          var phase1 = getPhase1();
+          var list = Array.isArray(phase1[key]) ? phase1[key] : [];
+          var container = document.querySelector('[data-repeater="' + key + '"]');
+          var config = repeaterConfigs[key];
+          var html = [];
+          var index;
+          var item;
+
+          if (!container) {
+            return;
+          }
+
+          if (!list.length) {
+            container.innerHTML = '<div class="empty-state">' + escapeHtml(config.emptyLabel) + '</div>';
+            return;
+          }
+
+          for (index = 0; index < list.length; index += 1) {
+            item = list[index];
+            html.push(
+              '<div class="repeater-item" data-repeater-key="' + key + '" data-index="' + String(index) + '">' +
+                '<div class="repeater-item__actions">' +
+                  '<strong>項目 ' + String(index + 1) + '</strong>' +
+                  '<button type="button" class="spec-button spec-button--secondary" data-remove-item="' + key + '" data-index="' + String(index) + '">削除</button>' +
+                '</div>' +
+                '<label class="field-stack">' +
+                  '<span class="spec-field__label">' + escapeHtml(config.titleLabel) + '</span>' +
+                  '<input class="interactive-input" type="text" value="' + escapeHtml(item.title) + '" data-repeater-field="title">' +
+                '</label>' +
+                '<label class="field-stack">' +
+                  '<span class="spec-field__label">' + escapeHtml(config.noteLabel) + '</span>' +
+                  '<textarea class="interactive-textarea" data-repeater-field="note">' + escapeHtml(item.note) + '</textarea>' +
+                '</label>' +
+                '<label class="field-stack">' +
+                  '<span class="spec-field__label">' + escapeHtml(config.ownerLabel) + '</span>' +
+                  '<input class="interactive-input" type="text" value="' + escapeHtml(item.owner) + '" data-repeater-field="owner">' +
+                '</label>' +
+              '</div>'
+            );
+          }
+
+          container.innerHTML = html.join('');
+        }
+
+        function renderCounts() {
+          var counts = getMethodCounts(getPhase1());
+
+          if (ui.counts.adopt) {
+            ui.counts.adopt.textContent = String(counts.adopt);
+          }
+
+          if (ui.counts.hold) {
+            ui.counts.hold.textContent = String(counts.hold);
+          }
+
+          if (ui.counts.reject) {
+            ui.counts.reject.textContent = String(counts.reject);
+          }
+
+          if (ui.counts.pending) {
+            ui.counts.pending.textContent = String(counts.pending);
+          }
+        }
+
+        function renderSummaries() {
+          var phase1 = getPhase1();
+          var questionItems = [];
+          var selectionItems = [];
+          var teamItems = [];
+          var index;
+          var questionKeys = ['primaryUseCase', 'userPerspectiveMaturity', 'mainPainPoint', 'projectCadence', 'templateWeight'];
+          var adopted = joinList(uniqueList(getDecisionSummaries(phase1.methodSelections, 'adopt', false).concat(getRepeaterTitles(phase1.adoptionCandidates))), '未設定');
+          var held = joinList(uniqueList(getDecisionSummaries(phase1.methodSelections, 'hold', false).concat(getRepeaterTitles(phase1.holdItems))), '未設定');
+          var rejected = joinList(getDecisionSummaries(phase1.methodSelections, 'reject', false), '未設定');
+
+          for (index = 0; index < questionKeys.length; index += 1) {
+            questionItems.push(questionLabels[questionKeys[index]] + ': ' + (phase1.questions[questionKeys[index]] || '未入力'));
+          }
+
+          if (phase1.questions.mainPainPoint === 'F. その他' && phase1.questions.mainPainPointNote) {
+            questionItems.push('その他の痛み: ' + phase1.questions.mainPainPointNote);
+          }
+
+          selectionItems.push('採用: ' + adopted);
+          selectionItems.push('保留: ' + held);
+          selectionItems.push('見送り: ' + rejected);
+          selectionItems.push('選定メモ: ' + (phase1.selectionMemo || '未記入'));
+
+          teamItems.push('主担当: ' + (phase1.team.owner || '未設定'));
+          teamItems.push('レビュー担当: ' + (phase1.team.reviewer || '未設定'));
+          teamItems.push('レビュー状況: ' + getReviewStatusLabel(phase1.team.reviewStatus));
+          teamItems.push('引き継ぎメモ: ' + (phase1.team.handoffMemo || '未記入'));
+          teamItems.push('レビュー観点: ' + joinList(getRepeaterTitles(phase1.reviewPoints), '未設定'));
+
+          setListContent(ui.summaryAnswers, questionItems, '5つの質問を埋めるとここに要約されます。');
+          setListContent(ui.summarySelection, selectionItems, '手法選定を進めるとここにまとまります。');
+          setListContent(ui.summaryTeam, teamItems, '担当者とレビュー方針を入れるとここにまとまります。');
+
+          if (ui.phase2Preview) {
+            ui.phase2Preview.textContent = buildDisplayPreviewText(phase1);
+          }
+        }
+
+        function renderLiveLists() {
+          var phase1 = getPhase1();
+          var adopted = uniqueList(getDecisionSummaries(phase1.methodSelections, 'adopt', true).concat(getRepeaterSummaries(phase1.adoptionCandidates, '候補')));
+          var held = uniqueList(getDecisionSummaries(phase1.methodSelections, 'hold', true).concat(getRepeaterSummaries(phase1.holdItems, '保留')));
+          var rejected = getDecisionSummaries(phase1.methodSelections, 'reject', true);
+
+          setListContent(ui.adoptList, adopted, '採用候補はまだありません。');
+          setListContent(ui.holdList, held, '保留事項はまだありません。');
+          setListContent(ui.rejectList, rejected, '見送りはまだありません。');
+        }
+
+        function renderChecklist() {
+          var phase1 = getPhase1();
+          var intakeComplete = isFilled(phase1.focusTopic) && isQuestionsComplete(phase1.questions);
+          var methodsComplete = isFilled(phase1.methodSelectionSummary);
+          var repeatersComplete = isFilled(phase1.adoptionCandidatesSummary) && isFilled(phase1.holdItemsSummary) && isFilled(phase1.reviewPointsSummary);
+          var teamComplete = isFilled(phase1.team.owner) && isFilled(phase1.team.reviewStatus) && isFilled(phase1.team.handoffMemo);
+
+          setChecklistState('intake', intakeComplete, intakeComplete ? '検討テーマと5つの質問が揃っています。' : '検討テーマと5つの質問を埋めてください。');
+          setChecklistState('methods', methodsComplete, methodsComplete ? '少なくとも1件の手法に判定と理由が入っています。' : '採用 / 保留 / 見送りの判定を入れてください。');
+          setChecklistState('repeaters', repeatersComplete, repeatersComplete ? '採用候補、保留事項、レビュー観点が揃っています。' : '3系統の繰り返し入力を最低1件ずつ埋めてください。');
+          setChecklistState('team', teamComplete, teamComplete ? '主担当、レビュー状況、引き継ぎメモが確定しています。' : 'チーム向けの担当と引き継ぎ情報を埋めてください。');
+        }
+
+        function setChecklistState(key, complete, text) {
+          var row = ui.checks[key];
+          var label = ui.checkTexts[key];
+
+          if (row) {
+            row.classList.toggle('is-complete', complete);
+          }
+
+          if (label) {
+            label.textContent = text;
+          }
+        }
+
+        function updatePhase1(mutator) {
+          var state = window.SpecTempApp.getState();
+          var currentPhase1 = state.phase1 || {};
+          var before = JSON.stringify(currentPhase1);
+          var nextPhase1 = clone(currentPhase1);
+
+          mutator(nextPhase1);
+          normalizeDerivedFields(nextPhase1);
+
+          if (JSON.stringify(nextPhase1) !== before) {
+            window.SpecTempApp.setField('phase1', nextPhase1);
+          }
+        }
+
+        function normalizeDerivedFields(phase1) {
+          phase1.methodSelectionSummary = buildMethodSelectionSummary(phase1.methodSelections);
+          phase1.adoptionCandidatesSummary = buildRepeaterSummary(phase1.adoptionCandidates);
+          phase1.holdItemsSummary = buildRepeaterSummary(phase1.holdItems);
+          phase1.reviewPointsSummary = buildRepeaterSummary(phase1.reviewPoints);
+          phase1.phase2HandoffSummary = canPersistPreview(phase1) ? buildPreviewBody(phase1) : '';
+        }
+
+        function getPhase1() {
+          var state = window.SpecTempApp.getState();
+          var phase1 = state.phase1 || {};
+
+          if (!isPlainObject(phase1.questions)) {
+            phase1.questions = {};
+          }
+
+          if (!isPlainObject(phase1.team)) {
+            phase1.team = {};
+          }
+
+          if (!Array.isArray(phase1.methodSelections)) {
+            phase1.methodSelections = [];
+          }
+
+          if (!Array.isArray(phase1.adoptionCandidates)) {
+            phase1.adoptionCandidates = [];
+          }
+
+          if (!Array.isArray(phase1.holdItems)) {
+            phase1.holdItems = [];
+          }
+
+          if (!Array.isArray(phase1.reviewPoints)) {
+            phase1.reviewPoints = [];
+          }
+
+          return phase1;
+        }
+
+        function readMethodCatalog() {
+          var rows = document.querySelectorAll('.table-wrap tbody tr');
+          var result = [];
+          var index;
+          var cells;
+
+          for (index = 0; index < rows.length; index += 1) {
+            cells = rows[index].querySelectorAll('td');
+            if (cells.length < 8) {
+              continue;
+            }
+            result.push({
+              name: getText(cells[0]),
+              category: getText(cells[1]),
+              description: getText(cells[2]),
+              goodFor: getText(cells[3]),
+              notGoodFor: getText(cells[4]),
+              compatibility: getText(cells[5]),
+              difficulty: getText(cells[6]),
+              recommendation: getText(cells[7])
+            });
+          }
+
+          return result;
+        }
+
+        function buildMethodCard(method, selection) {
+          return '' +
+            '<article class="method-card ' + getMethodCardClass(selection.decision) + '" data-method-name="' + escapeHtml(method.name) + '">' +
+              '<div class="method-card__top">' +
+                '<div>' +
+                  '<div class="method-card__meta">' +
+                    '<span class="method-tag">' + escapeHtml(method.category) + '</span>' +
+                    '<span class="method-tag method-tag--ghost">おすすめ ' + escapeHtml(method.recommendation) + '</span>' +
+                  '</div>' +
+                  '<h3>' + escapeHtml(method.name) + '</h3>' +
+                '</div>' +
+                '<span class="decision-pill ' + getDecisionPillClass(selection.decision) + '" data-method-status>' + escapeHtml(getDecisionLabel(selection.decision)) + '</span>' +
+              '</div>' +
+              '<p class="method-card__summary">' + escapeHtml(method.description) + '</p>' +
+              '<div class="method-card__hint"><strong>向いている場面</strong><span>' + escapeHtml(method.goodFor) + '</span></div>' +
+              '<div class="method-card__hint"><strong>見送り検討のヒント</strong><span>' + escapeHtml(method.notGoodFor) + '</span></div>' +
+              '<div class="method-card__meta-line"><span>相性: ' + escapeHtml(method.compatibility) + '</span><span>難易度: ' + escapeHtml(method.difficulty) + '</span></div>' +
+              '<div class="method-card__fields">' +
+                '<label class="field-stack">' +
+                  '<span class="spec-field__label">判定</span>' +
+                  '<select class="interactive-select" data-method-field="decision">' + buildDecisionOptions(selection.decision) + '</select>' +
+                '</label>' +
+                '<label class="field-stack">' +
+                  '<span class="spec-field__label">理由</span>' +
+                  '<textarea class="interactive-textarea" data-method-field="reason">' + escapeHtml(selection.reason || '') + '</textarea>' +
+                '</label>' +
+                '<div class="input-row">' +
+                  '<label class="field-stack">' +
+                    '<span class="spec-field__label">担当者</span>' +
+                    '<input class="interactive-input" type="text" value="' + escapeHtml(selection.owner || '') + '" data-method-field="owner">' +
+                  '</label>' +
+                  '<label class="field-stack">' +
+                    '<span class="spec-field__label">レビュー状況</span>' +
+                    '<select class="interactive-select" data-method-field="reviewStatus">' + buildReviewOptions(selection.reviewStatus || '') + '</select>' +
+                  '</label>' +
+                '</div>' +
+              '</div>' +
+            '</article>';
+        }
+
+        function upsertMethodSelection(phase1, methodName, selection) {
+          var list = Array.isArray(phase1.methodSelections) ? phase1.methodSelections.slice() : [];
+          var index = findMethodSelectionIndex(list, methodName);
+          var next = {
+            name: methodName,
+            decision: sanitizeText(selection.decision),
+            reason: sanitizeText(selection.reason),
+            owner: sanitizeText(selection.owner),
+            reviewStatus: sanitizeText(selection.reviewStatus)
+          };
+
+          if (!hasMethodContent(next)) {
+            if (index !== -1) {
+              list.splice(index, 1);
+            }
+            phase1.methodSelections = list;
+            return;
+          }
+
+          if (index === -1) {
+            list.push(next);
+          } else {
+            list[index] = next;
+          }
+
+          phase1.methodSelections = list;
+        }
+
+        function sanitizeMethodSelections(list) {
+          var result = [];
+          var source = Array.isArray(list) ? list : [];
+          var index;
+          var item;
+          var normalized;
+
+          for (index = 0; index < source.length; index += 1) {
+            item = source[index] || {};
+            normalized = {
+              name: sanitizeText(item.name),
+              decision: sanitizeText(item.decision),
+              reason: sanitizeText(item.reason),
+              owner: sanitizeText(item.owner),
+              reviewStatus: sanitizeText(item.reviewStatus)
+            };
+
+            if (normalized.name && hasMethodContent(normalized)) {
+              result.push(normalized);
+            }
+          }
+
+          return result;
+        }
+
+        function sanitizeRepeaterItems(list, key) {
+          var source = Array.isArray(list) ? list : [];
+          var result = [];
+          var index;
+          var item;
+
+          for (index = 0; index < source.length; index += 1) {
+            item = source[index] || {};
+            result.push({
+              title: sanitizeText(item.title),
+              note: sanitizeText(item.note),
+              owner: sanitizeText(item.owner)
+            });
+          }
+
+          return result;
+        }
+
+        function createRepeaterItem(key, title) {
+          return {
+            title: sanitizeText(title),
+            note: '',
+            owner: ''
+          };
+        }
+
+        function buildMethodSelectionSummary(list) {
+          var entries = [];
+          var source = Array.isArray(list) ? list : [];
+          var index;
+          var item;
+          var details;
+
+          for (index = 0; index < source.length; index += 1) {
+            item = source[index];
+            if (!item || !item.name || !item.decision) {
+              continue;
+            }
+            details = [];
+            if (item.reason) {
+              details.push(item.reason);
+            }
+            if (item.owner) {
+              details.push('担当 ' + item.owner);
+            }
+            if (item.reviewStatus) {
+              details.push('レビュー ' + getReviewStatusLabel(item.reviewStatus));
+            }
+            entries.push(getDecisionLabel(item.decision) + ': ' + item.name + (details.length ? '（' + details.join(' / ') + '）' : ''));
+          }
+
+          return entries.join(' / ');
+        }
+
+        function buildRepeaterSummary(list) {
+          return getRepeaterTitles(list).join(' / ');
+        }
+
+        function buildDisplayPreviewText(phase1) {
+          if (canPersistPreview(phase1)) {
+            return buildPreviewBody(phase1);
+          }
+
+          return buildPreviewPlaceholder(phase1);
+        }
+
+        function buildPreviewBody(phase1) {
+          var lines = [];
+          var adopted = joinList(uniqueList(getDecisionSummaries(phase1.methodSelections, 'adopt', false).concat(getRepeaterTitles(phase1.adoptionCandidates))), '未設定');
+          var held = joinList(uniqueList(getDecisionSummaries(phase1.methodSelections, 'hold', false).concat(getRepeaterTitles(phase1.holdItems))), '未設定');
+          var rejected = joinList(getDecisionSummaries(phase1.methodSelections, 'reject', false), '未設定');
+          var reviewPoints = joinList(getRepeaterTitles(phase1.reviewPoints), '未設定');
+
+          lines.push('検討テーマ: ' + phase1.focusTopic);
+          lines.push('主用途: ' + (phase1.questions.primaryUseCase || '未入力'));
+          lines.push('利用者視点への慣れ: ' + (phase1.questions.userPerspectiveMaturity || '未入力'));
+          lines.push('最大の痛み: ' + (phase1.questions.mainPainPoint || '未入力') + (phase1.questions.mainPainPointNote ? ' / 補足: ' + phase1.questions.mainPainPointNote : ''));
+          lines.push('進め方: ' + (phase1.questions.projectCadence || '未入力'));
+          lines.push('テンプレートの軽さ: ' + (phase1.questions.templateWeight || '未入力'));
+          lines.push('採用候補: ' + adopted);
+          lines.push('保留事項: ' + held);
+          lines.push('見送り: ' + rejected);
+          lines.push('レビュー観点: ' + reviewPoints);
+          lines.push('選定メモ: ' + (phase1.selectionMemo || '未記入'));
+          lines.push('主担当: ' + (phase1.team.owner || '未設定'));
+          lines.push('レビュー担当: ' + (phase1.team.reviewer || '未設定'));
+          lines.push('レビュー状況: ' + getReviewStatusLabel(phase1.team.reviewStatus));
+          lines.push('引き継ぎメモ: ' + (phase1.team.handoffMemo || '未記入'));
+
+          return lines.join('\n');
+        }
+
+        function buildPreviewPlaceholder(phase1) {
+          var missing = [];
+
+          if (!isFilled(phase1.focusTopic)) {
+            missing.push('検討テーマ');
+          }
+
+          if (!isQuestionsComplete(phase1.questions)) {
+            missing.push('5つの質問');
+          }
+
+          if (!isFilled(phase1.methodSelectionSummary)) {
+            missing.push('手法判定');
+          }
+
+          if (!isFilled(phase1.adoptionCandidatesSummary)) {
+            missing.push('採用候補');
+          }
+
+          if (!isFilled(phase1.holdItemsSummary)) {
+            missing.push('保留事項');
+          }
+
+          if (!isFilled(phase1.reviewPointsSummary)) {
+            missing.push('レビュー観点');
+          }
+
+          if (!isFilled(phase1.team.owner)) {
+            missing.push('主担当');
+          }
+
+          if (!isFilled(phase1.team.reviewStatus)) {
+            missing.push('レビュー状況');
+          }
+
+          if (!isFilled(phase1.team.handoffMemo)) {
+            missing.push('引き継ぎメモ');
+          }
+
+          return '入力途中です。次を埋めると phase2 に引き継ぐ要約が固まります: ' + (missing.length ? missing.join(' / ') : '必要項目なし');
+        }
+
+        function canPersistPreview(phase1) {
+          return isFilled(phase1.focusTopic) &&
+            isQuestionsComplete(phase1.questions) &&
+            isFilled(phase1.methodSelectionSummary) &&
+            isFilled(phase1.adoptionCandidatesSummary) &&
+            isFilled(phase1.holdItemsSummary) &&
+            isFilled(phase1.reviewPointsSummary) &&
+            isFilled(phase1.team.owner) &&
+            isFilled(phase1.team.reviewStatus) &&
+            isFilled(phase1.team.handoffMemo);
+        }
+
+        function isQuestionsComplete(questions) {
+          return isFilled(questions.primaryUseCase) &&
+            isFilled(questions.userPerspectiveMaturity) &&
+            isFilled(questions.mainPainPoint) &&
+            isFilled(questions.projectCadence) &&
+            isFilled(questions.templateWeight);
+        }
+
+        function getMethodSelectionMap(list) {
+          var source = Array.isArray(list) ? list : [];
+          var result = {};
+          var index;
+
+          for (index = 0; index < source.length; index += 1) {
+            result[source[index].name] = source[index];
+          }
+
+          return result;
+        }
+
+        function getMethodCounts(phase1) {
+          var list = Array.isArray(phase1.methodSelections) ? phase1.methodSelections : [];
+          var counts = {
+            adopt: 0,
+            hold: 0,
+            reject: 0,
+            pending: methodCatalog.length
+          };
+          var index;
+
+          for (index = 0; index < list.length; index += 1) {
+            if (list[index].decision === 'adopt') {
+              counts.adopt += 1;
+            } else if (list[index].decision === 'hold') {
+              counts.hold += 1;
+            } else if (list[index].decision === 'reject') {
+              counts.reject += 1;
+            }
+          }
+
+          counts.pending = Math.max(methodCatalog.length - counts.adopt - counts.hold - counts.reject, 0);
+          return counts;
+        }
+
+        function getDecisionSummaries(list, decision, withDetails) {
+          var source = Array.isArray(list) ? list : [];
+          var result = [];
+          var index;
+          var item;
+          var details;
+
+          for (index = 0; index < source.length; index += 1) {
+            item = source[index];
+            if (!item || item.decision !== decision) {
+              continue;
+            }
+            if (!withDetails || !item.reason) {
+              result.push(item.name);
+              continue;
+            }
+            details = item.reason;
+            if (item.owner) {
+              details += ' / 担当 ' + item.owner;
+            }
+            result.push(item.name + ' - ' + details);
+          }
+
+          return result;
+        }
+
+        function getRepeaterTitles(list) {
+          var source = Array.isArray(list) ? list : [];
+          var result = [];
+          var index;
+
+          for (index = 0; index < source.length; index += 1) {
+            if (source[index] && source[index].title) {
+              result.push(source[index].title);
+            }
+          }
+
+          return result;
+        }
+
+        function getRepeaterSummaries(list, prefix) {
+          var source = Array.isArray(list) ? list : [];
+          var result = [];
+          var index;
+          var item;
+          var text;
+
+          for (index = 0; index < source.length; index += 1) {
+            item = source[index];
+            if (!item || !item.title) {
+              continue;
+            }
+            text = prefix + ': ' + item.title;
+            if (item.note) {
+              text += ' - ' + item.note;
+            }
+            if (item.owner) {
+              text += ' / 担当 ' + item.owner;
+            }
+            result.push(text);
+          }
+
+          return result;
+        }
+
+        function setListContent(listElement, items, emptyText) {
+          var html = [];
+          var source = Array.isArray(items) ? items : [];
+          var filtered = [];
+          var index;
+
+          if (!listElement) {
+            return;
+          }
+
+          for (index = 0; index < source.length; index += 1) {
+            if (isFilled(source[index])) {
+              filtered.push(source[index]);
+            }
+          }
+
+          if (!filtered.length) {
+            listElement.innerHTML = '<li>' + escapeHtml(emptyText) + '</li>';
+            return;
+          }
+
+          for (index = 0; index < filtered.length; index += 1) {
+            html.push('<li>' + escapeHtml(filtered[index]) + '</li>');
+          }
+
+          listElement.innerHTML = html.join('');
+        }
+
+        function updateMethodCardVisual(card, decision) {
+          var status = card.querySelector('[data-method-status]');
+
+          card.classList.remove('is-adopt', 'is-hold', 'is-reject');
+
+          if (decision) {
+            card.classList.add('is-' + decision);
+          }
+
+          if (status) {
+            status.className = 'decision-pill ' + getDecisionPillClass(decision);
+            status.textContent = getDecisionLabel(decision);
+          }
+        }
+
+        function findMethodSelectionIndex(list, methodName) {
+          var index;
+
+          for (index = 0; index < list.length; index += 1) {
+            if (list[index].name === methodName) {
+              return index;
+            }
+          }
+
+          return -1;
+        }
+
+        function hasMethodContent(item) {
+          return isFilled(item.decision) || isFilled(item.reason) || isFilled(item.owner) || isFilled(item.reviewStatus);
+        }
+
+        function buildDecisionOptions(selected) {
+          return '' +
+            '<option value=""' + getSelectedAttr(selected, '') + '>未判定</option>' +
+            '<option value="adopt"' + getSelectedAttr(selected, 'adopt') + '>採用</option>' +
+            '<option value="hold"' + getSelectedAttr(selected, 'hold') + '>保留</option>' +
+            '<option value="reject"' + getSelectedAttr(selected, 'reject') + '>見送り</option>';
+        }
+
+        function buildReviewOptions(selected) {
+          return '' +
+            '<option value=""' + getSelectedAttr(selected, '') + '>未設定</option>' +
+            '<option value="not-started"' + getSelectedAttr(selected, 'not-started') + '>未レビュー</option>' +
+            '<option value="preparing"' + getSelectedAttr(selected, 'preparing') + '>レビュー準備中</option>' +
+            '<option value="in-review"' + getSelectedAttr(selected, 'in-review') + '>レビュー中</option>' +
+            '<option value="approved"' + getSelectedAttr(selected, 'approved') + '>承認済み</option>' +
+            '<option value="needs-update"' + getSelectedAttr(selected, 'needs-update') + '>要修正</option>';
+        }
+
+        function getSelectedAttr(selected, expected) {
+          return selected === expected ? ' selected' : '';
+        }
+
+        function getDecisionLabel(decision) {
+          return decisionLabels[decision || ''] || decisionLabels[''];
+        }
+
+        function getReviewStatusLabel(status) {
+          return reviewStatusLabels[status || ''] || reviewStatusLabels[''];
+        }
+
+        function getDecisionPillClass(decision) {
+          return 'decision-pill--' + (decision || 'unset');
+        }
+
+        function getMethodCardClass(decision) {
+          return decision ? 'is-' + decision : '';
+        }
+
+        function getText(element) {
+          return sanitizeInlineText(element.textContent || '');
+        }
+
+        function sanitizeText(value) {
+          return String(value == null ? '' : value).trim();
+        }
+
+        function sanitizeInlineText(value) {
+          return String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
+        }
+
+        function isFilled(value) {
+          return typeof value === 'string' ? value.trim().length > 0 : Boolean(value);
+        }
+
+        function joinList(list, fallback) {
+          return list.length ? list.join(' / ') : fallback;
+        }
+
+        function uniqueList(list) {
+          var seen = {};
+          var result = [];
+          var index;
+          var value;
+
+          for (index = 0; index < list.length; index += 1) {
+            value = list[index];
+            if (!isFilled(value) || seen[value]) {
+              continue;
+            }
+            seen[value] = true;
+            result.push(value);
+          }
+
+          return result;
+        }
+
+        function escapeHtml(value) {
+          return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function clone(value) {
+          return JSON.parse(JSON.stringify(value || {}));
+        }
+
+        function isPlainObject(value) {
+          return Object.prototype.toString.call(value) === '[object Object]';
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

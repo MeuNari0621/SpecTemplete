@@ -4,21 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>横断プロジェクト・ワーキング 会議用テンプレート</title>
+  <link rel="stylesheet" href="./assets/common.css">
+  <script src="./assets/common.js" defer></script>
   <style>
     :root {
-      --bg: #f3f6fb;
+      --bg: #f4f6fb;
       --surface: #ffffff;
-      --surface-alt: #f8fafc;
+      --surface-alt: #f7f9fd;
+      --surface-soft: #eef4ff;
       --text: #1f2937;
       --muted: #5b6472;
-      --line: #d8e0ec;
+      --line: #d7deea;
       --accent: #1d4ed8;
-      --accent-soft: #dbeafe;
-      --good: #047857;
+      --accent-strong: #1e3a8a;
+      --accent-soft: rgba(219, 234, 254, 0.95);
+      --good: #0f766e;
       --good-soft: #d1fae5;
       --warn: #b45309;
       --warn-soft: #fef3c7;
-      --shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+      --danger: #c2410c;
+      --danger-soft: #ffedd5;
+      --shadow: 0 18px 44px rgba(15, 23, 42, 0.08);
     }
 
     * { box-sizing: border-box; }
@@ -26,13 +32,13 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 260px, #eef2f7 100%);
+      background: linear-gradient(180deg, #eaf2ff 0%, var(--bg) 260px, #edf1f8 100%);
       color: var(--text);
       line-height: 1.6;
     }
 
     .container {
-      width: min(1280px, calc(100% - 32px));
+      width: min(1440px, calc(100% - 32px));
       margin: 0 auto;
       padding: 32px 0 56px;
     }
@@ -40,121 +46,490 @@
     .hero,
     .panel {
       background: var(--surface);
-      border: 1px solid rgba(216, 224, 236, 0.9);
-      border-radius: 20px;
+      border: 1px solid rgba(215, 222, 234, 0.92);
+      border-radius: 24px;
       box-shadow: var(--shadow);
+      margin-bottom: 24px;
     }
 
-    .hero { padding: 28px; margin-bottom: 24px; }
-    .panel { padding: 24px; margin-bottom: 24px; }
-    .eyebrow {
+    .hero {
+      padding: 30px;
+      background:
+        radial-gradient(circle at top right, rgba(191, 219, 254, 0.72), transparent 28%),
+        linear-gradient(135deg, #ffffff 0%, #f6f9ff 60%, #eef4ff 100%);
+    }
+
+    .panel {
+      padding: 24px;
+    }
+
+    .eyebrow,
+    .status-pill,
+    .tag,
+    .item-status,
+    .metric-value {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px;
       border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .eyebrow {
+      padding: 6px 12px;
       background: var(--accent-soft);
       color: var(--accent);
       font-size: 13px;
-      font-weight: 700;
       letter-spacing: 0.02em;
     }
 
-    h1, h2, h3 { margin: 0 0 12px; line-height: 1.3; }
-    h1 { font-size: clamp(28px, 4vw, 42px); margin-top: 14px; }
-    p { margin: 0 0 12px; color: var(--muted); }
-
-    .grid { display: grid; gap: 16px; }
-    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
-    .card,
-    .field,
-    .table-wrap {
-      background: var(--surface-alt);
-      border: 1px solid var(--line);
-      border-radius: 16px;
+    h1, h2, h3, h4 {
+      margin: 0 0 12px;
+      line-height: 1.3;
     }
 
-    .card,
-    .field { padding: 18px; }
-
-    .field-label {
-      display: block;
-      margin-bottom: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #1e3a8a;
-      letter-spacing: 0.02em;
+    h1 {
+      font-size: clamp(30px, 4vw, 44px);
+      margin-top: 16px;
     }
 
-    .placeholder,
-    .mini-box {
-      border: 1px dashed #93c5fd;
-      border-radius: 12px;
-      background: #f8fbff;
-      color: #4b5563;
+    h2 {
+      font-size: clamp(24px, 3vw, 30px);
     }
 
-    .placeholder {
-      min-height: 96px;
-      padding: 14px;
+    p {
+      margin: 0;
+      color: var(--muted);
     }
 
-    .placeholder.compact { min-height: 72px; }
-    .placeholder.large { min-height: 140px; }
-    .mini-box { min-height: 56px; padding: 12px; }
-
-    .list { margin: 0; padding-left: 20px; color: var(--muted); }
-    .list li { margin-bottom: 8px; }
-
-    .table-wrap { overflow-x: auto; padding: 0; }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 760px;
-      background: var(--surface);
-      border-radius: 16px;
-      overflow: hidden;
+    .hero-copy {
+      max-width: 900px;
     }
 
-    th, td {
-      padding: 14px 12px;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
-      text-align: left;
-      font-size: 14px;
-    }
-
-    thead th {
-      background: #eef4ff;
-      color: #1e3a8a;
-      font-size: 13px;
+    .tag-row,
+    .links,
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
+      margin-top: 18px;
     }
 
     .tag {
-      display: inline-flex;
-      align-items: center;
       min-height: 34px;
       padding: 0 12px;
-      border-radius: 999px;
-      background: #eff6ff;
       border: 1px solid #bfdbfe;
+      background: #eff6ff;
       color: #1e40af;
       font-size: 13px;
+    }
+
+    .links {
+      margin-top: 20px;
+    }
+
+    .links a,
+    .action-button,
+    .secondary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+    }
+
+    .links a,
+    .secondary-button {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: var(--accent);
+    }
+
+    .action-button {
+      border: 1px solid rgba(29, 78, 216, 0.24);
+      background: linear-gradient(135deg, #dbeafe, #eff6ff);
+      color: var(--accent-strong);
+    }
+
+    .links a:hover,
+    .action-button:hover,
+    .secondary-button:hover,
+    .links a:focus-visible,
+    .action-button:focus-visible,
+    .secondary-button:focus-visible {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(29, 78, 216, 0.14);
+      outline: none;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .panel-kicker {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--accent-strong);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .status-pill {
+      min-height: 34px;
+      padding: 0 14px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .status-pill.is-ready {
+      background: var(--good-soft);
+      color: var(--good);
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .field,
+    .summary-card,
+    .metric-card,
+    .repeater-card,
+    .preview-block,
+    .preview-header,
+    .empty-state,
+    .callout {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface-alt);
+    }
+
+    .field,
+    .summary-card,
+    .metric-card,
+    .callout,
+    .preview-block,
+    .empty-state {
+      padding: 18px;
+    }
+
+    .field-label,
+    .row-field__label,
+    .summary-card h3,
+    .metric-label,
+    .preview-block h3,
+    .preview-header h3 {
+      color: var(--accent-strong);
+    }
+
+    .field-label,
+    .row-field__label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .field-help,
+    .row-field__help,
+    .empty-state p,
+    .summary-card p,
+    .summary-card dd,
+    .preview-meta span,
+    .preview-block p,
+    .preview-block li,
+    .preview-table td,
+    .preview-table th {
+      font-size: 14px;
+    }
+
+    .field-help,
+    .row-field__help,
+    .summary-card dd,
+    .empty-state p {
+      color: var(--muted);
+    }
+
+    .spec-input,
+    .spec-textarea,
+    .spec-select {
+      width: 100%;
+    }
+
+    .spec-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    [data-invalid="true"] {
+      border-color: #f59e0b;
+      background: #fff8eb;
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.18);
+    }
+
+    .required-flag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      margin-left: 8px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      vertical-align: middle;
+    }
+
+    .usage-grid,
+    .validation-grid,
+    .phase-grid,
+    .preview-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .usage-grid,
+    .validation-grid,
+    .preview-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .phase-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .callout {
+      background: linear-gradient(135deg, #f8fbff, #eef4ff);
+      color: var(--accent-strong);
+      font-size: 14px;
       font-weight: 700;
     }
 
+    .metric-card {
+      display: grid;
+      gap: 8px;
+      min-height: 132px;
+      align-content: start;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .metric-value {
+      min-height: 38px;
+      padding: 0 14px;
+      background: #eff6ff;
+      color: var(--accent-strong);
+      font-size: 20px;
+      font-weight: 800;
+      justify-self: start;
+    }
+
+    .metric-note {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .validation-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.9fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .warning-list,
+    .guide-list,
+    .preview-card-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .warning-list li,
+    .guide-list li,
+    .preview-card-list li {
+      margin-bottom: 10px;
+    }
+
+    .warning-list li.is-good {
+      color: var(--good);
+      font-weight: 700;
+    }
+
+    .section-status-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .section-status-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid #dbe4f0;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .section-status-card strong {
+      color: var(--warn);
+    }
+
+    .section-status-card strong.is-complete {
+      color: var(--good);
+    }
+
+    .summary-card dl {
+      margin: 0;
+    }
+
+    .summary-card dt {
+      margin-top: 12px;
+      color: var(--accent-strong);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .summary-card dt:first-child {
+      margin-top: 0;
+    }
+
+    .summary-card dd {
+      margin: 4px 0 0;
+      white-space: pre-wrap;
+    }
+
+    .bridge-value.is-missing {
+      color: var(--warn);
+      font-weight: 700;
+    }
+
+    .hidden-validation {
+      display: none;
+    }
+
+    .repeater-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .repeater-card {
+      padding: 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    }
+
+    .repeater-card.is-complete {
+      border-color: rgba(15, 118, 110, 0.35);
+      background: linear-gradient(180deg, #ffffff 0%, #f4fffb 100%);
+    }
+
+    .repeater-card__header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .item-index {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--accent-strong);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .repeater-card h3 {
+      margin-top: 8px;
+      margin-bottom: 0;
+      font-size: 20px;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .item-status {
+      min-height: 30px;
+      padding: 0 10px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .item-status.is-complete {
+      background: var(--good-soft);
+      color: var(--good);
+    }
+
+    .row-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .row-field {
+      display: block;
+    }
+
+    .row-field--wide {
+      grid-column: 1 / -1;
+    }
+
     .note {
-      margin-top: 18px;
+      margin-top: 16px;
       padding: 14px 16px;
       border-radius: 14px;
       border: 1px solid #c7d2fe;
@@ -163,51 +538,266 @@
       font-size: 14px;
     }
 
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 18px;
+    .empty-state {
+      text-align: center;
+      border-style: dashed;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
     }
 
-    .links a {
+    .preview-panel {
+      padding-bottom: 28px;
+    }
+
+    .print-sheet {
+      display: grid;
+      gap: 20px;
+    }
+
+    .preview-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.8fr);
+      gap: 16px;
+      background: linear-gradient(135deg, #ffffff 0%, #eef4ff 100%);
+    }
+
+    .preview-eyebrow {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      min-height: 42px;
-      padding: 0 16px;
+      min-height: 30px;
+      padding: 0 10px;
       border-radius: 999px;
-      text-decoration: none;
+      background: #dbeafe;
+      color: var(--accent-strong);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .preview-header p {
+      margin-top: 8px;
+      font-size: 15px;
+    }
+
+    .preview-meta {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .preview-meta div {
+      display: grid;
+      gap: 4px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(191, 219, 254, 0.92);
+    }
+
+    .preview-meta strong {
+      color: var(--accent-strong);
+      font-size: 16px;
+    }
+
+    .preview-alert {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      background: #fff8eb;
+      color: var(--warn);
+      font-size: 14px;
       font-weight: 700;
-      border: 1px solid #bfdbfe;
-      background: #eff6ff;
-      color: #1d4ed8;
+    }
+
+    .preview-alert.is-good {
+      border-color: rgba(15, 118, 110, 0.28);
+      background: #effcf7;
+      color: var(--good);
+    }
+
+    .preview-grid > div {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+
+    .preview-grid h4 {
+      margin-bottom: 8px;
+      color: var(--accent-strong);
+      font-size: 15px;
+    }
+
+    .preview-table-wrap {
+      overflow-x: auto;
+    }
+
+    .preview-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .preview-table th,
+    .preview-table td {
+      padding: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .preview-table th {
+      background: #eef4ff;
+      color: var(--accent-strong);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .preview-card-list {
+      display: grid;
+      gap: 12px;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .preview-card-list li {
+      margin-bottom: 0;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+
+    .preview-card-list strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--accent-strong);
+      font-size: 15px;
+    }
+
+    .preview-card-list p {
+      margin-top: 6px;
+      white-space: pre-wrap;
+    }
+
+    .screen-only {
+      display: inline-flex;
+    }
+
+    @media (max-width: 1120px) {
+      .grid-4,
+      .usage-grid,
+      .validation-grid,
+      .preview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .validation-layout,
+      .preview-header {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 960px) {
-      .container { width: min(100% - 24px, 1280px); padding-top: 24px; }
-      .hero, .panel { padding: 18px; border-radius: 16px; }
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-      table { min-width: 680px; }
+      .container {
+        width: min(100% - 24px, 1440px);
+        padding-top: 24px;
+      }
+
+      .hero,
+      .panel {
+        padding: 18px;
+        border-radius: 18px;
+      }
+
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .phase-grid,
+      .usage-grid,
+      .validation-grid,
+      .preview-grid,
+      .row-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .panel-head,
+      .repeater-card__header {
+        flex-direction: column;
+      }
+
+      .item-actions {
+        justify-content: flex-start;
+      }
+    }
+
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .spec-shell,
+      .hero,
+      .editor-only,
+      .screen-only,
+      .links {
+        display: none !important;
+      }
+
+      .container {
+        width: 100%;
+        padding: 0;
+      }
+
+      .panel:not(.preview-panel) {
+        display: none !important;
+      }
+
+      .preview-panel {
+        margin: 0;
+        padding: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .preview-header,
+      .preview-block,
+      .preview-alert {
+        border-color: #d1d5db;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      .preview-panel .panel-head {
+        margin-bottom: 12px;
+      }
     }
   </style>
 </head>
-<body>
+<body data-spec-page="meeting">
   <main class="container">
-    <section class="hero">
-      <span class="eyebrow">実用品 / 会議でそのまま使う単体テンプレート</span>
-      <h1>横断プロジェクト・ワーキング 会議用テンプレート</h1>
-      <p>フェーズ1・フェーズ2で絞り込んだ最小構成を、1回の会議でそのまま使える形にまとめたテンプレートです。議題整理、役割決定、実行化、記録を1ファイルで完結できます。</p>
+    <section class="hero editor-only">
+      <span class="eyebrow">Meeting / 対話しながら要件定義書を固める単体ページ</span>
+      <div class="hero-copy">
+        <h1>横断プロジェクト・ワーキング 会議用テンプレート</h1>
+        <p>このページでは、フェーズ1・フェーズ2の shared state を引き継ぎながら、会議中の入力内容を要件定義書プレビューへ反映します。必須項目が揃うと最低限の出力版として印刷 / PDF 保存しやすい状態になります。</p>
+      </div>
       <div class="tag-row">
-        <span class="tag">会議キャンバス</span>
-        <span class="tag">SMART</span>
-        <span class="tag">SIPOC</span>
-        <span class="tag">As-Is / To-Be</span>
-        <span class="tag">MoSCoW</span>
-        <span class="tag">RACI</span>
-        <span class="tag">WBS</span>
-        <span class="tag">DoD</span>
-        <span class="tag">Decision Log</span>
+        <span class="tag">会議基本情報</span>
+        <span class="tag">要件項目</span>
+        <span class="tag">意思決定</span>
+        <span class="tag">タスク</span>
+        <span class="tag">リスク / 課題</span>
+        <span class="tag">レビュー運用</span>
+        <span class="tag">印刷 / PDF</span>
       </div>
       <div class="links">
         <a href="./project-working-group-methods-phase1.html">フェーズ1を見る</a>
@@ -215,191 +805,1375 @@
       </div>
     </section>
 
+    <section class="panel usage-panel editor-only">
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">Workflow</span>
+          <h2>使い方と保存</h2>
+          <p>利用者はソースコードを編集せず、上部の共通ツールバーとこのページの入力欄だけを使います。必須項目ベースの出力版を整えつつ、必要に応じて任意項目を追記してください。localStorage の自動保存、JSON の書き出し / 読み込み、別PCへの受け渡しは共通ツールバー前提です。</p>
+        </div>
+        <div class="callout">初回は左から順に埋めてください。必須項目の未入力はこのページ内でも警告し、上部の共通進捗にも反映します。任意項目は必要に応じて補えます。</div>
+      </div>
+      <div class="usage-grid">
+        <article class="summary-card">
+          <h3>会議前</h3>
+          <ul class="guide-list">
+            <li>フェーズ1の検討テーマ、フェーズ2の採用方針を別ページで先に入力する</li>
+            <li>共通テーマは上部ツールバーで設定する</li>
+            <li>このページでは会議名、開催日、責任者、版番号を先に入れる</li>
+          </ul>
+        </article>
+        <article class="summary-card">
+          <h3>会議中</h3>
+          <ul class="guide-list">
+            <li>要件項目、意思決定、タスク、リスク / 課題を行追加しながら埋める</li>
+            <li>未入力警告が消えたら、最低限の出力版として印刷 / PDF 保存しやすい状態になる</li>
+            <li>担当者と次回確認日を会議中に確定する</li>
+          </ul>
+        </article>
+        <article class="summary-card">
+          <h3>保存 / 復元</h3>
+          <ul class="guide-list">
+            <li>同じPCでは localStorage から自動復元される</li>
+            <li>チームへ渡すときは JSON 書き出しで状態を共有する</li>
+            <li>読み込んだ JSON もこのページの繰り返し項目とプレビューへ即時反映される</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
     <section class="panel">
-      <h2>0. 会議基本情報</h2>
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">Meeting Setup</span>
+          <h2>1. 会議基本情報</h2>
+          <p>会議の目的、背景、スコープを要件定義書の冒頭情報として残します。</p>
+        </div>
+        <span class="status-pill" data-meeting-readiness>未入力を確認中</span>
+      </div>
       <div class="grid grid-3">
         <div class="field">
-          <span class="field-label">会議名</span>
-          <div class="placeholder compact">例: 在庫確認業務の横断改善ワーキング</div>
+          <label class="field-label" for="meeting-session-title">会議名<span class="required-flag">必須</span></label>
+          <input id="meeting-session-title" class="spec-input" type="text" placeholder="例: 在庫確認業務の横断改善ワーキング" data-bind="meeting.sessionTitle" data-required="true" data-bind-label="会議名">
         </div>
         <div class="field">
-          <span class="field-label">日時 / 時間枠</span>
-          <div class="placeholder compact">例: 2026/05/10 14:00-15:30</div>
+          <label class="field-label" for="meeting-date">開催日<span class="required-flag">必須</span></label>
+          <input id="meeting-date" class="spec-input" type="date" data-bind="meeting.details.scheduledDate" data-required="true" data-bind-label="開催日">
         </div>
         <div class="field">
-          <span class="field-label">参加者</span>
-          <div class="placeholder compact">部門 / 役割 / 主要関係者</div>
+          <label class="field-label" for="meeting-timebox">時間枠</label>
+          <input id="meeting-timebox" class="spec-input" type="text" placeholder="例: 14:00-15:30 / 90分" data-bind="meeting.details.timebox" data-bind-label="時間枠">
+        </div>
+      </div>
+      <div class="grid grid-3" style="margin-top: 16px;">
+        <div class="field">
+          <label class="field-label" for="meeting-participants">参加者</label>
+          <textarea id="meeting-participants" class="spec-textarea" placeholder="部門 / 役割 / 主要関係者" data-bind="meeting.participants" data-bind-label="参加者"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="meeting-action-focus">今回の主アクション<span class="required-flag">必須</span></label>
+          <textarea id="meeting-action-focus" class="spec-textarea" placeholder="例: 在庫照会フローの現状課題と次回までの担当を確定する" data-bind="meeting.actionFocus" data-required="true" data-bind-label="今回の主アクション"></textarea>
+          <p class="field-help">会議で最終的に何を前進させるかを、1つの文に寄せて残します。</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="meeting-background">背景 / 解決したい状況<span class="required-flag">必須</span></label>
+          <textarea id="meeting-background" class="spec-textarea" placeholder="現状の痛み、詰まり、手戻り、遅延、利用者への影響" data-bind="meeting.details.background" data-required="true" data-bind-label="背景 / 解決したい状況"></textarea>
+        </div>
+      </div>
+      <div class="grid grid-3" style="margin-top: 16px;">
+        <div class="field">
+          <label class="field-label" for="meeting-in-scope">スコープ内</label>
+          <textarea id="meeting-in-scope" class="spec-textarea" placeholder="今回の会議で対象に含める範囲" data-bind="meeting.details.inScope" data-bind-label="スコープ内"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="meeting-out-scope">スコープ外</label>
+          <textarea id="meeting-out-scope" class="spec-textarea" placeholder="今回は扱わない前提や論点" data-bind="meeting.details.outScope" data-bind-label="スコープ外"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="meeting-success-measure">成功指標</label>
+          <textarea id="meeting-success-measure" class="spec-textarea" placeholder="例: 一次回答までの時間、確認回数、差し戻し件数" data-bind="meeting.details.successMeasure" data-bind-label="成功指標"></textarea>
         </div>
       </div>
     </section>
 
     <section class="panel">
-      <h2>1. 会議キャンバス + SMART</h2>
-      <div class="grid grid-2">
-        <div class="field">
-          <span class="field-label">Agenda（今日扱う論点）</span>
-          <div class="placeholder">例: 現状の詰まり箇所、優先改善案、次回までの担当分担</div>
-        </div>
-        <div class="field">
-          <span class="field-label">Decision（今日決めること）</span>
-          <div class="placeholder">例: 今回着手する改善対象、責任者、完了条件</div>
-        </div>
-        <div class="field">
-          <span class="field-label">Action（会議後に動くこと）</span>
-          <div class="placeholder">例: 調査、試行、周知、次回確認事項</div>
-        </div>
-        <div class="field">
-          <span class="field-label">SMART 目標</span>
-          <div class="placeholder">Specific / Measurable / Achievable / Relevant / Time-bound を満たす一文を書く</div>
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">Team Operations</span>
+          <h2>2. 担当者・レビュー・版管理</h2>
+          <p>チームで受け渡しできるように責任分担、レビュー状況、次回確認、版管理を固定します。</p>
         </div>
       </div>
-    </section>
-
-    <section class="panel">
-      <h2>2. SIPOC + As-Is / To-Be</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Supplier</th>
-              <th>Input</th>
-              <th>Process</th>
-              <th>Output</th>
-              <th>Customer</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><div class="mini-box">入力を渡す部門・人</div></td>
-              <td><div class="mini-box">依頼・データ・材料</div></td>
-              <td><div class="mini-box">対象業務の流れ</div></td>
-              <td><div class="mini-box">成果物・通知・処理結果</div></td>
-              <td><div class="mini-box">受け手・利用者・次工程</div></td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="grid grid-3">
+        <div class="field">
+          <label class="field-label" for="meeting-owner">ドキュメント責任者<span class="required-flag">必須</span></label>
+          <input id="meeting-owner" class="spec-input" type="text" placeholder="例: プロジェクトオーナー / PM" data-bind="meeting.team.owner" data-required="true" data-bind-label="ドキュメント責任者">
+        </div>
+        <div class="field">
+          <label class="field-label" for="meeting-facilitator">会議進行役</label>
+          <input id="meeting-facilitator" class="spec-input" type="text" placeholder="例: ファシリテーター名" data-bind="meeting.team.facilitator" data-bind-label="会議進行役">
+        </div>
+        <div class="field">
+          <label class="field-label" for="meeting-recorder">記録担当</label>
+          <input id="meeting-recorder" class="spec-input" type="text" placeholder="例: 書記名" data-bind="meeting.team.recorder" data-bind-label="記録担当">
+        </div>
+      </div>
+      <div class="grid grid-3" style="margin-top: 16px;">
+        <div class="field">
+          <label class="field-label" for="meeting-reviewers">レビュアー / 確認先</label>
+          <textarea id="meeting-reviewers" class="spec-textarea" placeholder="部門名、承認者、レビュー参加者" data-bind="meeting.team.reviewers" data-bind-label="レビュアー / 確認先"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="meeting-review-status">レビュー状況<span class="required-flag">必須</span></label>
+          <select id="meeting-review-status" class="spec-select spec-input" data-bind="meeting.team.reviewStatus" data-required="true" data-bind-label="レビュー状況">
+            <option value="">選択してください</option>
+            <option value="未レビュー">未レビュー</option>
+            <option value="レビュー中">レビュー中</option>
+            <option value="条件付き承認">条件付き承認</option>
+            <option value="承認済み">承認済み</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="meeting-next-check">次回確認日<span class="required-flag">必須</span></label>
+          <input id="meeting-next-check" class="spec-input" type="date" data-bind="meeting.team.nextCheck" data-required="true" data-bind-label="次回確認日">
+        </div>
+      </div>
+      <div class="grid grid-3" style="margin-top: 16px;">
+        <div class="field">
+          <label class="field-label" for="meeting-version">版番号<span class="required-flag">必須</span></label>
+          <input id="meeting-version" class="spec-input" type="text" placeholder="例: v0.1 / v1.0" data-bind="meeting.team.version" data-required="true" data-bind-label="版番号">
+        </div>
+        <div class="field">
+          <label class="field-label" for="meeting-reviewed-at">レビュー実施日</label>
+          <input id="meeting-reviewed-at" class="spec-input" type="date" data-bind="meeting.team.reviewedAt" data-bind-label="レビュー実施日">
+        </div>
+        <div class="field">
+          <label class="field-label" for="meeting-distribution">共有先 / 受け渡し先</label>
+          <textarea id="meeting-distribution" class="spec-textarea" placeholder="次にこの要件定義書を渡す相手やチーム" data-bind="meeting.team.distribution" data-bind-label="共有先 / 受け渡し先"></textarea>
+        </div>
       </div>
       <div class="grid grid-2" style="margin-top: 16px;">
         <div class="field">
-          <span class="field-label">As-Is（現状）</span>
-          <div class="placeholder large">今どうなっているか。詰まり、待ち、重複、手戻りを短く書く。</div>
+          <label class="field-label" for="meeting-change-summary">今回の更新概要</label>
+          <textarea id="meeting-change-summary" class="spec-textarea" placeholder="今回の会議で追加・変更・保留にした内容" data-bind="meeting.team.changeSummary" data-bind-label="今回の更新概要"></textarea>
         </div>
         <div class="field">
-          <span class="field-label">To-Be（目指す状態）</span>
-          <div class="placeholder large">どうなっていれば良いか。会議後に共通認識にしたい姿を書く。</div>
+          <span class="field-label">受け渡しメモ</span>
+          <div class="callout">他メンバーへ渡すときは上部ツールバーから JSON を書き出し、受け取り側は同じツールバーで JSON を読み込みます。HTML 本体を編集する必要はありません。</div>
         </div>
       </div>
     </section>
 
     <section class="panel">
-      <h2>3. MoSCoW 優先順位付け</h2>
-      <div class="grid grid-2">
-        <div class="field">
-          <span class="field-label">Must</span>
-          <div class="placeholder">絶対に今回入れるもの</div>
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">Phase Bridge</span>
+          <h2>3. フェーズ1・フェーズ2の参照内容</h2>
+          <p>このページの出力版プレビューは、フェーズ1の検討テーマとフェーズ2の採用方針 / 運用条件を live 参照して構成します。</p>
         </div>
-        <div class="field">
-          <span class="field-label">Should</span>
-          <div class="placeholder">重要だが Must ほどではないもの</div>
+      </div>
+      <div class="phase-grid">
+        <article class="summary-card">
+          <h3>フェーズ1から引き継ぐ内容</h3>
+          <dl>
+            <dt>検討テーマ</dt>
+            <dd class="bridge-value" data-phase1-topic>未入力</dd>
+            <dt>選定メモ</dt>
+            <dd class="bridge-value" data-phase1-memo>未入力</dd>
+          </dl>
+        </article>
+        <article class="summary-card">
+          <h3>フェーズ2から引き継ぐ内容</h3>
+          <dl>
+            <dt>採用方針</dt>
+            <dd class="bridge-value" data-phase2-summary>未入力</dd>
+            <dt>展開メモ</dt>
+            <dd class="bridge-value" data-phase2-notes>未入力</dd>
+            <dt>運用体制</dt>
+            <dd class="bridge-value" data-phase2-ops-team>未入力</dd>
+            <dt>レビュー周期 / 版数</dt>
+            <dd class="bridge-value" data-phase2-ops-review>未入力</dd>
+            <dt>共有ルール / 引き継ぎ</dt>
+            <dd class="bridge-value" data-phase2-ops-share>未入力</dd>
+          </dl>
+        </article>
+      </div>
+      <div class="note">フェーズ1・フェーズ2が未入力でもこのページは使えますが、要件定義書プレビューには未入力警告を出し続けます。</div>
+    </section>
+
+    <section class="panel validation-panel editor-only">
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">Validation</span>
+          <h2>4. 必須チェックと進捗</h2>
+          <p>未入力項目をここで潰すと、上部ツールバーの共通進捗と出力版ビューの両方が整います。</p>
         </div>
-        <div class="field">
-          <span class="field-label">Could</span>
-          <div class="placeholder">余力があれば入れるもの</div>
-        </div>
-        <div class="field">
-          <span class="field-label">Won't</span>
-          <div class="placeholder">今回はやらないもの</div>
-        </div>
+      </div>
+      <div class="validation-grid">
+        <article class="metric-card">
+          <span class="metric-label">静的必須項目</span>
+          <strong class="metric-value" data-static-count>0 / 0</strong>
+          <p class="metric-note">会議情報、責任者、レビュー、版管理、フェーズ参照の入力状況です。</p>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">繰り返しセクション</span>
+          <strong class="metric-value" data-section-count>0 / 0</strong>
+          <p class="metric-note">要件項目、意思決定、タスク、リスク / 課題の完了セクション数です。</p>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">未入力警告</span>
+          <strong class="metric-value" data-missing-count>0</strong>
+          <p class="metric-note">0 になれば必須項目ベースで印刷 / PDF 保存しやすい状態です。任意項目は残る場合があります。</p>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">次回確認 / 版</span>
+          <strong class="metric-value" data-schedule-summary>未設定</strong>
+          <p class="metric-note" data-version-summary>版番号: 未設定</p>
+        </article>
+      </div>
+      <div class="validation-layout">
+        <article class="summary-card">
+          <h3>未入力警告</h3>
+          <ul class="warning-list" data-missing-list>
+            <li>読み込み中です。</li>
+          </ul>
+        </article>
+        <article class="summary-card">
+          <h3>繰り返し項目の進捗</h3>
+          <div class="section-status-list">
+            <div class="section-status-card"><span>要件項目</span><strong data-section-status="requirements">0 / 0</strong></div>
+            <div class="section-status-card"><span>意思決定</span><strong data-section-status="decisions">0 / 0</strong></div>
+            <div class="section-status-card"><span>タスク</span><strong data-section-status="tasks">0 / 0</strong></div>
+            <div class="section-status-card"><span>リスク / 課題</span><strong data-section-status="risks">0 / 0</strong></div>
+          </div>
+        </article>
+      </div>
+      <div class="hidden-validation">
+        <input type="hidden" data-bind="meeting.validation.requirementsReady" data-required="true" data-bind-label="要件項目の完了">
+        <input type="hidden" data-bind="meeting.validation.decisionsReady" data-required="true" data-bind-label="意思決定の完了">
+        <input type="hidden" data-bind="meeting.validation.tasksReady" data-required="true" data-bind-label="タスクの完了">
+        <input type="hidden" data-bind="meeting.validation.risksReady" data-required="true" data-bind-label="リスク / 課題の完了">
       </div>
     </section>
 
-    <section class="panel">
-      <h2>4. RACI + WBS（簡易版）</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>タスク</th>
-              <th>R</th>
-              <th>A</th>
-              <th>C</th>
-              <th>I</th>
-              <th>期限</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><div class="mini-box">タスク1</div></td>
-              <td><div class="mini-box">実行担当</div></td>
-              <td><div class="mini-box">責任者</div></td>
-              <td><div class="mini-box">相談先</div></td>
-              <td><div class="mini-box">共有先</div></td>
-              <td><div class="mini-box">yyyy/mm/dd</div></td>
-            </tr>
-            <tr>
-              <td><div class="mini-box">タスク2</div></td>
-              <td><div class="mini-box"></div></td>
-              <td><div class="mini-box"></div></td>
-              <td><div class="mini-box"></div></td>
-              <td><div class="mini-box"></div></td>
-              <td><div class="mini-box"></div></td>
-            </tr>
-            <tr>
-              <td><div class="mini-box">タスク3</div></td>
-              <td><div class="mini-box"></div></td>
-              <td><div class="mini-box"></div></td>
-              <td><div class="mini-box"></div></td>
-              <td><div class="mini-box"></div></td>
-              <td><div class="mini-box"></div></td>
-            </tr>
-          </tbody>
-        </table>
+    <section class="panel editor-only">
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">Requirements</span>
+          <h2>5. 要件項目</h2>
+          <p>最低1件以上を追加し、背景・受入条件・優先度・担当者まで埋めてください。</p>
+        </div>
+        <button type="button" class="action-button" data-add-section="requirements">要件項目を追加</button>
       </div>
+      <div class="repeater-list" data-list="requirements"></div>
     </section>
 
-    <section class="panel">
-      <h2>5. DoD + Decision Log</h2>
-      <div class="grid grid-2">
-        <div class="field">
-          <span class="field-label">Definition of Done（完了条件）</span>
-          <div class="placeholder large">例: 手順共有済み / 担当者合意済み / 試行1回完了 / 次回レビュー日設定済み</div>
+    <section class="panel editor-only">
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">Decisions</span>
+          <h2>6. 意思決定</h2>
+          <p>会議で決めたことと判断理由を記録し、レビュー状況と責任者を紐づけます。</p>
         </div>
-        <div class="field">
-          <span class="field-label">Decision Log（決定事項と理由）</span>
-          <div class="placeholder large">何を、なぜ、誰の合意で決めたかを残す</div>
-        </div>
+        <button type="button" class="action-button" data-add-section="decisions">意思決定を追加</button>
       </div>
+      <div class="repeater-list" data-list="decisions"></div>
     </section>
 
-    <section class="panel">
-      <h2>6. 補助欄（必要な場合だけ使う）</h2>
-      <div class="grid grid-3">
-        <div class="field">
-          <span class="field-label">カンバン</span>
-          <div class="placeholder large">To Do / Doing / Done</div>
+    <section class="panel editor-only">
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">Tasks</span>
+          <h2>7. タスク</h2>
+          <p>担当者、期限、進捗、成果物を明確にして、会議後すぐ動ける粒度にします。</p>
         </div>
-        <div class="field">
-          <span class="field-label">RAIDログ</span>
-          <div class="placeholder large">Risk / Assumption / Issue / Dependency</div>
-        </div>
-        <div class="field">
-          <span class="field-label">KPT</span>
-          <div class="placeholder large">Keep / Problem / Try</div>
-        </div>
+        <button type="button" class="action-button" data-add-section="tasks">タスクを追加</button>
       </div>
-      <div class="note">初回会議では必須欄だけ使えば十分です。補助欄は継続運用や論点管理が必要になった時だけ追加してください。</div>
+      <div class="repeater-list" data-list="tasks"></div>
     </section>
 
-    <section class="panel">
-      <h2>使い方の目安</h2>
-      <ul class="list">
-        <li>開始直後に「会議キャンバス」と「SMART」を埋める</li>
-        <li>対象範囲がズレそうなら「SIPOC」と「As-Is / To-Be」でそろえる</li>
-        <li>決めきれない時は「MoSCoW」で優先度を切る</li>
-        <li>会議終了前に必ず「RACI」「WBS」「DoD」「Decision Log」を残す</li>
-        <li>次回会議がある場合だけ「カンバン」「RAID」「KPT」を使う</li>
-      </ul>
+    <section class="panel editor-only">
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">Risks & Issues</span>
+          <h2>8. リスク / 課題</h2>
+          <p>課題だけでなく依存関係や前提もここに残しておくと、次回確認がぶれにくくなります。</p>
+        </div>
+        <button type="button" class="action-button" data-add-section="risks">リスク / 課題を追加</button>
+      </div>
+      <div class="repeater-list" data-list="risks"></div>
+    </section>
+
+    <section class="panel preview-panel">
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">Live Preview</span>
+          <h2>9. 要件定義書プレビュー / 出力版ビュー</h2>
+          <p>phase1 / phase2 の内容と meeting ページの入力をまとめて、必須項目ベースで印刷 / PDF 保存しやすい構成を確認できます。任意項目は必要に応じて補ってください。</p>
+        </div>
+        <div class="button-row screen-only">
+          <button type="button" class="action-button" data-action="print">印刷 / PDF 保存</button>
+        </div>
+      </div>
+      <article class="print-sheet" data-preview-root></article>
     </section>
   </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var SECTION_CONFIG = {
+        requirements: {
+          label: '要件項目',
+          fields: [
+            { key: 'title', label: '要件名', type: 'text', required: true, placeholder: '例: 一次回答を48時間以内に返せる' },
+            { key: 'priority', label: '優先度', type: 'select', required: true, options: ['', 'Must', 'Should', 'Could', 'Won\'t'] },
+            { key: 'owner', label: '担当者', type: 'text', required: true, placeholder: '例: 業務主管 / PM' },
+            { key: 'rationale', label: '背景 / ねらい', type: 'textarea', required: true, placeholder: 'なぜ必要か、どの痛みを解消するか' },
+            { key: 'acceptance', label: '受入条件', type: 'textarea', required: true, placeholder: '満たしたと判断する具体条件' }
+          ]
+        },
+        decisions: {
+          label: '意思決定',
+          fields: [
+            { key: 'topic', label: '論点', type: 'text', required: true, placeholder: '例: 対象業務の一次リリース範囲' },
+            { key: 'owner', label: '責任者', type: 'text', required: true, placeholder: '例: 意思決定者名' },
+            { key: 'reviewStatus', label: 'レビュー状況', type: 'select', required: true, options: ['', '未レビュー', 'レビュー中', '条件付き承認', '承認済み'] },
+            { key: 'decision', label: '決定内容', type: 'textarea', required: true, placeholder: '何を決めたかを明確に書く' },
+            { key: 'reason', label: '判断理由', type: 'textarea', required: true, placeholder: '採用理由、前提、懸念を残す' },
+            { key: 'dueDate', label: '次回確認日', type: 'date', required: false }
+          ]
+        },
+        tasks: {
+          label: 'タスク',
+          fields: [
+            { key: 'title', label: 'タスク名', type: 'text', required: true, placeholder: '例: 現状フローの調査票を配布する' },
+            { key: 'owner', label: '担当者', type: 'text', required: true, placeholder: '例: 担当チーム / 個人名' },
+            { key: 'dueDate', label: '期限', type: 'date', required: true },
+            { key: 'status', label: '進行状況', type: 'select', required: true, options: ['', '未着手', '進行中', 'レビュー待ち', '完了'] },
+            { key: 'linkedRequirement', label: '関連要件', type: 'text', required: false, placeholder: '例: 要件項目 1' },
+            { key: 'deliverable', label: '成果物 / 完了条件', type: 'textarea', required: false, placeholder: '何が揃えば完了とみなすか' }
+          ]
+        },
+        risks: {
+          label: 'リスク / 課題',
+          fields: [
+            { key: 'title', label: '件名', type: 'text', required: true, placeholder: '例: 現場確認フローの合意が取れていない' },
+            { key: 'type', label: '種別', type: 'select', required: true, options: ['', 'Risk', 'Issue', 'Dependency', 'Assumption'] },
+            { key: 'owner', label: '担当者', type: 'text', required: true, placeholder: '例: 調整担当者' },
+            { key: 'status', label: '状態', type: 'select', required: false, options: ['', '監視中', '対応中', '保留', '解消'] },
+            { key: 'impact', label: '影響', type: 'textarea', required: true, placeholder: 'どこに影響するか、何が止まるか' },
+            { key: 'response', label: '対応方針', type: 'textarea', required: true, placeholder: '回避策、緩和策、確認ポイント' }
+          ]
+        }
+      };
+
+      var STATIC_CHECKS = [
+        { path: 'meta.projectName', label: '共通テーマ' },
+        { path: 'phase1.focusTopic', label: 'フェーズ1の検討テーマ' },
+        { path: 'phase2.adoptionSummary', label: 'フェーズ2の採用方針' },
+        { path: 'meeting.sessionTitle', label: '会議名' },
+        { path: 'meeting.details.scheduledDate', label: '開催日' },
+        { path: 'meeting.actionFocus', label: '今回の主アクション' },
+        { path: 'meeting.details.background', label: '背景 / 解決したい状況' },
+        { path: 'meeting.team.owner', label: 'ドキュメント責任者' },
+        { path: 'meeting.team.reviewStatus', label: 'レビュー状況' },
+        { path: 'meeting.team.nextCheck', label: '次回確認日' },
+        { path: 'meeting.team.version', label: '版番号' }
+      ];
+
+      var ui = {
+        lists: {},
+        sectionStatus: {}
+      };
+      var isBound = false;
+      var importWrapped = false;
+
+      window.addEventListener('DOMContentLoaded', init);
+
+      function init() {
+        if (!window.SpecTempApp || !window.SpecTempApp.getState) {
+          window.requestAnimationFrame(init);
+          return;
+        }
+
+        cacheUi();
+        bindEvents();
+        wrapImportHook();
+        ensureMeetingState();
+        renderAll();
+      }
+
+      function cacheUi() {
+        var listNodes = document.querySelectorAll('[data-list]');
+        var statusNodes = document.querySelectorAll('[data-section-status]');
+        var index;
+        var node;
+
+        ui.phase1Topic = document.querySelector('[data-phase1-topic]');
+        ui.phase1Memo = document.querySelector('[data-phase1-memo]');
+        ui.phase2Summary = document.querySelector('[data-phase2-summary]');
+        ui.phase2Notes = document.querySelector('[data-phase2-notes]');
+        ui.phase2OpsTeam = document.querySelector('[data-phase2-ops-team]');
+        ui.phase2OpsReview = document.querySelector('[data-phase2-ops-review]');
+        ui.phase2OpsShare = document.querySelector('[data-phase2-ops-share]');
+        ui.missingList = document.querySelector('[data-missing-list]');
+        ui.meetingReadiness = document.querySelector('[data-meeting-readiness]');
+        ui.staticCount = document.querySelector('[data-static-count]');
+        ui.sectionCount = document.querySelector('[data-section-count]');
+        ui.missingCount = document.querySelector('[data-missing-count]');
+        ui.scheduleSummary = document.querySelector('[data-schedule-summary]');
+        ui.versionSummary = document.querySelector('[data-version-summary]');
+        ui.previewRoot = document.querySelector('[data-preview-root]');
+
+        for (index = 0; index < listNodes.length; index += 1) {
+          node = listNodes[index];
+          ui.lists[node.getAttribute('data-list')] = node;
+        }
+
+        for (index = 0; index < statusNodes.length; index += 1) {
+          node = statusNodes[index];
+          ui.sectionStatus[node.getAttribute('data-section-status')] = node;
+        }
+      }
+
+      function bindEvents() {
+        if (isBound) {
+          return;
+        }
+
+        document.addEventListener('click', handleClick);
+        document.addEventListener('input', handleInput, true);
+        document.addEventListener('change', handleInput, true);
+        window.addEventListener('storage', handleStorageRefresh);
+        isBound = true;
+      }
+
+      function wrapImportHook() {
+        var app = window.SpecTempApp;
+        var originalImport;
+
+        if (importWrapped || !app || !app.importStateText) {
+          return;
+        }
+
+        originalImport = app.importStateText;
+        app.importStateText = function (text) {
+          originalImport(text);
+          ensureMeetingState();
+          renderAll();
+        };
+
+        importWrapped = true;
+      }
+
+      function handleStorageRefresh() {
+        window.setTimeout(function () {
+          ensureMeetingState();
+          renderAll();
+        }, 0);
+      }
+
+      function handleClick(event) {
+        var addButton = event.target.closest('[data-add-section]');
+        var removeButton = event.target.closest('[data-remove-section]');
+        var actionButton = event.target.closest('[data-action]');
+
+        if (addButton) {
+          addItem(addButton.getAttribute('data-add-section'));
+          return;
+        }
+
+        if (removeButton) {
+          removeItem(removeButton.getAttribute('data-remove-section'), Number(removeButton.getAttribute('data-index')));
+          return;
+        }
+
+        if (actionButton && actionButton.getAttribute('data-action') === 'print') {
+          window.print();
+        }
+      }
+
+      function handleInput(event) {
+        var target = event.target;
+
+        if (!target) {
+          return;
+        }
+
+        if (target.hasAttribute('data-row-field')) {
+          updateRowField(target);
+          return;
+        }
+
+        if (target.hasAttribute('data-bind')) {
+          window.requestAnimationFrame(renderDerived);
+        }
+      }
+
+      function addItem(sectionId) {
+        var meeting = getMeetingState();
+
+        if (!Array.isArray(meeting[sectionId])) {
+          meeting[sectionId] = [];
+        }
+
+        meeting[sectionId].push(createEmptyItem(sectionId));
+        persistMeeting(meeting);
+        renderAll();
+      }
+
+      function removeItem(sectionId, index) {
+        var meeting = getMeetingState();
+
+        if (!Array.isArray(meeting[sectionId]) || !meeting[sectionId][index]) {
+          return;
+        }
+
+        meeting[sectionId].splice(index, 1);
+        persistMeeting(meeting);
+        renderAll();
+      }
+
+      function updateRowField(target) {
+        var sectionId = target.getAttribute('data-section');
+        var index = Number(target.getAttribute('data-index'));
+        var fieldKey = target.getAttribute('data-row-field');
+        var meeting = getMeetingState();
+
+        if (!Array.isArray(meeting[sectionId]) || !meeting[sectionId][index]) {
+          return;
+        }
+
+        meeting[sectionId][index][fieldKey] = readFieldValue(target);
+        persistMeeting(meeting);
+        refreshRowCard(sectionId, index, meeting);
+        renderDerived();
+      }
+
+      function readFieldValue(target) {
+        if (target.type === 'checkbox') {
+          return target.checked ? 'true' : '';
+        }
+
+        return target.value || '';
+      }
+
+      function ensureMeetingState() {
+        var currentState = getSharedState();
+        var currentMeeting = isPlainObject(currentState.meeting) ? currentState.meeting : {};
+        var normalizedMeeting = normalizeMeeting(currentMeeting);
+
+        backfillMeetingTeamFromPhase2(currentMeeting, currentState, normalizedMeeting);
+        applyValidationFlags(normalizedMeeting);
+
+        if (JSON.stringify(currentMeeting) !== JSON.stringify(normalizedMeeting)) {
+          window.SpecTempApp.setField('meeting', normalizedMeeting);
+        }
+      }
+
+      function persistMeeting(meeting) {
+        applyValidationFlags(meeting);
+        window.SpecTempApp.setField('meeting', meeting);
+      }
+
+      function renderAll() {
+        var meeting = getMeetingState();
+
+        renderEditorLists(meeting);
+        renderDerived();
+      }
+
+      function renderDerived() {
+        var state = getSharedState();
+        var meeting = normalizeMeeting(state.meeting);
+        var validation = computeValidation(state, meeting);
+
+        renderPhaseBridge(state);
+        renderValidation(validation, meeting);
+        renderPreview(state, meeting, validation);
+      }
+
+      function getPhase2Operations(state) {
+        var phase2 = isPlainObject(state.phase2) ? state.phase2 : {};
+
+        return normalizePhase2Operations(phase2.operations);
+      }
+
+      function normalizePhase2Operations(candidate) {
+        return normalizeSimpleObject(candidate, {
+          owner: '',
+          facilitator: '',
+          recorder: '',
+          reviewCycle: '',
+          versionLabel: '',
+          shareRules: '',
+          handoverNotes: '',
+          operationHorizon: '',
+          meetingWindow: '',
+          completionRule: ''
+        });
+      }
+
+      function backfillMeetingTeamFromPhase2(rawMeeting, state, meeting) {
+        var rawTeam = isPlainObject(rawMeeting.team) ? rawMeeting.team : {};
+        var operations = getPhase2Operations(state);
+        var mappings = [
+          { teamKey: 'owner', operationKey: 'owner' },
+          { teamKey: 'facilitator', operationKey: 'facilitator' },
+          { teamKey: 'recorder', operationKey: 'recorder' },
+          { teamKey: 'version', operationKey: 'versionLabel' }
+        ];
+        var index;
+        var mapping;
+        var currentValue;
+
+        for (index = 0; index < mappings.length; index += 1) {
+          mapping = mappings[index];
+          currentValue = asString(rawTeam[mapping.teamKey]);
+          if ((!isFilled(currentValue) || (mapping.teamKey === 'version' && currentValue === 'v0.1')) && isFilled(operations[mapping.operationKey])) {
+            meeting.team[mapping.teamKey] = operations[mapping.operationKey];
+          }
+        }
+      }
+
+      function renderEditorLists(meeting) {
+        var sectionIds = Object.keys(SECTION_CONFIG);
+        var index;
+        var sectionId;
+
+        for (index = 0; index < sectionIds.length; index += 1) {
+          sectionId = sectionIds[index];
+          if (ui.lists[sectionId]) {
+            ui.lists[sectionId].innerHTML = buildRepeaterMarkup(sectionId, meeting[sectionId]);
+          }
+        }
+      }
+
+      function buildRepeaterMarkup(sectionId, items) {
+        var config = SECTION_CONFIG[sectionId];
+        var index;
+        var markup = [];
+
+        if (!Array.isArray(items) || items.length === 0) {
+          return '<div class="empty-state"><h3>' + escapeHtml(config.label) + 'がまだありません</h3><p>上のボタンから追加してください。追加後、必須欄を埋めると共通進捗にも反映されます。</p></div>';
+        }
+
+        for (index = 0; index < items.length; index += 1) {
+          markup.push(buildRepeaterCard(sectionId, index, items[index]));
+        }
+
+        return markup.join('');
+      }
+
+      function buildRepeaterCard(sectionId, index, item) {
+        var config = SECTION_CONFIG[sectionId];
+        var missing = getItemMissingFields(sectionId, item);
+        var primaryKey = config.fields[0].key;
+        var title = isFilled(item[primaryKey]) ? item[primaryKey] : config.label + ' ' + String(index + 1);
+        var fieldMarkup = [];
+        var fieldIndex;
+
+        for (fieldIndex = 0; fieldIndex < config.fields.length; fieldIndex += 1) {
+          fieldMarkup.push(buildRepeaterField(sectionId, index, config.fields[fieldIndex], item));
+        }
+
+        return '' +
+          '<article class="repeater-card ' + (missing.length === 0 ? 'is-complete' : '') + '" data-row-card="' + escapeAttr(sectionId + ':' + String(index)) + '">' +
+            '<div class="repeater-card__header">' +
+              '<div>' +
+                '<span class="item-index">' + escapeHtml(config.label) + ' ' + pad2(index + 1) + '</span>' +
+                '<h3>' + escapeHtml(title) + '</h3>' +
+              '</div>' +
+              '<div class="item-actions">' +
+                '<span class="item-status ' + (missing.length === 0 ? 'is-complete' : '') + '" data-item-status>' + (missing.length === 0 ? '入力完了' : '未入力 ' + String(missing.length) + '件') + '</span>' +
+                '<button type="button" class="secondary-button" data-remove-section="' + escapeAttr(sectionId) + '" data-index="' + String(index) + '">削除</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="row-grid">' + fieldMarkup.join('') + '</div>' +
+          '</article>';
+      }
+
+      function buildRepeaterField(sectionId, index, fieldDef, item) {
+        var value = item[fieldDef.key] || '';
+        var isMissing = fieldDef.required && !isFilled(value);
+        var required = fieldDef.required ? '<span class="required-flag">必須</span>' : '';
+        var wrapperClass = fieldDef.type === 'textarea' ? 'row-field row-field--wide' : 'row-field';
+        var commonAttr = ' data-section="' + escapeAttr(sectionId) + '" data-index="' + String(index) + '" data-row-field="' + escapeAttr(fieldDef.key) + '" data-invalid="' + String(isMissing) + '" aria-label="' + escapeAttr(fieldDef.label) + '"';
+
+        if (fieldDef.type === 'textarea') {
+          return '' +
+            '<label class="' + wrapperClass + '">' +
+              '<span class="row-field__label">' + escapeHtml(fieldDef.label) + required + '</span>' +
+              '<textarea class="spec-textarea" placeholder="' + escapeAttr(fieldDef.placeholder || '') + '"' + commonAttr + '>' + escapeHtml(value) + '</textarea>' +
+            '</label>';
+        }
+
+        if (fieldDef.type === 'select') {
+          return '' +
+            '<label class="' + wrapperClass + '">' +
+              '<span class="row-field__label">' + escapeHtml(fieldDef.label) + required + '</span>' +
+              '<select class="spec-select spec-input"' + commonAttr + '>' + buildOptions(fieldDef.options, value) + '</select>' +
+            '</label>';
+        }
+
+        return '' +
+          '<label class="' + wrapperClass + '">' +
+            '<span class="row-field__label">' + escapeHtml(fieldDef.label) + required + '</span>' +
+            '<input class="spec-input" type="' + escapeAttr(fieldDef.type) + '" value="' + escapeAttr(value) + '" placeholder="' + escapeAttr(fieldDef.placeholder || '') + '"' + commonAttr + '>' +
+          '</label>';
+      }
+
+      function buildOptions(options, currentValue) {
+        var markup = [];
+        var index;
+        var option;
+
+        for (index = 0; index < options.length; index += 1) {
+          option = options[index];
+          markup.push('<option value="' + escapeAttr(option) + '"' + (option === currentValue ? ' selected' : '') + '>' + escapeHtml(option || '選択してください') + '</option>');
+        }
+
+        return markup.join('');
+      }
+
+      function refreshRowCard(sectionId, index, meeting) {
+        var card = document.querySelector('[data-row-card="' + sectionId + ':' + String(index) + '"]');
+        var item = Array.isArray(meeting[sectionId]) ? meeting[sectionId][index] : null;
+        var missing;
+        var status;
+        var fields;
+        var fieldIndex;
+        var fieldName;
+        var fieldDef;
+        var invalid;
+
+        if (!card || !item) {
+          return;
+        }
+
+        missing = getItemMissingFields(sectionId, item);
+        status = card.querySelector('[data-item-status]');
+        fields = card.querySelectorAll('[data-row-field]');
+
+        card.classList.toggle('is-complete', missing.length === 0);
+
+        if (status) {
+          status.textContent = missing.length === 0 ? '入力完了' : '未入力 ' + String(missing.length) + '件';
+          status.classList.toggle('is-complete', missing.length === 0);
+        }
+
+        for (fieldIndex = 0; fieldIndex < fields.length; fieldIndex += 1) {
+          fieldName = fields[fieldIndex].getAttribute('data-row-field');
+          fieldDef = getFieldDef(sectionId, fieldName);
+          invalid = Boolean(fieldDef && fieldDef.required && !isFilled(item[fieldName]));
+          fields[fieldIndex].setAttribute('data-invalid', String(invalid));
+        }
+      }
+
+      function renderPhaseBridge(state) {
+        var operations = getPhase2Operations(state);
+
+        setBridgeValue(ui.phase1Topic, getPathValue(state, 'phase1.focusTopic'));
+        setBridgeValue(ui.phase1Memo, getPathValue(state, 'phase1.selectionMemo'));
+        setBridgeValue(ui.phase2Summary, getPathValue(state, 'phase2.adoptionSummary'));
+        setBridgeValue(ui.phase2Notes, getPathValue(state, 'phase2.rolloutNotes'));
+        setBridgeValue(ui.phase2OpsTeam, joinFilledParts([
+          isFilled(operations.owner) ? 'オーナー: ' + operations.owner : '',
+          isFilled(operations.facilitator) ? '進行: ' + operations.facilitator : '',
+          isFilled(operations.recorder) ? '記録: ' + operations.recorder : ''
+        ]));
+        setBridgeValue(ui.phase2OpsReview, joinFilledParts([
+          isFilled(operations.reviewCycle) ? 'レビュー周期: ' + operations.reviewCycle : '',
+          isFilled(operations.versionLabel) ? '版数: ' + operations.versionLabel : ''
+        ]));
+        setBridgeValue(ui.phase2OpsShare, joinFilledParts([
+          isFilled(operations.shareRules) ? '共有ルール: ' + operations.shareRules : '',
+          isFilled(operations.handoverNotes) ? '引き継ぎメモ: ' + operations.handoverNotes : ''
+        ]));
+      }
+
+      function joinFilledParts(parts) {
+        var filled = [];
+        var index;
+
+        for (index = 0; index < parts.length; index += 1) {
+          if (isFilled(parts[index])) {
+            filled.push(String(parts[index]));
+          }
+        }
+
+        return filled.join(' / ');
+      }
+
+      function setBridgeValue(node, value) {
+        if (!node) {
+          return;
+        }
+
+        node.textContent = isFilled(value) ? String(value) : '未入力';
+        node.classList.toggle('is-missing', !isFilled(value));
+      }
+
+      function renderValidation(validation, meeting) {
+        var sectionIds = Object.keys(SECTION_CONFIG);
+        var index;
+        var sectionId;
+        var status;
+        var missingMarkup = [];
+
+        if (ui.staticCount) {
+          ui.staticCount.textContent = validation.staticDone + ' / ' + validation.staticTotal;
+        }
+
+        if (ui.sectionCount) {
+          ui.sectionCount.textContent = validation.completedSections + ' / ' + validation.totalSections;
+        }
+
+        if (ui.missingCount) {
+          ui.missingCount.textContent = String(validation.missingMessages.length);
+        }
+
+        if (ui.scheduleSummary) {
+          ui.scheduleSummary.textContent = formatDate(meeting.team.nextCheck) + ' / ' + (meeting.team.reviewStatus || '未設定');
+        }
+
+        if (ui.versionSummary) {
+          ui.versionSummary.textContent = '版番号: ' + (meeting.team.version || '未設定');
+        }
+
+        if (ui.meetingReadiness) {
+          ui.meetingReadiness.textContent = validation.missingMessages.length === 0 ? '最低限出力可能' : '未入力 ' + String(validation.missingMessages.length) + '件';
+          ui.meetingReadiness.classList.toggle('is-ready', validation.missingMessages.length === 0);
+        }
+
+        if (ui.missingList) {
+          if (validation.missingMessages.length === 0) {
+            ui.missingList.innerHTML = '<li class="is-good">必須項目は埋まっています。最低限の出力版として印刷 / PDF 保存しやすい状態です。任意項目は必要に応じて補ってください。</li>';
+          } else {
+            for (index = 0; index < validation.missingMessages.length; index += 1) {
+              missingMarkup.push('<li>' + escapeHtml(validation.missingMessages[index]) + '</li>');
+            }
+            ui.missingList.innerHTML = missingMarkup.join('');
+          }
+        }
+
+        for (index = 0; index < sectionIds.length; index += 1) {
+          sectionId = sectionIds[index];
+          status = validation.sectionStatus[sectionId];
+
+          if (ui.sectionStatus[sectionId]) {
+            ui.sectionStatus[sectionId].textContent = status.complete ? '完了' : status.done + ' / ' + status.total + ' 完了';
+            ui.sectionStatus[sectionId].classList.toggle('is-complete', status.complete);
+          }
+        }
+      }
+
+      function renderPreview(state, meeting, validation) {
+        var projectName = getPathValue(state, 'meta.projectName') || '未設定';
+        var updatedAt = getPathValue(state, 'meta.updatedAt');
+        var operations = getPhase2Operations(state);
+
+        if (!ui.previewRoot) {
+          return;
+        }
+
+        ui.previewRoot.innerHTML = [
+          '<section class="preview-header">',
+            '<div>',
+              '<span class="preview-eyebrow">Interactive Requirements Document</span>',
+              '<h3>' + escapeHtml(projectName) + '</h3>',
+              '<p>' + escapeHtml(meeting.sessionTitle || '会議名未設定') + '</p>',
+            '</div>',
+            '<div class="preview-meta">',
+              '<div><span>版番号</span><strong>' + escapeHtml(meeting.team.version || '未設定') + '</strong></div>',
+              '<div><span>レビュー状況</span><strong>' + escapeHtml(meeting.team.reviewStatus || '未設定') + '</strong></div>',
+              '<div><span>次回確認</span><strong>' + escapeHtml(formatDate(meeting.team.nextCheck)) + '</strong></div>',
+              '<div><span>最終更新</span><strong>' + escapeHtml(formatDate(updatedAt)) + '</strong></div>',
+            '</div>',
+          '</section>',
+          '<div class="preview-alert ' + (validation.missingMessages.length === 0 ? 'is-good' : '') + '">' +
+            escapeHtml(validation.missingMessages.length === 0 ? 'phase1 / phase2 と meeting の必須入力は揃っています。最低限の出力版として印刷または PDF 保存できますが、任意項目は必要に応じて補ってください。' : '未入力があります。上の警告リストを埋めると、最低限の出力版として配布しやすくなります。') +
+          '</div>',
+          '<section class="preview-block">',
+            '<h3>1. 背景と目的</h3>',
+            '<div class="preview-grid">',
+              '<div><h4>今回の主アクション</h4><p>' + renderText(meeting.actionFocus) + '</p></div>',
+              '<div><h4>背景 / 解決したい状況</h4><p>' + renderText(meeting.details.background) + '</p></div>',
+              '<div><h4>参加者</h4><p>' + renderText(meeting.participants) + '</p></div>',
+              '<div><h4>会議開催情報</h4><p>' + escapeHtml(formatDate(meeting.details.scheduledDate)) + (isFilled(meeting.details.timebox) ? ' / ' + escapeHtml(meeting.details.timebox) : '') + '</p></div>',
+              '<div><h4>スコープ</h4><p><strong>対象:</strong> ' + renderInlineText(meeting.details.inScope) + '<br><strong>対象外:</strong> ' + renderInlineText(meeting.details.outScope) + '</p></div>',
+              '<div><h4>成功指標</h4><p>' + renderText(meeting.details.successMeasure) + '</p></div>',
+            '</div>',
+          '</section>',
+          '<section class="preview-block">',
+            '<h3>2. フェーズ参照</h3>',
+            '<div class="preview-grid">',
+              '<div><h4>フェーズ1の検討テーマ</h4><p>' + renderText(getPathValue(state, 'phase1.focusTopic')) + '</p><p>' + renderText(getPathValue(state, 'phase1.selectionMemo')) + '</p></div>',
+              '<div><h4>フェーズ2の採用方針</h4><p>' + renderText(getPathValue(state, 'phase2.adoptionSummary')) + '</p><p>' + renderText(getPathValue(state, 'phase2.rolloutNotes')) + '</p></div>',
+              '<div><h4>フェーズ2の運用体制</h4><p><strong>オーナー:</strong> ' + renderInlineText(operations.owner) + '<br><strong>進行:</strong> ' + renderInlineText(operations.facilitator) + '<br><strong>記録:</strong> ' + renderInlineText(operations.recorder) + '</p></div>',
+              '<div><h4>フェーズ2のレビュー / 共有</h4><p><strong>レビュー周期:</strong> ' + renderInlineText(operations.reviewCycle) + '<br><strong>版数:</strong> ' + renderInlineText(operations.versionLabel) + '</p><p><strong>共有ルール:</strong><br>' + renderText(operations.shareRules) + '</p><p><strong>引き継ぎメモ:</strong><br>' + renderText(operations.handoverNotes) + '</p></div>',
+              '<div><h4>フェーズ2の運用前提</h4><p><strong>運用期間:</strong> ' + renderInlineText(operations.operationHorizon) + '<br><strong>会議時間:</strong> ' + renderInlineText(operations.meetingWindow) + '<br><strong>完了条件:</strong> ' + renderInlineText(operations.completionRule) + '</p></div>',
+              '<div><h4>責任者 / 進行 / 記録</h4><p><strong>責任者:</strong> ' + renderInlineText(meeting.team.owner) + '<br><strong>進行:</strong> ' + renderInlineText(meeting.team.facilitator) + '<br><strong>記録:</strong> ' + renderInlineText(meeting.team.recorder) + '</p></div>',
+              '<div><h4>レビュアー / 共有先</h4><p><strong>レビュアー:</strong> ' + renderInlineText(meeting.team.reviewers) + '<br><strong>共有先:</strong> ' + renderInlineText(meeting.team.distribution) + '</p></div>',
+              '<div><h4>更新概要</h4><p>' + renderText(meeting.team.changeSummary) + '</p></div>',
+              '<div><h4>レビュー実施日</h4><p>' + escapeHtml(formatDate(meeting.team.reviewedAt)) + '</p></div>',
+            '</div>',
+          '</section>',
+          '<section class="preview-block">',
+            '<h3>3. 要件項目</h3>',
+            renderRequirementPreview(meeting.requirements),
+          '</section>',
+          '<section class="preview-block">',
+            '<h3>4. 意思決定</h3>',
+            renderDecisionPreview(meeting.decisions),
+          '</section>',
+          '<section class="preview-block">',
+            '<h3>5. 実行タスク</h3>',
+            renderTaskPreview(meeting.tasks),
+          '</section>',
+          '<section class="preview-block">',
+            '<h3>6. リスク / 課題</h3>',
+            renderRiskPreview(meeting.risks),
+          '</section>',
+          '<section class="preview-block">',
+            '<h3>7. レビューと次回確認</h3>',
+            '<div class="preview-grid">',
+              '<div><h4>レビュー状況</h4><p>' + renderInlineText(meeting.team.reviewStatus) + '</p></div>',
+              '<div><h4>次回確認日</h4><p>' + escapeHtml(formatDate(meeting.team.nextCheck)) + '</p></div>',
+              '<div><h4>版番号</h4><p>' + renderInlineText(meeting.team.version) + '</p></div>',
+              '<div><h4>受け渡し時の注意</h4><p>同じ HTML を開き、上部ツールバーから JSON を読み込む運用を前提にしています。</p></div>',
+            '</div>',
+          '</section>'
+        ].join('');
+      }
+
+      function renderRequirementPreview(items) {
+        var index;
+        var markup = [];
+        var item;
+
+        if (!Array.isArray(items) || items.length === 0) {
+          return '<p>要件項目がまだありません。</p>';
+        }
+
+        for (index = 0; index < items.length; index += 1) {
+          item = items[index];
+          markup.push(
+            '<li>' +
+              '<strong>' + escapeHtml(item.title || '未設定の要件') + '</strong>' +
+              '<p><strong>優先度:</strong> ' + renderInlineText(item.priority) + ' / <strong>担当者:</strong> ' + renderInlineText(item.owner) + '</p>' +
+              '<p><strong>背景 / ねらい:</strong><br>' + renderText(item.rationale) + '</p>' +
+              '<p><strong>受入条件:</strong><br>' + renderText(item.acceptance) + '</p>' +
+            '</li>'
+          );
+        }
+
+        return '<ol class="preview-card-list">' + markup.join('') + '</ol>';
+      }
+
+      function renderDecisionPreview(items) {
+        var index;
+        var markup = [];
+        var item;
+
+        if (!Array.isArray(items) || items.length === 0) {
+          return '<p>意思決定がまだありません。</p>';
+        }
+
+        for (index = 0; index < items.length; index += 1) {
+          item = items[index];
+          markup.push(
+            '<li>' +
+              '<strong>' + escapeHtml(item.topic || '未設定の論点') + '</strong>' +
+              '<p><strong>決定内容:</strong><br>' + renderText(item.decision) + '</p>' +
+              '<p><strong>判断理由:</strong><br>' + renderText(item.reason) + '</p>' +
+              '<p><strong>責任者:</strong> ' + renderInlineText(item.owner) + ' / <strong>レビュー状況:</strong> ' + renderInlineText(item.reviewStatus) + (isFilled(item.dueDate) ? ' / <strong>次回確認:</strong> ' + escapeHtml(formatDate(item.dueDate)) : '') + '</p>' +
+            '</li>'
+          );
+        }
+
+        return '<ol class="preview-card-list">' + markup.join('') + '</ol>';
+      }
+
+      function renderTaskPreview(items) {
+        var index;
+        var rows = [];
+        var item;
+
+        if (!Array.isArray(items) || items.length === 0) {
+          return '<p>タスクがまだありません。</p>';
+        }
+
+        for (index = 0; index < items.length; index += 1) {
+          item = items[index];
+          rows.push(
+            '<tr>' +
+              '<td>' + renderInlineText(item.title) + '</td>' +
+              '<td>' + renderInlineText(item.owner) + '</td>' +
+              '<td>' + escapeHtml(formatDate(item.dueDate)) + '</td>' +
+              '<td>' + renderInlineText(item.status) + '</td>' +
+              '<td>' + renderInlineText(item.linkedRequirement) + '</td>' +
+              '<td>' + renderInlineText(item.deliverable) + '</td>' +
+            '</tr>'
+          );
+        }
+
+        return '' +
+          '<div class="preview-table-wrap">' +
+            '<table class="preview-table">' +
+              '<thead><tr><th>タスク</th><th>担当者</th><th>期限</th><th>進行状況</th><th>関連要件</th><th>成果物 / 完了条件</th></tr></thead>' +
+              '<tbody>' + rows.join('') + '</tbody>' +
+            '</table>' +
+          '</div>';
+      }
+
+      function renderRiskPreview(items) {
+        var index;
+        var rows = [];
+        var item;
+
+        if (!Array.isArray(items) || items.length === 0) {
+          return '<p>リスク / 課題がまだありません。</p>';
+        }
+
+        for (index = 0; index < items.length; index += 1) {
+          item = items[index];
+          rows.push(
+            '<tr>' +
+              '<td>' + renderInlineText(item.title) + '</td>' +
+              '<td>' + renderInlineText(item.type) + '</td>' +
+              '<td>' + renderInlineText(item.owner) + '</td>' +
+              '<td>' + renderInlineText(item.status) + '</td>' +
+              '<td>' + renderInlineText(item.impact) + '</td>' +
+              '<td>' + renderInlineText(item.response) + '</td>' +
+            '</tr>'
+          );
+        }
+
+        return '' +
+          '<div class="preview-table-wrap">' +
+            '<table class="preview-table">' +
+              '<thead><tr><th>件名</th><th>種別</th><th>担当者</th><th>状態</th><th>影響</th><th>対応方針</th></tr></thead>' +
+              '<tbody>' + rows.join('') + '</tbody>' +
+            '</table>' +
+          '</div>';
+      }
+
+      function computeValidation(state, meeting) {
+        var result = {
+          staticDone: 0,
+          staticTotal: STATIC_CHECKS.length,
+          completedSections: 0,
+          totalSections: Object.keys(SECTION_CONFIG).length,
+          sectionStatus: {},
+          missingMessages: []
+        };
+        var index;
+        var sectionIds = Object.keys(SECTION_CONFIG);
+        var sectionId;
+        var items;
+        var itemIndex;
+        var itemMissing;
+
+        for (index = 0; index < STATIC_CHECKS.length; index += 1) {
+          if (isFilled(getPathValue(state, STATIC_CHECKS[index].path))) {
+            result.staticDone += 1;
+          } else {
+            result.missingMessages.push(STATIC_CHECKS[index].label + ' を入力してください。');
+          }
+        }
+
+        for (index = 0; index < sectionIds.length; index += 1) {
+          sectionId = sectionIds[index];
+          items = Array.isArray(meeting[sectionId]) ? meeting[sectionId] : [];
+          result.sectionStatus[sectionId] = {
+            total: items.length,
+            done: 0,
+            complete: false
+          };
+
+          if (items.length === 0) {
+            result.missingMessages.push(SECTION_CONFIG[sectionId].label + ' を1件以上追加してください。');
+            continue;
+          }
+
+          for (itemIndex = 0; itemIndex < items.length; itemIndex += 1) {
+            itemMissing = getItemMissingFields(sectionId, items[itemIndex]);
+            if (itemMissing.length === 0) {
+              result.sectionStatus[sectionId].done += 1;
+            } else {
+              result.missingMessages.push(SECTION_CONFIG[sectionId].label + ' ' + String(itemIndex + 1) + ': ' + itemMissing.join(' / ') + ' を入力してください。');
+            }
+          }
+
+          result.sectionStatus[sectionId].complete = result.sectionStatus[sectionId].done === items.length;
+
+          if (result.sectionStatus[sectionId].complete) {
+            result.completedSections += 1;
+          }
+        }
+
+        return result;
+      }
+
+      function applyValidationFlags(meeting) {
+        var sectionIds = Object.keys(SECTION_CONFIG);
+        var index;
+        var sectionId;
+        var items;
+        var complete;
+
+        if (!isPlainObject(meeting.validation)) {
+          meeting.validation = {};
+        }
+
+        for (index = 0; index < sectionIds.length; index += 1) {
+          sectionId = sectionIds[index];
+          items = Array.isArray(meeting[sectionId]) ? meeting[sectionId] : [];
+          complete = items.length > 0 && countCompleteItems(sectionId, items) === items.length;
+          meeting.validation[sectionId + 'Ready'] = complete ? 'complete' : '';
+        }
+      }
+
+      function countCompleteItems(sectionId, items) {
+        var count = 0;
+        var index;
+
+        for (index = 0; index < items.length; index += 1) {
+          if (getItemMissingFields(sectionId, items[index]).length === 0) {
+            count += 1;
+          }
+        }
+
+        return count;
+      }
+
+      function getItemMissingFields(sectionId, item) {
+        var fields = SECTION_CONFIG[sectionId].fields;
+        var missing = [];
+        var index;
+
+        for (index = 0; index < fields.length; index += 1) {
+          if (fields[index].required && !isFilled(item[fields[index].key])) {
+            missing.push(fields[index].label);
+          }
+        }
+
+        return missing;
+      }
+
+      function getFieldDef(sectionId, fieldKey) {
+        var fields = SECTION_CONFIG[sectionId].fields;
+        var index;
+
+        for (index = 0; index < fields.length; index += 1) {
+          if (fields[index].key === fieldKey) {
+            return fields[index];
+          }
+        }
+
+        return null;
+      }
+
+      function getSharedState() {
+        return window.SpecTempApp.getState();
+      }
+
+      function getMeetingState() {
+        return normalizeMeeting(getSharedState().meeting);
+      }
+
+      function normalizeMeeting(candidate) {
+        var source = cloneValue(isPlainObject(candidate) ? candidate : {});
+
+        source.sessionTitle = asString(source.sessionTitle);
+        source.participants = asString(source.participants);
+        source.actionFocus = asString(source.actionFocus);
+        source.details = normalizeSimpleObject(source.details, {
+          scheduledDate: '',
+          timebox: '',
+          background: '',
+          inScope: '',
+          outScope: '',
+          successMeasure: ''
+        });
+        source.team = normalizeSimpleObject(source.team, {
+          owner: '',
+          facilitator: '',
+          recorder: '',
+          reviewers: '',
+          reviewStatus: '',
+          nextCheck: '',
+          version: 'v0.1',
+          reviewedAt: '',
+          changeSummary: '',
+          distribution: ''
+        });
+        source.requirements = normalizeItems(source.requirements, 'requirements');
+        source.decisions = normalizeItems(source.decisions, 'decisions');
+        source.tasks = normalizeItems(source.tasks, 'tasks');
+        source.risks = normalizeItems(source.risks, 'risks');
+        source.validation = normalizeSimpleObject(source.validation, {
+          requirementsReady: '',
+          decisionsReady: '',
+          tasksReady: '',
+          risksReady: ''
+        });
+
+        return source;
+      }
+
+      function normalizeSimpleObject(candidate, defaults) {
+        var source = isPlainObject(candidate) ? candidate : {};
+        var result = {};
+        var keys = Object.keys(defaults);
+        var index;
+
+        for (index = 0; index < keys.length; index += 1) {
+          result[keys[index]] = isFilled(source[keys[index]]) ? String(source[keys[index]]) : defaults[keys[index]];
+        }
+
+        return result;
+      }
+
+      function normalizeItems(candidate, sectionId) {
+        var items = [];
+        var index;
+
+        if (!Array.isArray(candidate)) {
+          return [createEmptyItem(sectionId)];
+        }
+
+        for (index = 0; index < candidate.length; index += 1) {
+          items.push(normalizeItem(candidate[index], sectionId));
+        }
+
+        return items;
+      }
+
+      function normalizeItem(candidate, sectionId) {
+        var item = createEmptyItem(sectionId);
+        var source = isPlainObject(candidate) ? candidate : {};
+        var keys = Object.keys(item);
+        var index;
+
+        for (index = 0; index < keys.length; index += 1) {
+          item[keys[index]] = asString(source[keys[index]]);
+        }
+
+        return item;
+      }
+
+      function createEmptyItem(sectionId) {
+        if (sectionId === 'requirements') {
+          return { title: '', priority: '', owner: '', rationale: '', acceptance: '' };
+        }
+
+        if (sectionId === 'decisions') {
+          return { topic: '', owner: '', reviewStatus: '', decision: '', reason: '', dueDate: '' };
+        }
+
+        if (sectionId === 'tasks') {
+          return { title: '', owner: '', dueDate: '', status: '', linkedRequirement: '', deliverable: '' };
+        }
+
+        return { title: '', type: '', owner: '', status: '', impact: '', response: '' };
+      }
+
+      function getPathValue(source, path) {
+        var parts = path.split('.');
+        var cursor = source;
+        var index;
+
+        for (index = 0; index < parts.length; index += 1) {
+          if (!cursor || typeof cursor !== 'object') {
+            return '';
+          }
+          cursor = cursor[parts[index]];
+        }
+
+        return cursor;
+      }
+
+      function escapeHtml(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function escapeAttr(value) {
+        return escapeHtml(value).replace(/`/g, '&#96;');
+      }
+
+      function renderText(value) {
+        return isFilled(value) ? escapeHtml(String(value)).replace(/\n/g, '<br>') : '未入力';
+      }
+
+      function renderInlineText(value) {
+        return isFilled(value) ? escapeHtml(String(value)).replace(/\n/g, ' / ') : '未入力';
+      }
+
+      function formatDate(value) {
+        var date;
+
+        if (!isFilled(value)) {
+          return '未設定';
+        }
+
+        if (/^\d{4}-\d{2}-\d{2}$/.test(String(value))) {
+          return String(value).replace(/-/g, '/');
+        }
+
+        date = new Date(value);
+        if (Number.isNaN(date.getTime())) {
+          return String(value);
+        }
+
+        return date.getFullYear() + '/' + pad2(date.getMonth() + 1) + '/' + pad2(date.getDate()) + ' ' + pad2(date.getHours()) + ':' + pad2(date.getMinutes());
+      }
+
+      function isPlainObject(value) {
+        return Object.prototype.toString.call(value) === '[object Object]';
+      }
+
+      function cloneValue(value) {
+        var keys;
+        var copy;
+        var index;
+
+        if (Array.isArray(value)) {
+          return value.map(cloneValue);
+        }
+
+        if (isPlainObject(value)) {
+          keys = Object.keys(value);
+          copy = {};
+          for (index = 0; index < keys.length; index += 1) {
+            copy[keys[index]] = cloneValue(value[keys[index]]);
+          }
+          return copy;
+        }
+
+        return value;
+      }
+
+      function isFilled(value) {
+        return typeof value === 'string' ? value.trim().length > 0 : Boolean(value);
+      }
+
+      function asString(value) {
+        return isFilled(value) ? String(value) : '';
+      }
+
+      function pad2(value) {
+        return value < 10 ? '0' + String(value) : String(value);
+      }
+    }());
+  </script>
 </body>
 </html>

@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>横断プロジェクト・ワーキング向け手法選定ガイド（フェーズ2）</title>
+  <link rel="stylesheet" href="./assets/common.css">
+  <script src="./assets/common.js" defer></script>
   <style>
     :root {
       --bg: #f3f6fb;
@@ -52,7 +54,9 @@
 
     .eyebrow,
     .badge,
-    .pill {
+    .pill,
+    .status-chip,
+    .required-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -68,7 +72,7 @@
       letter-spacing: 0.02em;
     }
 
-    h1, h2, h3 { margin: 0 0 12px; line-height: 1.3; }
+    h1, h2, h3, h4 { margin: 0 0 12px; line-height: 1.3; }
     h1 { font-size: clamp(28px, 4vw, 42px); margin-top: 14px; }
     p { margin: 0 0 12px; color: var(--muted); }
 
@@ -159,6 +163,292 @@
       font-weight: 700;
     }
 
+    .section-head,
+    .section-subhead {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .section-head { margin-bottom: 18px; }
+    .section-head p,
+    .section-subhead p { max-width: 760px; }
+
+    .interactive-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.95fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .dynamic-card,
+    .reference-card,
+    .preview-card {
+      display: grid;
+      gap: 16px;
+    }
+
+    .status-chip {
+      min-height: 32px;
+      padding: 0 12px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .status-chip--required {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+      color: #3730a3;
+    }
+
+    .required-pill {
+      padding: 2px 8px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .dynamic-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .repeat-item {
+      padding: 16px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .repeat-item__header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .repeat-item__title {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .repeat-item__name {
+      display: block;
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1.3;
+    }
+
+    .repeat-item__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .spec-field--full {
+      grid-column: 1 / -1;
+    }
+
+    .compact-textarea {
+      min-height: 92px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .inline-button {
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+    }
+
+    .inline-button:hover,
+    .inline-button:focus-visible {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 18px rgba(29, 78, 216, 0.12);
+      outline: none;
+    }
+
+    .inline-button--primary {
+      background: linear-gradient(135deg, #dbeafe, #eff6ff);
+      border-color: rgba(29, 78, 216, 0.22);
+      color: #1d4ed8;
+    }
+
+    .inline-button--danger {
+      background: #ffffff;
+      border-color: #fed7aa;
+      color: #c2410c;
+    }
+
+    .placeholder {
+      padding: 18px;
+      border: 1px dashed #bfd3ef;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(239, 246, 255, 0.78), rgba(248, 250, 252, 0.96));
+      color: var(--muted);
+    }
+
+    .placeholder strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .reference-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .reference-block {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .reference-block strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .reference-table {
+      margin-top: 18px;
+    }
+
+    .field-grid-wide {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .helper-note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid #c7d2fe;
+      background: linear-gradient(135deg, rgba(238, 242, 255, 0.96), rgba(239, 246, 255, 0.96));
+      color: #3730a3;
+      font-size: 14px;
+    }
+
+    .preview-shell {
+      display: grid;
+      grid-template-columns: minmax(320px, 0.95fr) minmax(0, 1.05fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .preview-textarea {
+      min-height: 360px;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      white-space: pre-wrap;
+    }
+
+    .preview-pane {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(248, 250, 252, 0.96), rgba(239, 246, 255, 0.94));
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    .preview-pane__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(219, 234, 254, 0.92);
+      color: #1e40af;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .preview-pane__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .preview-pane__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .preview-mini {
+      padding: 14px;
+      border: 1px solid rgba(191, 219, 254, 0.88);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    .preview-mini h4 {
+      margin-bottom: 8px;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    .preview-mini p {
+      color: var(--text);
+      margin-bottom: 0;
+    }
+
+    .preview-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text);
+    }
+
+    .preview-list li + li {
+      margin-top: 10px;
+    }
+
+    .preview-inline-note {
+      display: inline-flex;
+      margin-left: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      font-size: 11px;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+
+    .preview-support {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
     .note {
       margin-top: 18px;
       padding: 14px 16px;
@@ -190,20 +480,35 @@
       color: #1d4ed8;
     }
 
+    @media (max-width: 1120px) {
+      .interactive-grid,
+      .preview-shell,
+      .preview-pane__grid,
+      .repeat-item__grid,
+      .field-grid-wide {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 960px) {
       .container { width: min(100% - 24px, 1280px); padding-top: 24px; }
       .hero, .panel { padding: 18px; border-radius: 16px; }
       .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .section-head,
+      .section-subhead,
+      .repeat-item__header {
+        flex-direction: column;
+      }
       table { min-width: 680px; }
     }
   </style>
 </head>
-<body>
+<body data-spec-page="phase2">
   <main class="container">
     <section class="hero">
       <span class="eyebrow">フェーズ2 / 採用・見送りと工程フローの固定</span>
       <h1>横断プロジェクト・ワーキング向け手法選定ガイド</h1>
-      <p>フェーズ1で確定した条件をもとに、採用する手法・見送る手法・工程フローを固定したページです。ここで合意した内容をそのまま会議用テンプレートHTMLへ落とし込みます。</p>
+      <p>フェーズ1で確定した条件をもとに、採用する手法・見送る手法・工程フローをブラウザ上で調整しながら固定するページです。ここで整えた内容を、会議用テンプレートへそのまま引き継げるようにします。</p>
       <div class="grid grid-3" style="margin-top: 22px;">
         <article class="card">
           <h3>前提の再確認</h3>
@@ -214,7 +519,7 @@
           </ul>
         </article>
         <article class="card">
-          <h3>運用条件</h3>
+          <h3>運用条件の初期前提</h3>
           <ul class="list">
             <li>半年〜1年以上の中長期運用を想定</li>
             <li>会議で1〜2時間で使える最小構成を優先</li>
@@ -236,158 +541,361 @@
       </div>
     </section>
 
+    <section class="panel spec-panel">
+      <div class="spec-panel__header">
+        <div>
+          <span class="spec-panel__eyebrow">Shared State</span>
+          <h2>フェーズ2の固定メモ</h2>
+        </div>
+        <p>採用・見送りの結論を短く保存しつつ、運用前提も phase2 配下にまとめます。繰り返し項目の要約もここから共通進捗へ反映されます。</p>
+      </div>
+      <div class="field-grid-wide">
+        <label class="spec-field">
+          <span class="spec-field__label">採用方針サマリー <span class="required-pill">required</span></span>
+          <input class="spec-input" type="text" placeholder="例: 必須9手法 + 補助3手法の最小構成で開始" data-bind="phase2.adoptionSummary" data-required="true" data-bind-label="フェーズ2の採用方針" data-preview-sync="true">
+          <span class="spec-field__help">会議テンプレートへ引き渡す一文です。共通進捗の必須項目に含まれます。</span>
+        </label>
+        <label class="spec-field">
+          <span class="spec-field__label">展開メモ</span>
+          <textarea class="spec-textarea" placeholder="見送り理由や運用上の注意点、会議で再確認したい事項を記録" data-bind="phase2.rolloutNotes" data-bind-label="フェーズ2の展開メモ" data-preview-sync="true"></textarea>
+          <span class="spec-field__help">meeting ページへ渡す際の補足メモとして preview に反映します。</span>
+        </label>
+        <label class="spec-field">
+          <span class="spec-field__label">運用期間想定</span>
+          <input class="spec-input" type="text" placeholder="例: 半年〜1年" data-bind="phase2.operations.operationHorizon" data-bind-label="運用期間想定" data-preview-sync="true">
+          <span class="spec-field__help">中長期運用のスパンを入力します。初期値はフェーズ2の前提を反映します。</span>
+        </label>
+        <label class="spec-field">
+          <span class="spec-field__label">会議時間の目安</span>
+          <input class="spec-input" type="text" placeholder="例: 90分" data-bind="phase2.operations.meetingWindow" data-bind-label="会議時間の目安" data-preview-sync="true">
+          <span class="spec-field__help">工程フローの現実的な枠をここで調整します。</span>
+        </label>
+      </div>
+      <div class="helper-note">採用手法、見送り手法、運用ステップは下の繰り返し UI で追加・削除できます。内容はすべて phase2 配下に保存され、必須進捗には要約値で反映します。</div>
+    </section>
+
     <section class="panel">
-      <h2>最終採用セット</h2>
-      <p>今回は「迷わず会議を進める」ことを最優先にし、重い探索手法よりも、議題整理・優先順位・役割・記録に直結する手法を残します。</p>
-      <div class="grid grid-2">
-        <article class="card">
-          <h3>必須</h3>
-          <div class="pill-row">
-            <span class="pill">会議キャンバス</span>
-            <span class="pill">SMART</span>
-            <span class="pill">SIPOC</span>
-            <span class="pill">As-Is / To-Be</span>
-            <span class="pill">MoSCoW</span>
-            <span class="pill">RACI</span>
-            <span class="pill">WBS（簡易版）</span>
-            <span class="pill">DoD</span>
-            <span class="pill">Decision Log</span>
+      <div class="section-head">
+        <div>
+          <h2>最終採用セットを編集する</h2>
+          <p>初期値には既存の固定案を読み込んでいます。会議の実運用に合わせて追加・削除し、どの場面で使うかまで具体化してください。</p>
+        </div>
+      </div>
+      <div class="interactive-grid">
+        <article class="card dynamic-card">
+          <div class="section-subhead">
+            <div>
+              <h3>採用手法</h3>
+              <p>会議での使いどころと、会議後に何を残すかを一緒に持たせます。</p>
+            </div>
+            <span class="status-chip" data-count-display="finalAdoptions" aria-live="polite">0件</span>
+          </div>
+          <input type="hidden" data-bind="phase2.finalAdoptionsDigest" data-required="true" data-bind-label="採用手法一覧">
+          <div class="dynamic-list" data-list="finalAdoptions"></div>
+          <div class="action-row">
+            <button type="button" class="inline-button inline-button--primary" data-add-item="finalAdoptions">採用手法を追加</button>
           </div>
         </article>
-        <article class="card">
-          <h3>補助</h3>
-          <div class="pill-row">
-            <span class="pill">カンバンボード</span>
-            <span class="pill">RAIDログ（簡易版）</span>
-            <span class="pill">KPT</span>
+        <article class="card reference-card">
+          <h3>参考: 初期推奨セット</h3>
+          <p>もともとの固定説明は削らず、初期入力の根拠として残しています。不要なものは削除し、補助扱いへ切り替えて調整できます。</p>
+          <div class="reference-stack">
+            <div class="reference-block">
+              <strong>必須の初期候補</strong>
+              <div class="pill-row">
+                <span class="pill">会議キャンバス</span>
+                <span class="pill">SMART</span>
+                <span class="pill">SIPOC</span>
+                <span class="pill">As-Is / To-Be</span>
+                <span class="pill">MoSCoW</span>
+                <span class="pill">RACI</span>
+                <span class="pill">WBS（簡易版）</span>
+                <span class="pill">DoD</span>
+                <span class="pill">Decision Log</span>
+              </div>
+            </div>
+            <div class="reference-block">
+              <strong>補助の初期候補</strong>
+              <div class="pill-row">
+                <span class="pill">カンバンボード</span>
+                <span class="pill">RAIDログ（簡易版）</span>
+                <span class="pill">KPT</span>
+              </div>
+            </div>
+            <div class="reference-block">
+              <strong>運用メモ</strong>
+              <p>継続管理や定例運用が必要な場合だけ補助手法を足します。初回会議では、必須セットだけでも成立するようにする前提は残してあります。</p>
+            </div>
           </div>
-          <p style="margin-top: 12px;">継続管理や定例運用が必要な場合だけ足します。初回会議では、必須セットだけでも成立するようにします。</p>
         </article>
       </div>
     </section>
 
     <section class="panel">
-      <h2>見送りセットと理由</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>見送る手法</th>
-              <th>主な理由</th>
-              <th>今回の代替</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Double Diamond / Design Thinking / JTBD / ユーザージャーニーマップ / ユーザーストーリーマッピング</td>
-              <td>利用者理解や探索の前提知識が必要で、非専門家混在の短時間会議には重い</td>
-              <td>会議キャンバス + SIPOC + As-Is / To-Be</td>
-            </tr>
-            <tr>
-              <td>Impact Mapping / ICONIX / Event Storming</td>
-              <td>構造化は強いが、抽象度が高く導入コストがある</td>
-              <td>SMART + MoSCoW + WBS</td>
-            </tr>
-            <tr>
-              <td>SWOT / TOWS / OKR / プロダクトロードマップ</td>
-              <td>戦略整理には有効だが、今回の主課題である会議の迷走防止には回り道になりやすい</td>
-              <td>SMART + Decision Log</td>
-            </tr>
-            <tr>
-              <td>FMEA / Change Impact Analysis / A3問題解決 / 5 Whys</td>
-              <td>分析や深掘りの負荷が高く、最小構成を優先する今回の方針に合わない</td>
-              <td>As-Is / To-Be + RAIDログ</td>
-            </tr>
-            <tr>
-              <td>スプリント計画＋バックログ管理 / YWT</td>
-              <td>継続運用では有効だが、初回導入時の必須要素ではない</td>
-              <td>カンバンボード + KPT</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="section-head">
+        <div>
+          <h2>見送りセットと理由を編集する</h2>
+          <p>見送り理由はそのまま参照できる形で残しつつ、今回の代替や再検討条件をチーム向けに整えます。</p>
+        </div>
+      </div>
+      <div class="interactive-grid">
+        <article class="card dynamic-card">
+          <div class="section-subhead">
+            <div>
+              <h3>見送り手法</h3>
+              <p>今回入れない理由と、代わりに使う手法をセットで持たせると引き継ぎが崩れません。</p>
+            </div>
+            <span class="status-chip" data-count-display="deferredMethods" aria-live="polite">0件</span>
+          </div>
+          <input type="hidden" data-bind="phase2.deferredMethodsDigest" data-required="true" data-bind-label="見送り手法一覧">
+          <div class="dynamic-list" data-list="deferredMethods"></div>
+          <div class="action-row">
+            <button type="button" class="inline-button inline-button--primary" data-add-item="deferredMethods">見送り手法を追加</button>
+          </div>
+        </article>
+        <article class="card reference-card">
+          <h3>参考: 既存の見送り理由</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>見送る手法</th>
+                  <th>主な理由</th>
+                  <th>今回の代替</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Double Diamond / Design Thinking / JTBD / ユーザージャーニーマップ / ユーザーストーリーマッピング</td>
+                  <td>利用者理解や探索の前提知識が必要で、非専門家混在の短時間会議には重い</td>
+                  <td>会議キャンバス + SIPOC + As-Is / To-Be</td>
+                </tr>
+                <tr>
+                  <td>Impact Mapping / ICONIX / Event Storming</td>
+                  <td>構造化は強いが、抽象度が高く導入コストがある</td>
+                  <td>SMART + MoSCoW + WBS</td>
+                </tr>
+                <tr>
+                  <td>SWOT / TOWS / OKR / プロダクトロードマップ</td>
+                  <td>戦略整理には有効だが、今回の主課題である会議の迷走防止には回り道になりやすい</td>
+                  <td>SMART + Decision Log</td>
+                </tr>
+                <tr>
+                  <td>FMEA / Change Impact Analysis / A3問題解決 / 5 Whys</td>
+                  <td>分析や深掘りの負荷が高く、最小構成を優先する今回の方針に合わない</td>
+                  <td>As-Is / To-Be + RAIDログ</td>
+                </tr>
+                <tr>
+                  <td>スプリント計画＋バックログ管理 / YWT</td>
+                  <td>継続運用では有効だが、初回導入時の必須要素ではない</td>
+                  <td>カンバンボード + KPT</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
       </div>
     </section>
 
     <section class="panel">
-      <h2>工程フロー</h2>
-      <p>1回の会議で迷わず進められ、中長期運用にもつながる流れに固定します。</p>
-      <div class="flow">
-        <div class="step">
-          <div class="step-number">1</div>
-          <div>
-            <strong>会議前に枠を決める</strong>
-            <p>会議キャンバスで議題・決めること・持ち帰りを置き、SMARTで今回の到達点を一文にします。</p>
-          </div>
+      <div class="section-head">
+        <div>
+          <h2>工程フローを編集する</h2>
+          <p>会議前、会議中、会議後の流れを実運用に合わせて更新します。工程も繰り返し項目として追加・削除できます。</p>
         </div>
-        <div class="step">
-          <div class="step-number">2</div>
-          <div>
-            <strong>現状と対象範囲をそろえる</strong>
-            <p>SIPOCで対象範囲を合わせ、As-Is / To-Beで現状と理想の差を短く共有します。</p>
+      </div>
+      <div class="interactive-grid">
+        <article class="card dynamic-card">
+          <div class="section-subhead">
+            <div>
+              <h3>運用ステップ</h3>
+              <p>ステップ名、狙い、会議で残すアウトプットまで入力すると、meeting ページ向けの要約が自動でまとまります。</p>
+            </div>
+            <span class="status-chip" data-count-display="flowSteps" aria-live="polite">0件</span>
           </div>
-        </div>
-        <div class="step">
-          <div class="step-number">3</div>
-          <div>
-            <strong>優先順位と役割を決める</strong>
-            <p>MoSCoWで優先度を付け、RACIで責任分担を決め、WBSで次アクションへ落とします。</p>
+          <input type="hidden" data-bind="phase2.flowStepsDigest" data-required="true" data-bind-label="工程フロー一覧">
+          <div class="dynamic-list" data-list="flowSteps"></div>
+          <div class="action-row">
+            <button type="button" class="inline-button inline-button--primary" data-add-item="flowSteps">運用ステップを追加</button>
           </div>
-        </div>
-        <div class="step">
-          <div class="step-number">4</div>
-          <div>
-            <strong>完了条件と記録を残す</strong>
-            <p>DoDで完了基準を合わせ、Decision Logに決定事項を残します。継続管理が要る案件だけカンバンやRAIDを追加します。</p>
+        </article>
+        <article class="card reference-card">
+          <h3>参考: 既定フローの考え方</h3>
+          <div class="reference-stack">
+            <div class="reference-block">
+              <strong>1. 会議前に枠を決める</strong>
+              <p>会議キャンバスで議題・決めること・持ち帰りを置き、SMARTで今回の到達点を一文にします。</p>
+            </div>
+            <div class="reference-block">
+              <strong>2. 現状と対象範囲をそろえる</strong>
+              <p>SIPOCで対象範囲を合わせ、As-Is / To-Beで現状と理想の差を短く共有します。</p>
+            </div>
+            <div class="reference-block">
+              <strong>3. 優先順位と役割を決める</strong>
+              <p>MoSCoWで優先度を付け、RACIで責任分担を決め、WBSで次アクションへ落とします。</p>
+            </div>
+            <div class="reference-block">
+              <strong>4. 完了条件と記録を残す</strong>
+              <p>DoDで完了基準を合わせ、Decision Logに決定事項を残します。継続管理が要る案件だけカンバンやRAIDを追加します。</p>
+            </div>
           </div>
+        </article>
+      </div>
+      <div class="reference-table">
+        <h3>参考: 工程ごとの使用手法とアウトプット</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>工程</th>
+                <th>使う手法</th>
+                <th>会議で残すアウトプット</th>
+                <th>必須/補助</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>開始5〜10分</td>
+                <td>会議キャンバス / SMART</td>
+                <td>今回の目的、決めること、時間内に終える範囲</td>
+                <td><span class="badge good">必須</span></td>
+              </tr>
+              <tr>
+                <td>論点合わせ</td>
+                <td>SIPOC / As-Is / To-Be</td>
+                <td>対象範囲、現状、目指す状態、ギャップ</td>
+                <td><span class="badge good">必須</span></td>
+              </tr>
+              <tr>
+                <td>意思決定</td>
+                <td>MoSCoW / RACI</td>
+                <td>優先順位、担当、承認者、相談先</td>
+                <td><span class="badge good">必須</span></td>
+              </tr>
+              <tr>
+                <td>実行化</td>
+                <td>WBS / DoD / Decision Log</td>
+                <td>次アクション、期限、完了条件、決定理由</td>
+                <td><span class="badge good">必須</span></td>
+              </tr>
+              <tr>
+                <td>継続管理</td>
+                <td>カンバン / RAID / KPT</td>
+                <td>進捗、論点、リスク、次回改善点</td>
+                <td><span class="badge low">補助</span></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
     <section class="panel">
-      <h2>工程ごとの使用手法とアウトプット</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>工程</th>
-              <th>使う手法</th>
-              <th>会議で残すアウトプット</th>
-              <th>必須/補助</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>開始5〜10分</td>
-              <td>会議キャンバス / SMART</td>
-              <td>今回の目的、決めること、時間内に終える範囲</td>
-              <td><span class="badge good">必須</span></td>
-            </tr>
-            <tr>
-              <td>論点合わせ</td>
-              <td>SIPOC / As-Is / To-Be</td>
-              <td>対象範囲、現状、目指す状態、ギャップ</td>
-              <td><span class="badge good">必須</span></td>
-            </tr>
-            <tr>
-              <td>意思決定</td>
-              <td>MoSCoW / RACI</td>
-              <td>優先順位、担当、承認者、相談先</td>
-              <td><span class="badge good">必須</span></td>
-            </tr>
-            <tr>
-              <td>実行化</td>
-              <td>WBS / DoD / Decision Log</td>
-              <td>次アクション、期限、完了条件、決定理由</td>
-              <td><span class="badge good">必須</span></td>
-            </tr>
-            <tr>
-              <td>継続管理</td>
-              <td>カンバン / RAID / KPT</td>
-              <td>進捗、論点、リスク、次回改善点</td>
-              <td><span class="badge low">補助</span></td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="section-head">
+        <div>
+          <h2>運用条件とチーム体制</h2>
+          <p>オーナー、ファシリテーター、記録担当、レビュー周期、版数、共有ルール、引き継ぎメモをここで確定し、共通進捗の必須入力に含めます。</p>
+        </div>
+      </div>
+      <div class="interactive-grid">
+        <article class="card dynamic-card">
+          <div class="section-subhead">
+            <div>
+              <h3>実運用の入力欄</h3>
+              <p>役割と運用ルールを先に埋めておくと、meeting ページでそのまま会議運営に使えます。</p>
+            </div>
+            <span class="status-chip status-chip--required">必須入力あり</span>
+          </div>
+          <div class="field-grid-wide">
+            <label class="spec-field">
+              <span class="spec-field__label">オーナー <span class="required-pill">required</span></span>
+              <input class="spec-input" type="text" placeholder="例: 業務改善室 田中" data-bind="phase2.operations.owner" data-required="true" data-bind-label="フェーズ2のオーナー" data-preview-sync="true">
+              <span class="spec-field__help">最終判断と更新責任を持つ人です。</span>
+            </label>
+            <label class="spec-field">
+              <span class="spec-field__label">ファシリテーター <span class="required-pill">required</span></span>
+              <input class="spec-input" type="text" placeholder="例: PMO 佐藤" data-bind="phase2.operations.facilitator" data-required="true" data-bind-label="フェーズ2のファシリテーター" data-preview-sync="true">
+              <span class="spec-field__help">会議進行を担当する人です。</span>
+            </label>
+            <label class="spec-field">
+              <span class="spec-field__label">記録担当 <span class="required-pill">required</span></span>
+              <input class="spec-input" type="text" placeholder="例: 事務局 鈴木" data-bind="phase2.operations.recorder" data-required="true" data-bind-label="フェーズ2の記録担当" data-preview-sync="true">
+              <span class="spec-field__help">Decision Log と会議メモを残す担当です。</span>
+            </label>
+            <label class="spec-field">
+              <span class="spec-field__label">レビュー周期 <span class="required-pill">required</span></span>
+              <input class="spec-input" type="text" placeholder="例: 隔週 / 毎月第1火曜" data-bind="phase2.operations.reviewCycle" data-required="true" data-bind-label="フェーズ2のレビュー周期" data-preview-sync="true">
+              <span class="spec-field__help">いつ見直すかを曖昧にしないための欄です。</span>
+            </label>
+            <label class="spec-field">
+              <span class="spec-field__label">版数 <span class="required-pill">required</span></span>
+              <input class="spec-input" type="text" placeholder="例: v1.0" data-bind="phase2.operations.versionLabel" data-required="true" data-bind-label="フェーズ2の版数" data-preview-sync="true">
+              <span class="spec-field__help">meeting ページへ引き継ぐ正式版の識別子です。</span>
+            </label>
+            <label class="spec-field">
+              <span class="spec-field__label">完了条件</span>
+              <input class="spec-input" type="text" placeholder="例: 会議後に担当・期限・決定理由が残る" data-bind="phase2.operations.completionRule" data-bind-label="フェーズ2の完了条件" data-preview-sync="true">
+              <span class="spec-field__help">会議後に何が残っていれば完了かを明文化します。</span>
+            </label>
+            <label class="spec-field spec-field--full">
+              <span class="spec-field__label">共有ルール <span class="required-pill">required</span></span>
+              <textarea class="spec-textarea" placeholder="例: 会議終了当日中に Decision Log と次アクションを共有フォルダへ反映する" data-bind="phase2.operations.shareRules" data-required="true" data-bind-label="フェーズ2の共有ルール" data-preview-sync="true"></textarea>
+              <span class="spec-field__help">共通進捗の必須項目です。版数更新と共有のタイミングを明記します。</span>
+            </label>
+            <label class="spec-field spec-field--full">
+              <span class="spec-field__label">引き継ぎメモ</span>
+              <textarea class="spec-textarea" placeholder="例: 次回は継続管理の補助手法を追加検討する" data-bind="phase2.operations.handoverNotes" data-bind-label="フェーズ2の引き継ぎメモ" data-preview-sync="true"></textarea>
+              <span class="spec-field__help">meeting ページを開く前に覚えておきたい前提や未決事項を残します。</span>
+            </label>
+          </div>
+        </article>
+        <article class="card reference-card">
+          <h3>参考: この段階で合意すること</h3>
+          <div class="reference-stack">
+            <div class="reference-block">
+              <strong>今回の方針</strong>
+              <ul class="list">
+                <li>今回のテンプレートは最小構成で始める</li>
+                <li>必須手法は9点、補助手法は3点を初期案とする</li>
+                <li>重い探索系・戦略系の手法は今回は入れない</li>
+                <li>会議後に担当・期限・決定理由が残ることを完了条件にする</li>
+              </ul>
+            </div>
+            <div class="reference-block">
+              <strong>次に渡す成果物</strong>
+              <ul class="list">
+                <li>会議で直接使う単体HTMLテンプレート</li>
+                <li>初回会議に必要な記入欄一式</li>
+                <li>継続運用時だけ使う補助欄</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2>meeting ページへ引き継ぐ要約プレビュー</h2>
+          <p>このページの入力内容から、meeting テンプレートへ渡すための要約を live で生成します。コピー用テキストと見た目確認用のプレビューを両方置いています。</p>
+        </div>
+      </div>
+      <div class="preview-shell">
+        <article class="card preview-card">
+          <div class="section-subhead">
+            <div>
+              <h3>コピー用テキスト</h3>
+              <p>meeting ページに持ち込む前提メモのたたき台です。</p>
+            </div>
+            <span class="status-chip" aria-live="polite">live</span>
+          </div>
+          <textarea class="spec-textarea preview-textarea" readonly data-preview-text></textarea>
+        </article>
+        <article class="preview-pane" data-preview-rendered aria-live="polite"></article>
+      </div>
+      <div class="links">
+        <a href="./project-working-group-meeting-template.html">会議用テンプレートを開く</a>
       </div>
     </section>
 
@@ -395,28 +903,861 @@
       <h2>フェーズ2の最終確認</h2>
       <div class="grid grid-2">
         <article class="card">
-          <h3>この段階で合意すること</h3>
+          <h3>このページでできること</h3>
           <ul class="list">
-            <li>今回のテンプレートは最小構成で始める</li>
-            <li>必須手法は9点、補助手法は3点に固定する</li>
-            <li>重い探索系・戦略系の手法は今回は入れない</li>
-            <li>会議後に担当・期限・決定理由が残ることを完了条件にする</li>
+            <li>採用手法、見送り手法、工程フローを行単位で増減できる</li>
+            <li>運用体制と共有ルールを phase2 配下の state として持てる</li>
+            <li>必須項目の入力状況が共通 progress に反映される</li>
+            <li>meeting ページへ渡す要約をリアルタイムで確認できる</li>
           </ul>
         </article>
         <article class="card">
-          <h3>次に渡す成果物</h3>
+          <h3>残している参考情報</h3>
           <ul class="list">
-            <li>会議で直接使う単体HTMLテンプレート</li>
-            <li>初回会議に必要な記入欄一式</li>
-            <li>継続運用時だけ使う補助欄</li>
+            <li>初期推奨セットの採用候補</li>
+            <li>既存の見送り理由と代替手法</li>
+            <li>既定フローと工程ごとのアウトプット表</li>
           </ul>
         </article>
       </div>
-      <div class="note">これでフェーズ2は完了です。次の単体HTMLは、ここで固定した工程フローと採用手法だけを載せた実用品です。</div>
-      <div class="links">
-        <a href="./project-working-group-meeting-template.html">会議用テンプレートを開く</a>
-      </div>
+      <div class="note">ここで編集した繰り返し項目と運用条件は、すべて phase2 配下に保持されます。file:// の直開きでも localStorage 経由で維持されます。</div>
     </section>
   </main>
+
+  <template id="template-finalAdoptions">
+    <article class="repeat-item" data-item>
+      <div class="repeat-item__header">
+        <div>
+          <span class="repeat-item__title" data-item-number>採用手法 1</span>
+          <strong class="repeat-item__name" data-item-label>新しい採用手法</strong>
+        </div>
+        <button type="button" class="inline-button inline-button--danger" data-remove-item>削除</button>
+      </div>
+      <div class="repeat-item__grid">
+        <label class="spec-field">
+          <span class="spec-field__label">手法名</span>
+          <input class="spec-input" type="text" data-field="name" placeholder="例: 会議キャンバス">
+        </label>
+        <label class="spec-field">
+          <span class="spec-field__label">区分</span>
+          <select class="spec-input" data-field="category">
+            <option value="必須">必須</option>
+            <option value="補助">補助</option>
+            <option value="条件付き">条件付き</option>
+          </select>
+        </label>
+        <label class="spec-field spec-field--full">
+          <span class="spec-field__label">会議での使いどころ</span>
+          <textarea class="spec-textarea compact-textarea" data-field="usage" placeholder="いつ、何のために使うか"></textarea>
+        </label>
+        <label class="spec-field spec-field--full">
+          <span class="spec-field__label">補足・残し方</span>
+          <textarea class="spec-textarea compact-textarea" data-field="note" placeholder="会議後に何を残すか、補助的な使い方"></textarea>
+        </label>
+      </div>
+    </article>
+  </template>
+
+  <template id="template-deferredMethods">
+    <article class="repeat-item" data-item>
+      <div class="repeat-item__header">
+        <div>
+          <span class="repeat-item__title" data-item-number>見送り手法 1</span>
+          <strong class="repeat-item__name" data-item-label>新しい見送り手法</strong>
+        </div>
+        <button type="button" class="inline-button inline-button--danger" data-remove-item>削除</button>
+      </div>
+      <div class="repeat-item__grid">
+        <label class="spec-field spec-field--full">
+          <span class="spec-field__label">見送り手法</span>
+          <input class="spec-input" type="text" data-field="name" placeholder="例: Design Thinking">
+        </label>
+        <label class="spec-field spec-field--full">
+          <span class="spec-field__label">主な理由</span>
+          <textarea class="spec-textarea compact-textarea" data-field="reason" placeholder="今回入れない理由"></textarea>
+        </label>
+        <label class="spec-field spec-field--full">
+          <span class="spec-field__label">今回の代替</span>
+          <textarea class="spec-textarea compact-textarea" data-field="alternative" placeholder="代わりに使う手法や運用"></textarea>
+        </label>
+      </div>
+    </article>
+  </template>
+
+  <template id="template-flowSteps">
+    <article class="repeat-item" data-item>
+      <div class="repeat-item__header">
+        <div>
+          <span class="repeat-item__title" data-item-number>運用ステップ 1</span>
+          <strong class="repeat-item__name" data-item-label>新しい運用ステップ</strong>
+        </div>
+        <button type="button" class="inline-button inline-button--danger" data-remove-item>削除</button>
+      </div>
+      <div class="repeat-item__grid">
+        <label class="spec-field">
+          <span class="spec-field__label">ステップ名</span>
+          <input class="spec-input" type="text" data-field="title" placeholder="例: 会議前に枠を決める">
+        </label>
+        <label class="spec-field">
+          <span class="spec-field__label">狙い</span>
+          <input class="spec-input" type="text" data-field="objective" placeholder="例: 議題と到達点を固定する">
+        </label>
+        <label class="spec-field spec-field--full">
+          <span class="spec-field__label">会議で残すアウトプット</span>
+          <textarea class="spec-textarea compact-textarea" data-field="output" placeholder="例: 目的、決めること、次アクション"></textarea>
+        </label>
+      </div>
+    </article>
+  </template>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var DEFAULT_ADOPTIONS = [
+        { name: '会議キャンバス', category: '必須', usage: '開始5〜10分で議題、決めること、持ち帰りを固定する', note: '初回会議の入口として必ず使う' },
+        { name: 'SMART', category: '必須', usage: '今回の到達点を一文で定義する', note: '会議終了時の判定基準も兼ねる' },
+        { name: 'SIPOC', category: '必須', usage: '対象範囲と入出力を短くそろえる', note: '論点の散らばりを抑える' },
+        { name: 'As-Is / To-Be', category: '必須', usage: '現状と理想状態の差分を共有する', note: '改善対象の優先順位付けに接続する' },
+        { name: 'MoSCoW', category: '必須', usage: '優先度を must / should / could / will not で分ける', note: '時間内に決める範囲を絞る' },
+        { name: 'RACI', category: '必須', usage: '責任分担と相談先を明文化する', note: '会議後の役割の曖昧さを防ぐ' },
+        { name: 'WBS（簡易版）', category: '必須', usage: '次アクションを作業単位へ落とす', note: '担当と期限の設定に使う' },
+        { name: 'DoD', category: '必須', usage: '完了条件をチームで合わせる', note: '会議後の認識差分を減らす' },
+        { name: 'Decision Log', category: '必須', usage: '決定事項と判断理由を記録する', note: '共有ルールの中心に置く' },
+        { name: 'カンバンボード', category: '補助', usage: '継続管理が必要な案件だけ追加する', note: '定例運用が始まるまで任意' },
+        { name: 'RAIDログ（簡易版）', category: '補助', usage: 'リスクや論点が継続する場合の補助記録', note: '会議後の追跡用に使う' },
+        { name: 'KPT', category: '補助', usage: '振り返り時に改善点を残す', note: '継続運用フェーズで足す' }
+      ];
+      var DEFAULT_DEFERRED = [
+        { name: 'Double Diamond / Design Thinking / JTBD / ユーザージャーニーマップ / ユーザーストーリーマッピング', reason: '利用者理解や探索の前提知識が必要で、非専門家混在の短時間会議には重い', alternative: '会議キャンバス + SIPOC + As-Is / To-Be' },
+        { name: 'Impact Mapping / ICONIX / Event Storming', reason: '構造化は強いが、抽象度が高く導入コストがある', alternative: 'SMART + MoSCoW + WBS' },
+        { name: 'SWOT / TOWS / OKR / プロダクトロードマップ', reason: '戦略整理には有効だが、今回の主課題である会議の迷走防止には回り道になりやすい', alternative: 'SMART + Decision Log' },
+        { name: 'FMEA / Change Impact Analysis / A3問題解決 / 5 Whys', reason: '分析や深掘りの負荷が高く、最小構成を優先する今回の方針に合わない', alternative: 'As-Is / To-Be + RAIDログ' },
+        { name: 'スプリント計画＋バックログ管理 / YWT', reason: '継続運用では有効だが、初回導入時の必須要素ではない', alternative: 'カンバンボード + KPT' }
+      ];
+      var DEFAULT_FLOW = [
+        { title: '会議前に枠を決める', objective: '議題、決めること、到達点を先に固定する', output: '会議キャンバス、SMART、時間内に終える範囲' },
+        { title: '現状と対象範囲をそろえる', objective: '対象範囲と現状認識を合わせる', output: 'SIPOC、As-Is / To-Be、ギャップ' },
+        { title: '優先順位と役割を決める', objective: '優先順位と責任分担を確定する', output: 'MoSCoW、RACI、次アクション候補' },
+        { title: '完了条件と記録を残す', objective: '会議後に残す基準と記録方法を固定する', output: 'DoD、Decision Log、必要時のみカンバンやRAID' }
+      ];
+      var LIST_CONFIG = {
+        finalAdoptions: {
+          templateId: 'template-finalAdoptions',
+          itemTitle: '採用手法',
+          primaryField: 'name',
+          requiredFields: ['name', 'usage'],
+          fallbackLabel: '新しい採用手法',
+          emptyTitle: '採用手法がまだありません',
+          emptyMessage: '「採用手法を追加」から会議で使う手法を登録してください。',
+          factory: function () {
+            return { name: '', category: '必須', usage: '', note: '' };
+          }
+        },
+        deferredMethods: {
+          templateId: 'template-deferredMethods',
+          itemTitle: '見送り手法',
+          primaryField: 'name',
+          requiredFields: ['name', 'reason', 'alternative'],
+          fallbackLabel: '新しい見送り手法',
+          emptyTitle: '見送り手法がまだありません',
+          emptyMessage: '入れない手法と理由を記録してください。',
+          factory: function () {
+            return { name: '', reason: '', alternative: '' };
+          }
+        },
+        flowSteps: {
+          templateId: 'template-flowSteps',
+          itemTitle: '運用ステップ',
+          primaryField: 'title',
+          requiredFields: ['title', 'objective', 'output'],
+          fallbackLabel: '新しい運用ステップ',
+          emptyTitle: '運用ステップがまだありません',
+          emptyMessage: '会議前から会議後までの流れを追加してください。',
+          factory: function () {
+            return { title: '', objective: '', output: '' };
+          }
+        }
+      };
+      var dom = {
+        adoptionList: null,
+        deferredList: null,
+        flowList: null,
+        previewText: null,
+        previewRendered: null,
+        counts: {}
+      };
+      var importCompleteEventName = 'spec-temp:import-complete';
+
+      document.addEventListener('DOMContentLoaded', function () {
+        waitForApp(0);
+      });
+
+      function waitForApp(attempt) {
+        if (window.SpecTempApp) {
+          init(window.SpecTempApp);
+          return;
+        }
+
+        if (attempt >= 40) {
+          return;
+        }
+
+        window.setTimeout(function () {
+          waitForApp(attempt + 1);
+        }, 50);
+      }
+
+      function init(app) {
+        cacheDom();
+        ensurePhase2State(app);
+        bindEvents(app);
+        renderAll(getPhase2(app));
+      }
+
+      function refreshFromSharedState(app, options) {
+        var run = function () {
+          ensurePhase2State(app);
+          renderAll(getPhase2(app));
+        };
+
+        if (options && options.defer) {
+          window.setTimeout(run, 0);
+          return;
+        }
+
+        run();
+      }
+
+      function cacheDom() {
+        dom.adoptionList = document.querySelector('[data-list="finalAdoptions"]');
+        dom.deferredList = document.querySelector('[data-list="deferredMethods"]');
+        dom.flowList = document.querySelector('[data-list="flowSteps"]');
+        dom.previewText = document.querySelector('[data-preview-text]');
+        dom.previewRendered = document.querySelector('[data-preview-rendered]');
+        dom.counts.finalAdoptions = document.querySelector('[data-count-display="finalAdoptions"]');
+        dom.counts.deferredMethods = document.querySelector('[data-count-display="deferredMethods"]');
+        dom.counts.flowSteps = document.querySelector('[data-count-display="flowSteps"]');
+      }
+
+      function bindEvents(app) {
+        document.addEventListener('click', function (event) {
+          var addButton = event.target.closest('[data-add-item]');
+          var removeButton = event.target.closest('[data-remove-item]');
+          var item;
+
+          if (addButton) {
+            event.preventDefault();
+            addItem(app, addButton.getAttribute('data-add-item'));
+            return;
+          }
+
+          if (removeButton) {
+            event.preventDefault();
+            item = removeButton.closest('[data-item]');
+            if (!item) {
+              return;
+            }
+            removeItem(app, item.getAttribute('data-list-key'), parseInt(item.getAttribute('data-index'), 10));
+          }
+        });
+
+        document.addEventListener('input', function (event) {
+          var target = event.target;
+          if (target && target.hasAttribute('data-field')) {
+            updateDynamicItem(app, target);
+          }
+          if (target && target.getAttribute('data-preview-sync') === 'true') {
+            renderPreview(getPhase2(app));
+          }
+        });
+
+        document.addEventListener('change', function (event) {
+          var target = event.target;
+          if (target && target.tagName === 'SELECT' && target.hasAttribute('data-field')) {
+            updateDynamicItem(app, target);
+          }
+          if (target && target.getAttribute('data-preview-sync') === 'true') {
+            renderPreview(getPhase2(app));
+          }
+        });
+
+        window.addEventListener('storage', function () {
+          refreshFromSharedState(app, { defer: true });
+        });
+
+        window.addEventListener(importCompleteEventName, function () {
+          refreshFromSharedState(app);
+        });
+      }
+
+      function ensurePhase2State(app) {
+        var phase2 = cloneValue(getPhase2(app));
+        var defaultsApplied = false;
+        var changed = false;
+
+        if (phase2.interactiveVersion !== 1) {
+          if (!Array.isArray(phase2.finalAdoptions) || phase2.finalAdoptions.length === 0) {
+            phase2.finalAdoptions = cloneValue(DEFAULT_ADOPTIONS);
+            defaultsApplied = true;
+          }
+          if (!Array.isArray(phase2.deferredMethods) || phase2.deferredMethods.length === 0) {
+            phase2.deferredMethods = cloneValue(DEFAULT_DEFERRED);
+            defaultsApplied = true;
+          }
+          if (!Array.isArray(phase2.flowSteps) || phase2.flowSteps.length === 0) {
+            phase2.flowSteps = cloneValue(DEFAULT_FLOW);
+            defaultsApplied = true;
+          }
+          phase2.operations = mergeObjects({
+            owner: '',
+            facilitator: '',
+            recorder: '',
+            reviewCycle: '',
+            versionLabel: '',
+            shareRules: '',
+            handoverNotes: '',
+            operationHorizon: '半年〜1年以上',
+            meetingWindow: '1〜2時間',
+            completionRule: '会議後に担当・期限・決定理由が残ることを完了条件にする'
+          }, phase2.operations);
+          phase2.interactiveVersion = 1;
+          changed = true;
+        } else {
+          if (!Array.isArray(phase2.finalAdoptions)) {
+            phase2.finalAdoptions = [];
+            changed = true;
+          }
+          if (!Array.isArray(phase2.deferredMethods)) {
+            phase2.deferredMethods = [];
+            changed = true;
+          }
+          if (!Array.isArray(phase2.flowSteps)) {
+            phase2.flowSteps = [];
+            changed = true;
+          }
+          if (!isPlainObject(phase2.operations)) {
+            phase2.operations = {
+              owner: '',
+              facilitator: '',
+              recorder: '',
+              reviewCycle: '',
+              versionLabel: '',
+              shareRules: '',
+              handoverNotes: '',
+              operationHorizon: '',
+              meetingWindow: '',
+              completionRule: ''
+            };
+            changed = true;
+          }
+        }
+
+        if (applyDerivedFields(phase2)) {
+          changed = true;
+        }
+
+        if (changed || defaultsApplied) {
+          app.setField('phase2', phase2);
+        }
+      }
+
+      function getPhase2(app) {
+        var snapshot = app.getState();
+        return snapshot && snapshot.phase2 ? snapshot.phase2 : {};
+      }
+
+      function addItem(app, listKey) {
+        var phase2 = cloneValue(getPhase2(app));
+        var config = LIST_CONFIG[listKey];
+        var items;
+
+        if (!config) {
+          return;
+        }
+
+        items = Array.isArray(phase2[listKey]) ? phase2[listKey] : [];
+        items.push(config.factory());
+        phase2[listKey] = items;
+        applyDerivedFields(phase2);
+        app.setField('phase2', phase2);
+        renderAll(phase2);
+        focusLastField(listKey);
+      }
+
+      function removeItem(app, listKey, index) {
+        var phase2 = cloneValue(getPhase2(app));
+        var items = Array.isArray(phase2[listKey]) ? phase2[listKey] : [];
+
+        if (isNaN(index) || index < 0 || index >= items.length) {
+          return;
+        }
+
+        items.splice(index, 1);
+        phase2[listKey] = items;
+        applyDerivedFields(phase2);
+        app.setField('phase2', phase2);
+        renderAll(phase2);
+      }
+
+      function updateDynamicItem(app, field) {
+        var item = field.closest('[data-item]');
+        var listKey;
+        var index;
+        var fieldName;
+        var phase2;
+        var items;
+        var current;
+
+        if (!item) {
+          return;
+        }
+
+        listKey = item.getAttribute('data-list-key');
+        index = parseInt(item.getAttribute('data-index'), 10);
+        fieldName = field.getAttribute('data-field');
+
+        if (!listKey || isNaN(index) || !fieldName) {
+          return;
+        }
+
+        phase2 = cloneValue(getPhase2(app));
+        items = Array.isArray(phase2[listKey]) ? phase2[listKey] : [];
+        current = items[index];
+
+        if (!current) {
+          return;
+        }
+
+        current[fieldName] = field.value;
+        phase2[listKey] = items;
+        applyDerivedFields(phase2);
+        app.setField('phase2', phase2);
+        updateItemHeading(item, listKey, current, index);
+        renderCounts(phase2);
+        renderPreview(phase2);
+      }
+
+      function renderAll(phase2) {
+        renderList('finalAdoptions', phase2.finalAdoptions || [], dom.adoptionList);
+        renderList('deferredMethods', phase2.deferredMethods || [], dom.deferredList);
+        renderList('flowSteps', phase2.flowSteps || [], dom.flowList);
+        renderCounts(phase2);
+        renderPreview(phase2);
+      }
+
+      function renderList(listKey, items, container) {
+        var config = LIST_CONFIG[listKey];
+        var template;
+        var index;
+        var fragment;
+        var fields;
+        var fieldIndex;
+        var field;
+        var fieldName;
+        var item;
+        var node;
+        var placeholder;
+
+        if (!container || !config) {
+          return;
+        }
+
+        container.innerHTML = '';
+        if (!Array.isArray(items) || items.length === 0) {
+          placeholder = document.createElement('div');
+          placeholder.className = 'placeholder';
+          placeholder.innerHTML = '<strong>' + escapeHtml(config.emptyTitle) + '</strong><p>' + escapeHtml(config.emptyMessage) + '</p>';
+          container.appendChild(placeholder);
+          return;
+        }
+
+        template = document.getElementById(config.templateId);
+        for (index = 0; index < items.length; index += 1) {
+          item = items[index] || {};
+          fragment = template.content.cloneNode(true);
+          node = fragment.querySelector('[data-item]');
+          node.setAttribute('data-list-key', listKey);
+          node.setAttribute('data-index', String(index));
+
+          fields = fragment.querySelectorAll('[data-field]');
+          for (fieldIndex = 0; fieldIndex < fields.length; fieldIndex += 1) {
+            field = fields[fieldIndex];
+            fieldName = field.getAttribute('data-field');
+            field.value = item[fieldName] == null ? '' : String(item[fieldName]);
+          }
+
+          updateItemHeading(node, listKey, item, index);
+          container.appendChild(fragment);
+        }
+      }
+
+      function updateItemHeading(node, listKey, item, index) {
+        var config = LIST_CONFIG[listKey];
+        var number = node.querySelector('[data-item-number]');
+        var label = node.querySelector('[data-item-label]');
+        var displayName = '';
+
+        if (!config) {
+          return;
+        }
+
+        displayName = item && item[config.primaryField] ? String(item[config.primaryField]).trim() : '';
+        if (!displayName) {
+          displayName = config.fallbackLabel;
+        }
+
+        if (number) {
+          number.textContent = config.itemTitle + ' ' + String(index + 1);
+        }
+
+        if (label) {
+          label.textContent = displayName;
+        }
+      }
+
+      function renderCounts(phase2) {
+        updateCountChip('finalAdoptions', phase2.finalAdoptions || []);
+        updateCountChip('deferredMethods', phase2.deferredMethods || []);
+        updateCountChip('flowSteps', phase2.flowSteps || []);
+      }
+
+      function updateCountChip(listKey, items) {
+        var chip = dom.counts[listKey];
+        var completeCount = countCompletedItems(listKey, items);
+        var total = Array.isArray(items) ? items.length : 0;
+
+        if (!chip) {
+          return;
+        }
+
+        chip.textContent = total > 0 ? String(completeCount) + ' / ' + String(total) + '件' : '0件';
+      }
+
+      function renderPreview(phase2) {
+        var operations = isPlainObject(phase2.operations) ? phase2.operations : {};
+        var previewText = buildPreviewText(phase2);
+        var previewHtml = '';
+
+        if (dom.previewText) {
+          dom.previewText.value = previewText;
+        }
+
+        if (!dom.previewRendered) {
+          return;
+        }
+
+        previewHtml += '<span class="preview-pane__eyebrow">Meeting Handover</span>';
+        previewHtml += '<h3 style="margin-top: 14px;">会議テンプレートへ引き継ぐ要約</h3>';
+        previewHtml += '<p>フェーズ2で決めた手法、見送り理由、工程フロー、運用体制をこのまま meeting ページへ持ち込みます。</p>';
+        previewHtml += '<div class="preview-pane__meta">';
+        previewHtml += buildMetaChip('版数', operations.versionLabel);
+        previewHtml += buildMetaChip('レビュー周期', operations.reviewCycle);
+        previewHtml += buildMetaChip('オーナー', operations.owner);
+        previewHtml += buildMetaChip('ファシリテーター', operations.facilitator);
+        previewHtml += '</div>';
+        previewHtml += '<div class="preview-pane__grid">';
+        previewHtml += buildPreviewCard('採用方針', escapeHtml(orFallback(phase2.adoptionSummary)));
+        previewHtml += buildPreviewCard('運用前提', escapeHtml(orFallback(operations.operationHorizon)) + '<span class="preview-support">会議時間: ' + escapeHtml(orFallback(operations.meetingWindow)) + '</span>');
+        previewHtml += buildPreviewListCard('採用手法', phase2.finalAdoptions || [], function (item) {
+          return '<strong>' + escapeHtml(item.name) + '</strong><span class="preview-inline-note">' + escapeHtml(orFallback(item.category)) + '</span><span class="preview-support">' + escapeHtml(orFallback(item.usage || item.note)) + '</span>';
+        }, 'name');
+        previewHtml += buildPreviewListCard('見送り手法', phase2.deferredMethods || [], function (item) {
+          return '<strong>' + escapeHtml(item.name) + '</strong><span class="preview-support">理由: ' + escapeHtml(orFallback(item.reason)) + '</span><span class="preview-support">代替: ' + escapeHtml(orFallback(item.alternative)) + '</span>';
+        }, 'name');
+        previewHtml += buildPreviewListCard('運用ステップ', phase2.flowSteps || [], function (item) {
+          return '<strong>' + escapeHtml(item.title) + '</strong><span class="preview-support">狙い: ' + escapeHtml(orFallback(item.objective)) + '</span><span class="preview-support">アウトプット: ' + escapeHtml(orFallback(item.output)) + '</span>';
+        }, 'title');
+        previewHtml += buildPreviewCard('共有ルールとメモ',
+          '共有ルール: ' + escapeHtml(orFallback(operations.shareRules)) +
+          '<span class="preview-support">引き継ぎメモ: ' + escapeHtml(orFallback(operations.handoverNotes)) + '</span>' +
+          '<span class="preview-support">展開メモ: ' + escapeHtml(orFallback(phase2.rolloutNotes)) + '</span>'
+        );
+        previewHtml += '</div>';
+        previewHtml += '<div class="helper-note" style="margin-top: 16px;">完了条件: ' + escapeHtml(orFallback(operations.completionRule)) + '</div>';
+
+        dom.previewRendered.innerHTML = previewHtml;
+      }
+
+      function buildMetaChip(label, value) {
+        return '<span class="status-chip">' + escapeHtml(label) + ': ' + escapeHtml(orFallback(value)) + '</span>';
+      }
+
+      function buildPreviewCard(title, bodyHtml) {
+        return '<section class="preview-mini"><h4>' + escapeHtml(title) + '</h4><p>' + bodyHtml + '</p></section>';
+      }
+
+      function buildPreviewListCard(title, items, renderer, primaryField) {
+        var filtered = filterFilledItems(items, primaryField);
+        var html = '<section class="preview-mini"><h4>' + escapeHtml(title) + '</h4>';
+        var index;
+
+        if (filtered.length === 0) {
+          html += '<p>未設定</p>';
+          html += '</section>';
+          return html;
+        }
+
+        html += '<ul class="preview-list">';
+        for (index = 0; index < filtered.length; index += 1) {
+          html += '<li>' + renderer(filtered[index], index) + '</li>';
+        }
+        html += '</ul></section>';
+        return html;
+      }
+
+      function buildPreviewText(phase2) {
+        var operations = isPlainObject(phase2.operations) ? phase2.operations : {};
+        var lines = [];
+        var items;
+        var index;
+
+        lines.push('【フェーズ2 引き継ぎ要約】');
+        lines.push('採用方針: ' + orFallback(phase2.adoptionSummary));
+        lines.push('運用期間: ' + orFallback(operations.operationHorizon));
+        lines.push('会議時間: ' + orFallback(operations.meetingWindow));
+        lines.push('完了条件: ' + orFallback(operations.completionRule));
+        lines.push('');
+        lines.push('【担当体制】');
+        lines.push('- オーナー: ' + orFallback(operations.owner));
+        lines.push('- ファシリテーター: ' + orFallback(operations.facilitator));
+        lines.push('- 記録担当: ' + orFallback(operations.recorder));
+        lines.push('- レビュー周期: ' + orFallback(operations.reviewCycle));
+        lines.push('- 版数: ' + orFallback(operations.versionLabel));
+        lines.push('- 共有ルール: ' + orFallback(operations.shareRules));
+        lines.push('');
+        lines.push('【採用手法】');
+        items = filterFilledItems(phase2.finalAdoptions || [], 'name');
+        if (items.length === 0) {
+          lines.push('- 未設定');
+        } else {
+          for (index = 0; index < items.length; index += 1) {
+            lines.push('- ' + items[index].name + ' [' + orFallback(items[index].category) + '] ' + orFallback(items[index].usage || items[index].note));
+          }
+        }
+        lines.push('');
+        lines.push('【見送り手法】');
+        items = filterFilledItems(phase2.deferredMethods || [], 'name');
+        if (items.length === 0) {
+          lines.push('- 未設定');
+        } else {
+          for (index = 0; index < items.length; index += 1) {
+            lines.push('- ' + items[index].name + ' / 理由: ' + orFallback(items[index].reason) + ' / 代替: ' + orFallback(items[index].alternative));
+          }
+        }
+        lines.push('');
+        lines.push('【運用ステップ】');
+        items = filterFilledItems(phase2.flowSteps || [], 'title');
+        if (items.length === 0) {
+          lines.push('- 未設定');
+        } else {
+          for (index = 0; index < items.length; index += 1) {
+            lines.push(String(index + 1) + '. ' + items[index].title + ' / 狙い: ' + orFallback(items[index].objective) + ' / アウトプット: ' + orFallback(items[index].output));
+          }
+        }
+        lines.push('');
+        lines.push('【補足】');
+        lines.push('- 引き継ぎメモ: ' + orFallback(operations.handoverNotes));
+        lines.push('- 展開メモ: ' + orFallback(phase2.rolloutNotes));
+
+        return lines.join('\n');
+      }
+
+      function applyDerivedFields(phase2) {
+        var changed = false;
+        var adoptionDigest = buildAdoptionDigest(phase2.finalAdoptions || []);
+        var deferredDigest = buildSimpleDigest('deferredMethods', phase2.deferredMethods || [], 'name');
+        var flowDigest = buildSimpleDigest('flowSteps', phase2.flowSteps || [], 'title');
+
+        if (phase2.finalAdoptionsDigest !== adoptionDigest) {
+          phase2.finalAdoptionsDigest = adoptionDigest;
+          changed = true;
+        }
+        if (phase2.deferredMethodsDigest !== deferredDigest) {
+          phase2.deferredMethodsDigest = deferredDigest;
+          changed = true;
+        }
+        if (phase2.flowStepsDigest !== flowDigest) {
+          phase2.flowStepsDigest = flowDigest;
+          changed = true;
+        }
+
+        return changed;
+      }
+
+      function buildAdoptionDigest(items) {
+        var filtered = filterCompletedItems('finalAdoptions', items);
+        var parts = [];
+        var index;
+
+        for (index = 0; index < filtered.length; index += 1) {
+          parts.push(filtered[index].name + ' [' + orFallback(filtered[index].category) + ']');
+        }
+
+        return parts.join(' / ');
+      }
+
+      function buildSimpleDigest(listKey, items, primaryField) {
+        var filtered = filterCompletedItems(listKey, items);
+        var parts = [];
+        var index;
+
+        for (index = 0; index < filtered.length; index += 1) {
+          parts.push(filtered[index][primaryField]);
+        }
+
+        return parts.join(' / ');
+      }
+
+      function filterCompletedItems(listKey, items) {
+        var config = LIST_CONFIG[listKey];
+        var filtered = [];
+        var requiredFields;
+        var index;
+        var item;
+        var fieldIndex;
+
+        if (!config || !Array.isArray(items)) {
+          return filtered;
+        }
+
+        requiredFields = config.requiredFields || [config.primaryField];
+        for (index = 0; index < items.length; index += 1) {
+          item = items[index] || {};
+          for (fieldIndex = 0; fieldIndex < requiredFields.length; fieldIndex += 1) {
+            if (!isFilledText(item[requiredFields[fieldIndex]])) {
+              item = null;
+              break;
+            }
+          }
+          if (item) {
+            filtered.push(item);
+          }
+        }
+
+        return filtered;
+      }
+
+      function filterFilledItems(items, primaryField) {
+        var filtered = [];
+        var index;
+        var item;
+        var value;
+
+        if (!Array.isArray(items)) {
+          return filtered;
+        }
+
+        for (index = 0; index < items.length; index += 1) {
+          item = items[index] || {};
+          value = item[primaryField];
+          if (typeof value === 'string' && value.trim()) {
+            filtered.push(item);
+          }
+        }
+
+        return filtered;
+      }
+
+      function countCompletedItems(listKey, items) {
+        return filterCompletedItems(listKey, items).length;
+      }
+
+      function focusLastField(listKey) {
+        var container = getContainer(listKey);
+        var fields;
+
+        if (!container) {
+          return;
+        }
+
+        fields = container.querySelectorAll('[data-item]:last-child [data-field]');
+        if (fields.length > 0) {
+          fields[0].focus();
+        }
+      }
+
+      function getContainer(listKey) {
+        if (listKey === 'finalAdoptions') {
+          return dom.adoptionList;
+        }
+        if (listKey === 'deferredMethods') {
+          return dom.deferredList;
+        }
+        if (listKey === 'flowSteps') {
+          return dom.flowList;
+        }
+        return null;
+      }
+
+      function mergeObjects(base, source) {
+        var output = cloneValue(base);
+        var keys;
+        var index;
+        var key;
+
+        if (!isPlainObject(source)) {
+          return output;
+        }
+
+        keys = Object.keys(source);
+        for (index = 0; index < keys.length; index += 1) {
+          key = keys[index];
+          output[key] = source[key];
+        }
+
+        return output;
+      }
+
+      function cloneValue(value) {
+        var index;
+        var copy;
+        var keys;
+
+        if (Array.isArray(value)) {
+          copy = [];
+          for (index = 0; index < value.length; index += 1) {
+            copy.push(cloneValue(value[index]));
+          }
+          return copy;
+        }
+
+        if (isPlainObject(value)) {
+          copy = {};
+          keys = Object.keys(value);
+          for (index = 0; index < keys.length; index += 1) {
+            copy[keys[index]] = cloneValue(value[keys[index]]);
+          }
+          return copy;
+        }
+
+        return value;
+      }
+
+      function isPlainObject(value) {
+        return Object.prototype.toString.call(value) === '[object Object]';
+      }
+
+      function orFallback(value) {
+        if (isFilledText(value)) {
+          return value.trim();
+        }
+        return '未設定';
+      }
+
+      function isFilledText(value) {
+        return typeof value === 'string' && value.trim().length > 0;
+      }
+
+      function escapeHtml(value) {
+        return String(value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+    }());
+  </script>
 </body>
 </html>
