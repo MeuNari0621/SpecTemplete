@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>横断プロジェクト・ワーキング 会議用テンプレート</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --line: #d8e0ec;
+      --accent: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --good: #047857;
+      --good-soft: #d1fae5;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 260px, #eef2f7 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1280px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+
+    .hero,
+    .panel {
+      background: var(--surface);
+      border: 1px solid rgba(216, 224, 236, 0.9);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero { padding: 28px; margin-bottom: 24px; }
+    .panel { padding: 24px; margin-bottom: 24px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    h1, h2, h3 { margin: 0 0 12px; line-height: 1.3; }
+    h1 { font-size: clamp(28px, 4vw, 42px); margin-top: 14px; }
+    p { margin: 0 0 12px; color: var(--muted); }
+
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .card,
+    .field,
+    .table-wrap {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .card,
+    .field { padding: 18px; }
+
+    .field-label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e3a8a;
+      letter-spacing: 0.02em;
+    }
+
+    .placeholder,
+    .mini-box {
+      border: 1px dashed #93c5fd;
+      border-radius: 12px;
+      background: #f8fbff;
+      color: #4b5563;
+    }
+
+    .placeholder {
+      min-height: 96px;
+      padding: 14px;
+    }
+
+    .placeholder.compact { min-height: 72px; }
+    .placeholder.large { min-height: 140px; }
+    .mini-box { min-height: 56px; padding: 12px; }
+
+    .list { margin: 0; padding-left: 20px; color: var(--muted); }
+    .list li { margin-bottom: 8px; }
+
+    .table-wrap { overflow-x: auto; padding: 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      background: var(--surface);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    thead th {
+      background: #eef4ff;
+      color: #1e3a8a;
+      font-size: 13px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .note {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid #c7d2fe;
+      background: #eef2ff;
+      color: #3730a3;
+      font-size: 14px;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    @media (max-width: 960px) {
+      .container { width: min(100% - 24px, 1280px); padding-top: 24px; }
+      .hero, .panel { padding: 18px; border-radius: 16px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      table { min-width: 680px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">実用品 / 会議でそのまま使う単体テンプレート</span>
+      <h1>横断プロジェクト・ワーキング 会議用テンプレート</h1>
+      <p>フェーズ1・フェーズ2で絞り込んだ最小構成を、1回の会議でそのまま使える形にまとめたテンプレートです。議題整理、役割決定、実行化、記録を1ファイルで完結できます。</p>
+      <div class="tag-row">
+        <span class="tag">会議キャンバス</span>
+        <span class="tag">SMART</span>
+        <span class="tag">SIPOC</span>
+        <span class="tag">As-Is / To-Be</span>
+        <span class="tag">MoSCoW</span>
+        <span class="tag">RACI</span>
+        <span class="tag">WBS</span>
+        <span class="tag">DoD</span>
+        <span class="tag">Decision Log</span>
+      </div>
+      <div class="links">
+        <a href="./project-working-group-methods-phase1.html">フェーズ1を見る</a>
+        <a href="./project-working-group-methods-phase2.html">フェーズ2を見る</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>0. 会議基本情報</h2>
+      <div class="grid grid-3">
+        <div class="field">
+          <span class="field-label">会議名</span>
+          <div class="placeholder compact">例: 在庫確認業務の横断改善ワーキング</div>
+        </div>
+        <div class="field">
+          <span class="field-label">日時 / 時間枠</span>
+          <div class="placeholder compact">例: 2026/05/10 14:00-15:30</div>
+        </div>
+        <div class="field">
+          <span class="field-label">参加者</span>
+          <div class="placeholder compact">部門 / 役割 / 主要関係者</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>1. 会議キャンバス + SMART</h2>
+      <div class="grid grid-2">
+        <div class="field">
+          <span class="field-label">Agenda（今日扱う論点）</span>
+          <div class="placeholder">例: 現状の詰まり箇所、優先改善案、次回までの担当分担</div>
+        </div>
+        <div class="field">
+          <span class="field-label">Decision（今日決めること）</span>
+          <div class="placeholder">例: 今回着手する改善対象、責任者、完了条件</div>
+        </div>
+        <div class="field">
+          <span class="field-label">Action（会議後に動くこと）</span>
+          <div class="placeholder">例: 調査、試行、周知、次回確認事項</div>
+        </div>
+        <div class="field">
+          <span class="field-label">SMART 目標</span>
+          <div class="placeholder">Specific / Measurable / Achievable / Relevant / Time-bound を満たす一文を書く</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2. SIPOC + As-Is / To-Be</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Supplier</th>
+              <th>Input</th>
+              <th>Process</th>
+              <th>Output</th>
+              <th>Customer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="mini-box">入力を渡す部門・人</div></td>
+              <td><div class="mini-box">依頼・データ・材料</div></td>
+              <td><div class="mini-box">対象業務の流れ</div></td>
+              <td><div class="mini-box">成果物・通知・処理結果</div></td>
+              <td><div class="mini-box">受け手・利用者・次工程</div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid grid-2" style="margin-top: 16px;">
+        <div class="field">
+          <span class="field-label">As-Is（現状）</span>
+          <div class="placeholder large">今どうなっているか。詰まり、待ち、重複、手戻りを短く書く。</div>
+        </div>
+        <div class="field">
+          <span class="field-label">To-Be（目指す状態）</span>
+          <div class="placeholder large">どうなっていれば良いか。会議後に共通認識にしたい姿を書く。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>3. MoSCoW 優先順位付け</h2>
+      <div class="grid grid-2">
+        <div class="field">
+          <span class="field-label">Must</span>
+          <div class="placeholder">絶対に今回入れるもの</div>
+        </div>
+        <div class="field">
+          <span class="field-label">Should</span>
+          <div class="placeholder">重要だが Must ほどではないもの</div>
+        </div>
+        <div class="field">
+          <span class="field-label">Could</span>
+          <div class="placeholder">余力があれば入れるもの</div>
+        </div>
+        <div class="field">
+          <span class="field-label">Won't</span>
+          <div class="placeholder">今回はやらないもの</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>4. RACI + WBS（簡易版）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>タスク</th>
+              <th>R</th>
+              <th>A</th>
+              <th>C</th>
+              <th>I</th>
+              <th>期限</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="mini-box">タスク1</div></td>
+              <td><div class="mini-box">実行担当</div></td>
+              <td><div class="mini-box">責任者</div></td>
+              <td><div class="mini-box">相談先</div></td>
+              <td><div class="mini-box">共有先</div></td>
+              <td><div class="mini-box">yyyy/mm/dd</div></td>
+            </tr>
+            <tr>
+              <td><div class="mini-box">タスク2</div></td>
+              <td><div class="mini-box"></div></td>
+              <td><div class="mini-box"></div></td>
+              <td><div class="mini-box"></div></td>
+              <td><div class="mini-box"></div></td>
+              <td><div class="mini-box"></div></td>
+            </tr>
+            <tr>
+              <td><div class="mini-box">タスク3</div></td>
+              <td><div class="mini-box"></div></td>
+              <td><div class="mini-box"></div></td>
+              <td><div class="mini-box"></div></td>
+              <td><div class="mini-box"></div></td>
+              <td><div class="mini-box"></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>5. DoD + Decision Log</h2>
+      <div class="grid grid-2">
+        <div class="field">
+          <span class="field-label">Definition of Done（完了条件）</span>
+          <div class="placeholder large">例: 手順共有済み / 担当者合意済み / 試行1回完了 / 次回レビュー日設定済み</div>
+        </div>
+        <div class="field">
+          <span class="field-label">Decision Log（決定事項と理由）</span>
+          <div class="placeholder large">何を、なぜ、誰の合意で決めたかを残す</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>6. 補助欄（必要な場合だけ使う）</h2>
+      <div class="grid grid-3">
+        <div class="field">
+          <span class="field-label">カンバン</span>
+          <div class="placeholder large">To Do / Doing / Done</div>
+        </div>
+        <div class="field">
+          <span class="field-label">RAIDログ</span>
+          <div class="placeholder large">Risk / Assumption / Issue / Dependency</div>
+        </div>
+        <div class="field">
+          <span class="field-label">KPT</span>
+          <div class="placeholder large">Keep / Problem / Try</div>
+        </div>
+      </div>
+      <div class="note">初回会議では必須欄だけ使えば十分です。補助欄は継続運用や論点管理が必要になった時だけ追加してください。</div>
+    </section>
+
+    <section class="panel">
+      <h2>使い方の目安</h2>
+      <ul class="list">
+        <li>開始直後に「会議キャンバス」と「SMART」を埋める</li>
+        <li>対象範囲がズレそうなら「SIPOC」と「As-Is / To-Be」でそろえる</li>
+        <li>決めきれない時は「MoSCoW」で優先度を切る</li>
+        <li>会議終了前に必ず「RACI」「WBS」「DoD」「Decision Log」を残す</li>
+        <li>次回会議がある場合だけ「カンバン」「RAID」「KPT」を使う</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>横断プロジェクト・ワーキング向け手法選定ガイド（フェーズ1）</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --line: #d8e0ec;
+      --accent: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --good: #047857;
+      --good-soft: #d1fae5;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --low: #6b7280;
+      --low-soft: #e5e7eb;
+      --shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 260px, #eef2f7 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1440px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+
+    .hero,
+    .panel {
+      background: var(--surface);
+      border: 1px solid rgba(216, 224, 236, 0.9);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 12px;
+      line-height: 1.3;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      margin-top: 14px;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 22px;
+    }
+
+    .card {
+      padding: 18px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .panel {
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 960px;
+      background: var(--surface);
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      background: #eef4ff;
+      color: #1e3a8a;
+      font-size: 13px;
+      text-align: left;
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    tbody td {
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fbfdff;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge.good {
+      color: var(--good);
+      background: var(--good-soft);
+    }
+
+    .badge.warn {
+      color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    .badge.low {
+      color: var(--low);
+      background: var(--low-soft);
+    }
+
+    .list,
+    .question-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .question-list li {
+      margin-bottom: 12px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .step-number {
+      min-width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .note {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid #c7d2fe;
+      background: #eef2ff;
+      color: #3730a3;
+      font-size: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        width: min(100% - 24px, 1440px);
+        padding-top: 24px;
+      }
+
+      .hero,
+      .panel {
+        padding: 18px;
+        border-radius: 16px;
+      }
+
+      table {
+        min-width: 760px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">フェーズ1 / 採用候補手法の整理</span>
+      <h1>横断プロジェクト・ワーキング向け手法選定ガイド</h1>
+      <p>部門横断・非専門家混在・実務でそのまま使う前提で、手法候補を比較しやすい形に整理したページです。判断軸は「わかりやすさ」「会議で回しやすさ」「記録に残しやすさ」を重視しています。</p>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>前提</h3>
+          <p>IT・営業・企画・現場など、専門性が異なる参加者が同じ場で議論する状況を想定しています。</p>
+        </article>
+        <article class="card">
+          <h3>課題感</h3>
+          <p>進行の遅さ、議題の曖昧さ、記録不足、実行につながらない会議を改善することを目的にしています。</p>
+        </article>
+        <article class="card">
+          <h3>使いどころ</h3>
+          <p>実際のワーキングセッションで、そのまま印刷・画面共有・転記して使える実用品の土台として設計しています。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>手法一覧</h2>
+      <p>各手法の使いどころと相性を横並びで確認できる一覧です。おすすめ度は今回の前提条件での評価です。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>手法名</th>
+              <th>カテゴリ</th>
+              <th>一言説明</th>
+              <th>向いている場面</th>
+              <th>向いていない場面</th>
+              <th>他手法との競合・相性</th>
+              <th>難易度</th>
+              <th>おすすめ度</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>ICONIX プロセス</td><td>要件定義／設計</td><td>ユースケース中心で、要求から画面・設計へつなぐ軽量手法</td><td>IT要素が強く、業務要件をシステム化したい時</td><td>非IT中心の抽象議論、短時間ワーキング</td><td>ユーザーストーリー、As-Is / To-Beと相性良い。Design Thinkingとはやや文化差あり</td><td><span class="badge warn">★★★</span></td><td><span class="badge low">○</span></td></tr>
+            <tr><td>SMART 目標設定</td><td>目標設定</td><td>目標を具体・測定可能にする型</td><td>目標が曖昧で、何を達成するかブレる時</td><td>探索初期でまだ方向性自体が未整理な時</td><td>OKRと併用可。OKRより短期・実務向き</td><td><span class="badge good">★☆☆</span></td><td><span class="badge good">◎</span></td></tr>
+            <tr><td>RACI マトリクス</td><td>実行管理</td><td>誰が責任者で、誰が協力・承認するかを明確化</td><td>部門横断で役割が曖昧、依頼待ちが多い時</td><td>少人数で役割が自明なチーム</td><td>WBS、カンバン、DoDと相性良い</td><td><span class="badge good">★☆☆</span></td><td><span class="badge good">◎</span></td></tr>
+            <tr><td>As-Is / To-Be 分析</td><td>問題発見／構想</td><td>現状と目指す姿を並べてギャップを見える化</td><td>現状課題が多く、改善テーマを整理したい時</td><td>現状把握が不要な新規事業の初期探索</td><td>Gap分析、VSM、Impact Mappingと好相性</td><td><span class="badge good">★☆☆</span></td><td><span class="badge good">◎</span></td></tr>
+            <tr><td>MoSCoW 優先順位付け</td><td>要件定義／優先順位</td><td>Must / Should / Could / Won’tで優先度を決める</td><td>要望が多く、全部やれない時</td><td>数が少なく優先が自明な時</td><td>ストーリーマップ、バックログ、ロードマップと相性良い</td><td><span class="badge good">★☆☆</span></td><td><span class="badge good">◎</span></td></tr>
+            <tr><td>ユーザーストーリーマッピング</td><td>要件定義</td><td>利用者の流れに沿って必要機能や作業を並べる</td><td>サービス/業務の全体像を共有したい時</td><td>完全に内部管理だけのタスク分解</td><td>ユーザージャーニー、JTBD、MoSCoWと好相性</td><td><span class="badge warn">★★☆</span></td><td><span class="badge good">◎</span></td></tr>
+            <tr><td>WBS（作業分解構造）</td><td>実行計画</td><td>仕事を抜け漏れなく分解して担当・期限を置く</td><td>実行段階でタスクが曖昧な時</td><td>まだ何をやるか決まっていない探索初期</td><td>RACI、カンバン、ロードマップと相性良い</td><td><span class="badge warn">★★☆</span></td><td><span class="badge good">◎</span></td></tr>
+            <tr><td>KPT</td><td>ふりかえり</td><td>良かったこと・問題・次に試すことを整理</td><td>定例ふりかえり、短時間レビュー</td><td>長期学習や意味づけを深くしたい時</td><td>YWTより軽量。DoD改善にも使える</td><td><span class="badge good">★☆☆</span></td><td><span class="badge good">◎</span></td></tr>
+            <tr><td>YWT</td><td>ふりかえり</td><td>やったこと・わかったこと・次にやることを整理</td><td>学びを残したいワーキング、報告資料にも転用したい時</td><td>即改善策だけ決めたい超短時間会議</td><td>KPTより記録性が高い。併用も可</td><td><span class="badge good">★☆☆</span></td><td><span class="badge good">◎</span></td></tr>
+            <tr><td>Double Diamond</td><td>問題発見／構想</td><td>問題を広げて絞り、解決策も広げて絞る考え方</td><td>課題設定から解決策まで整理したい時</td><td>納期直前の実行管理</td><td>Design Thinking、JTBD、Journey Mapと相性良い</td><td><span class="badge warn">★★☆</span></td><td><span class="badge good">◎</span></td></tr>
+            <tr><td>Design Thinking 5段階</td><td>問題発見／設計</td><td>共感→定義→発想→試作→検証で考える</td><td>利用者理解が薄い、部門の視点がバラつく時</td><td>既に要件確定済みで運用改善中心の時</td><td>Double Diamondと近い。併用するなら役割分担が必要</td><td><span class="badge warn">★★☆</span></td><td><span class="badge low">○</span></td></tr>
+            <tr><td>JTBD</td><td>問題発見／要求整理</td><td>ユーザーが本当に片づけたい“仕事”に着目する</td><td>表面的な要望ではなく本質課題を掘りたい時</td><td>社内手続きの単純改善で深掘り不要な時</td><td>Journey Map、Impact Mappingと好相性</td><td><span class="badge warn">★★☆</span></td><td><span class="badge good">◎</span></td></tr>
+            <tr><td>バリューストリームマッピング</td><td>業務分析</td><td>業務の流れと滞留・ムダを可視化する</td><td>現場業務が遅い、引き継ぎが多い、待ちが多い時</td><td>新規構想だけで現行業務が未定の時</td><td>As-Is / To-Be、Impact Analysisと相性良い</td><td><span class="badge warn">★★☆</span></td><td><span class="badge good">◎</span></td></tr>
+            <tr><td>OKR</td><td>目標管理</td><td>野心的な目標と測定指標をセットで管理する</td><td>複数部門で成果方向を合わせたい時</td><td>現場の実務テンプレートとしては重い場合</td><td>SMARTと補完関係。日次運用はカンバン/WBS向き</td><td><span class="badge warn">★★☆</span></td><td><span class="badge low">○</span></td></tr>
+            <tr><td>Impact Mapping</td><td>要件定義／戦略接続</td><td>目的→関係者→行動→施策をつなげる</td><td>“この施策は何のためか”を明確化したい時</td><td>細かな作業管理だけしたい時</td><td>OKR、JTBD、ストーリーマップと好相性</td><td><span class="badge warn">★★☆</span></td><td><span class="badge good">◎</span></td></tr>
+            <tr><td>Event Storming</td><td>業務設計／要求整理</td><td>業務イベントを時系列で並べ、認識差を洗い出す</td><td>複雑な業務・部門間連携の整理</td><td>参加者が抽象思考に不慣れで時間が短い時</td><td>As-Is / To-Be、ICONIXと相性良い</td><td><span class="badge warn">★★★</span></td><td><span class="badge low">○</span></td></tr>
+            <tr><td>ユーザージャーニーマップ</td><td>問題発見／設計</td><td>体験の流れに沿って感情・課題・接点を整理する</td><td>顧客/現場体験の改善、接点が多いサービス</td><td>完全に内部のバックオフィス作業だけの時</td><td>JTBD、Design Thinking、Story Mappingと好相性</td><td><span class="badge warn">★★☆</span></td><td><span class="badge good">◎</span></td></tr>
+            <tr><td>リスクログ</td><td>リスク管理</td><td>想定リスクを一覧化し、対応策と担当を持つ</td><td>横断PJで抜け漏れなく不安要素を管理したい時</td><td>超小規模・短期の単純作業</td><td>FMEA、Decision Log、RAIDと相性良い</td><td><span class="badge good">★☆☆</span></td><td><span class="badge good">◎</span></td></tr>
+            <tr><td>FMEA</td><td>リスク分析</td><td>どこがどう壊れるかを原因・影響・優先度で考える</td><td>失敗影響が大きい業務・運用設計</td><td>初期の構想整理、非専門家だけの短時間会議</td><td>リスクログの深掘り用途。単独では重い</td><td><span class="badge warn">★★★</span></td><td><span class="badge warn">△</span></td></tr>
+            <tr><td>デシジョンログ</td><td>意思決定管理</td><td>何を、なぜ、その時点で決めたかを残す</td><td>後から“誰が決めた？”が起きやすい時</td><td>単発・少人数で記憶に残る程度の案件</td><td>RACI、リスクログ、ロードマップと相性良い</td><td><span class="badge good">★☆☆</span></td><td><span class="badge good">◎</span></td></tr>
+            <tr><td>Change Impact Analysis</td><td>影響分析</td><td>変更がどこに影響するかを洗い出す</td><td>既存業務・既存システムへの波及確認</td><td>新規ゼロベース構想だけの時</td><td>As-Is / To-Be、VSM、リスクログと好相性</td><td><span class="badge warn">★★☆</span></td><td><span class="badge low">○</span></td></tr>
+            <tr><td>SWOT</td><td>戦略整理</td><td>強み・弱み・機会・脅威を整理する</td><td>企画初期、外部環境も含めて整理したい時</td><td>実務要件やタスク分解の直接化には弱い</td><td>TOWSとセット。実行系手法とは距離がある</td><td><span class="badge warn">★★☆</span></td><td><span class="badge warn">△</span></td></tr>
+            <tr><td>TOWS</td><td>戦略整理</td><td>SWOTをもとに打ち手へ変換する</td><td>SWOTで終わらせず戦略案に落としたい時</td><td>現場の即実行テンプレート中心の時</td><td>SWOTより一歩実務寄り</td><td><span class="badge warn">★★☆</span></td><td><span class="badge warn">△</span></td></tr>
+            <tr><td>スプリント計画＋バックログ管理</td><td>実行管理</td><td>優先順位付きの仕事を短い周期で回す</td><td>継続改善型、複数論点を順番に片づける時</td><td>会議体だけで実装主体がない場合</td><td>MoSCoW、DoD、カンバンと相性良い</td><td><span class="badge warn">★★☆</span></td><td><span class="badge good">◎</span></td></tr>
+            <tr><td>カンバンボード</td><td>実行管理</td><td>作業状況を見える化して停滞を防ぐ</td><td>横断タスクの進捗が見えない時</td><td>長期構想の整理だけしたい時</td><td>WBS、RACI、DoDと非常に相性良い</td><td><span class="badge good">★☆☆</span></td><td><span class="badge good">◎</span></td></tr>
+            <tr><td>プロダクトロードマップ</td><td>実行計画</td><td>何をいつ頃進めるかを全体観で示す</td><td>複数ステークホルダーに道筋を共有したい時</td><td>日々の細かな管理</td><td>OKR、バックログ、WBSと相性良い</td><td><span class="badge warn">★★☆</span></td><td><span class="badge good">◎</span></td></tr>
+            <tr><td>Definition of Done（DoD）</td><td>品質管理</td><td>“完了”の条件を先に決める</td><td>アウトプットが曖昧で終わった感だけ出る時</td><td>単発アイデア出し</td><td>カンバン、スプリント、テンプレ運用と好相性</td><td><span class="badge good">★☆☆</span></td><td><span class="badge good">◎</span></td></tr>
+            <tr><td>ステークホルダーマップ</td><td>問題発見／合意形成</td><td>関係者を整理し、影響度と関与度を見える化</td><td>部門横断で利害関係者が多い時</td><td>少人数で関係者が固定の時</td><td>RACI、Impact Mappingと好相性</td><td><span class="badge good">★☆☆</span></td><td><span class="badge good">◎</span></td></tr>
+            <tr><td>SIPOC</td><td>業務整理</td><td>供給者・入力・工程・出力・顧客を1枚で整理</td><td>非専門家に業務全体を短時間で説明したい時</td><td>詳細設計や感情体験の整理</td><td>As-Is / To-Be、VSMの前段に最適</td><td><span class="badge good">★☆☆</span></td><td><span class="badge good">◎</span></td></tr>
+            <tr><td>RAIDログ</td><td>実行管理</td><td>Risk / Assumption / Issue / Dependencyを一元管理</td><td>横断PJで論点が散らばりやすい時</td><td>単純タスクだけの案件</td><td>リスクログ、Decision Log、カンバンと相性良い</td><td><span class="badge good">★☆☆</span></td><td><span class="badge good">◎</span></td></tr>
+            <tr><td>会議キャンバス（Agenda / Decision / Action）</td><td>会議運営</td><td>会議の目的・決定・宿題を1枚に残す</td><td>“会議したが何も残らない”を防ぎたい時</td><td>長期要件分析の代替としては弱い</td><td>Decision Log、RACI、カンバンと相性良い</td><td><span class="badge good">★☆☆</span></td><td><span class="badge good">◎</span></td></tr>
+            <tr><td>A3問題解決</td><td>問題解決</td><td>課題、原因、対策、実行計画を1枚で通す</td><td>現場改善や経営報告も意識した整理</td><td>体験設計や発想拡散が主目的の時</td><td>As-Is / To-Be、5 Whys、WBSと相性良い</td><td><span class="badge warn">★★☆</span></td><td><span class="badge low">○</span></td></tr>
+            <tr><td>5 Whys</td><td>原因分析</td><td>“なぜ”を重ねて根本原因を探る</td><td>表面対症療法を避けたい時</td><td>複雑な政治要因・多因子問題を単純化しすぎる場合</td><td>A3、リスク分析と相性良い</td><td><span class="badge good">★☆☆</span></td><td><span class="badge low">○</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>おすすめ採用候補（初期案）</h2>
+      <p>全部盛りではなく、問題発見から要件整理、実行、ふりかえりまでをつなぎやすい組み合わせを優先しています。</p>
+      <div class="pill-row">
+        <span class="pill">Double Diamond</span>
+        <span class="pill">As-Is / To-Be</span>
+        <span class="pill">SIPOC</span>
+        <span class="pill">JTBD または ユーザージャーニーマップ</span>
+        <span class="pill">Impact Mapping</span>
+        <span class="pill">MoSCoW</span>
+        <span class="pill">WBS</span>
+        <span class="pill">RACI</span>
+        <span class="pill">カンバンボード</span>
+        <span class="pill">Definition of Done</span>
+        <span class="pill">Decision Log</span>
+        <span class="pill">RAID / リスクログ</span>
+        <span class="pill">KPT または YWT</span>
+      </div>
+      <ul class="list" style="margin-top: 18px;">
+        <li>問題発見 → 要件整理 → 実行 → ふりかえりまで切れ目なくつながる</li>
+        <li>非専門家にも比較的説明しやすい</li>
+        <li>会議でそのまま記入しやすい</li>
+        <li>議論だけで終わることを防ぎやすい</li>
+        <li>誰が何をやるか、何が決まったかを残しやすい</li>
+      </ul>
+      <div class="note">このページはフェーズ1用です。step1-3 の完了条件は、「不要な手法」「採用する手法」「5つの質問への回答」が確定し、関係者レビューで了承されることです。続編として、採用・見送りと工程フローを整理した <code>project-working-group-methods-phase2.html</code> と、会議で直接使う <code>project-working-group-meeting-template.html</code> を追加しました。</div>
+    </section>
+
+    <section class="panel">
+      <h2>あなたへの質問</h2>
+      <p>取捨選択を絞るため、まずは以下の質問に答える前提で進めます。</p>
+      <ol class="question-list">
+        <li>
+          <strong>このテンプレートの主用途はどちらに近いですか？</strong>
+          <ul class="list">
+            <li>A. 新規企画・新サービス検討</li>
+            <li>B. 既存業務・既存サービス改善</li>
+            <li>C. 部門横断の課題解決全般</li>
+            <li>D. 上記の混合</li>
+          </ul>
+        </li>
+        <li>
+          <strong>参加者は、顧客/利用者視点の議論に慣れていますか？</strong>
+          <ul class="list">
+            <li>A. 慣れている</li>
+            <li>B. 部分的に慣れている</li>
+            <li>C. 慣れていない</li>
+          </ul>
+        </li>
+        <li>
+          <strong>テンプレートで一番解決したい痛みはどれですか？</strong>
+          <ul class="list">
+            <li>A. 何を議論すべきか分からない</li>
+            <li>B. 優先順位が決まらない</li>
+            <li>C. 誰がやるか曖昧</li>
+            <li>D. 会議後に記録や意思決定が残らない</li>
+            <li>E. 実行が続かない</li>
+            <li>F. その他</li>
+          </ul>
+        </li>
+        <li>
+          <strong>プロジェクトの進め方はどちらに近いですか？</strong>
+          <ul class="list">
+            <li>A. 数週間〜数か月で短く回す</li>
+            <li>B. 半年〜1年以上の中長期</li>
+            <li>C. 案件ごとにばらばら</li>
+          </ul>
+        </li>
+        <li>
+          <strong>HTMLテンプレートはどこまで“軽く”したいですか？</strong>
+          <ul class="list">
+            <li>A. 会議で1〜2時間で使える最小構成</li>
+            <li>B. 要件定義〜実行管理まで一通り入れたい</li>
+            <li>C. かなり網羅的でもよい</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section class="panel">
+      <h2>step1-3 完了結果</h2>
+      <p>回答内容を反映し、部門横断・非専門家混在・中長期運用でも回しやすいように、できるだけコンパクトで即効性のある構成に絞り込みました。</p>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>回答要約</h3>
+          <ul class="list">
+            <li>主用途: C. 部門横断の課題解決全般</li>
+            <li>利用者視点の議論: C. 慣れていない</li>
+            <li>最大の痛み: A. 何を議論すべきか分からない</li>
+            <li>進め方: B. 半年〜1年以上の中長期</li>
+            <li>軽さ: A. 会議で1〜2時間で使える最小構成</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>重視する方針</h3>
+          <ul class="list">
+            <li>最初に議題と到達点を明確にする</li>
+            <li>難しい用語や利用者調査前提の手法は避ける</li>
+            <li>会議後すぐに担当と次アクションへ落とす</li>
+            <li>中長期でも記録と進捗が残る形にする</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>結論</h3>
+          <p>今回は「広く考える手法」よりも、「会議で迷わず進める手法」を優先します。探索系・戦略系の重い手法は外し、最小限の実用品セットに絞ります。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>不要な手法 / 入れたい手法</h2>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>不要な手法</h3>
+          <ul class="list">
+            <li>FMEA</li>
+            <li>OKR</li>
+            <li>SWOT / TOWS</li>
+            <li>ICONIX プロセス</li>
+            <li>Event Storming</li>
+            <li>Design Thinking 5段階</li>
+            <li>JTBD</li>
+            <li>ユーザージャーニーマップ</li>
+            <li>ユーザーストーリーマッピング</li>
+            <li>Impact Mapping</li>
+            <li>バリューストリームマッピング</li>
+            <li>Change Impact Analysis</li>
+            <li>プロダクトロードマップ</li>
+            <li>スプリント計画＋バックログ管理</li>
+            <li>A3問題解決 / 5 Whys</li>
+            <li>YWT</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>入れたい手法（必須）</h3>
+          <ul class="list">
+            <li>会議キャンバス（Agenda / Decision / Action）</li>
+            <li>SMART 目標設定</li>
+            <li>SIPOC</li>
+            <li>As-Is / To-Be 分析</li>
+            <li>MoSCoW 優先順位付け</li>
+            <li>RACI マトリクス</li>
+            <li>WBS（簡易版）</li>
+            <li>Definition of Done（DoD）</li>
+            <li>デシジョンログ</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>入れたい手法（補助）</h3>
+          <ul class="list">
+            <li>カンバンボード</li>
+            <li>RAIDログ（簡易版）</li>
+            <li>KPT</li>
+          </ul>
+          <p>上の「入れたい手法（必須）」を基本セットとして会議を回し、継続管理が必要な場合だけ補助手法を追加する想定です。</p>
+        </article>
+      </div>
+      <div class="note">最小構成を優先するため、利用者理解や戦略整理の手法は今回は見送ります。まずは「何を議論するか」「何を決めたか」「次に誰が動くか」を固定することを優先します。</div>
+    </section>
+
+    <section class="panel">
+      <h2>次のステップ</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div>
+            <strong>不要な手法を整理済み</strong>
+            <p>重い分析系・戦略系・利用者理解前提の手法は今回の最小構成から外しました。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div>
+            <strong>入れたい手法を整理済み</strong>
+            <p>会議キャンバス、SMART、SIPOC、As-Is / To-Be、MoSCoW、RACI、WBS、DoD、Decision Logを中核に据えました。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div>
+            <strong>5つの質問への回答を反映済み</strong>
+            <p>部門横断・非専門家向け・中長期・最小構成・即効性重視という条件で絞り込みました。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div>
+            <strong>フェーズ2とテンプレート作成まで完了</strong>
+            <p>採用/見送りの整理、工程フロー化、最終確認まで整理し、会議で直接使う単体の実用テンプレートHTMLも追加済みです。</p>
+          </div>
+        </div>
+      </div>
+      <div class="note">続きは <code>project-working-group-methods-phase2.html</code> と <code>project-working-group-meeting-template.html</code> を参照してください。</div>
+    </section>
+  </main>
+</body>
+</html>

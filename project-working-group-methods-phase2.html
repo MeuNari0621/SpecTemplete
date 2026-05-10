@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>横断プロジェクト・ワーキング向け手法選定ガイド（フェーズ2）</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --line: #d8e0ec;
+      --accent: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --good: #047857;
+      --good-soft: #d1fae5;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --low: #6b7280;
+      --low-soft: #e5e7eb;
+      --shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 260px, #eef2f7 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1280px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+
+    .hero,
+    .panel {
+      background: var(--surface);
+      border: 1px solid rgba(216, 224, 236, 0.9);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero { padding: 28px; margin-bottom: 24px; }
+    .panel { padding: 24px; margin-bottom: 24px; }
+
+    .eyebrow,
+    .badge,
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .eyebrow {
+      padding: 6px 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }
+
+    h1, h2, h3 { margin: 0 0 12px; line-height: 1.3; }
+    h1 { font-size: clamp(28px, 4vw, 42px); margin-top: 14px; }
+    p { margin: 0 0 12px; color: var(--muted); }
+
+    .grid { display: grid; gap: 16px; }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .card {
+      padding: 18px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .list { margin: 0; padding-left: 20px; color: var(--muted); }
+    .list li { margin-bottom: 10px; }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      padding: 10px 14px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      font-size: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      background: var(--surface);
+    }
+
+    th, td {
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    thead th {
+      background: #eef4ff;
+      color: #1e3a8a;
+      font-size: 13px;
+    }
+
+    .badge.good { color: var(--good); background: var(--good-soft); padding: 4px 10px; font-size: 12px; }
+    .badge.warn { color: var(--warn); background: var(--warn-soft); padding: 4px 10px; font-size: 12px; }
+    .badge.low { color: var(--low); background: var(--low-soft); padding: 4px 10px; font-size: 12px; }
+
+    .flow {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .step-number {
+      min-width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .note {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid #c7d2fe;
+      background: #eef2ff;
+      color: #3730a3;
+      font-size: 14px;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    @media (max-width: 960px) {
+      .container { width: min(100% - 24px, 1280px); padding-top: 24px; }
+      .hero, .panel { padding: 18px; border-radius: 16px; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      table { min-width: 680px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">フェーズ2 / 採用・見送りと工程フローの固定</span>
+      <h1>横断プロジェクト・ワーキング向け手法選定ガイド</h1>
+      <p>フェーズ1で確定した条件をもとに、採用する手法・見送る手法・工程フローを固定したページです。ここで合意した内容をそのまま会議用テンプレートHTMLへ落とし込みます。</p>
+      <div class="grid grid-3" style="margin-top: 22px;">
+        <article class="card">
+          <h3>前提の再確認</h3>
+          <ul class="list">
+            <li>部門横断の課題解決全般で使う</li>
+            <li>参加者は利用者視点の議論に慣れていない</li>
+            <li>最大の痛みは「何を議論すべきか分からない」</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>運用条件</h3>
+          <ul class="list">
+            <li>半年〜1年以上の中長期運用を想定</li>
+            <li>会議で1〜2時間で使える最小構成を優先</li>
+            <li>会議後すぐに担当と次アクションへ落とす</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>ここで固定するもの</h3>
+          <ul class="list">
+            <li>採用する手法</li>
+            <li>見送る手法</li>
+            <li>会議前→会議中→会議後の進め方</li>
+          </ul>
+        </article>
+      </div>
+      <div class="links">
+        <a href="./project-working-group-methods-phase1.html">フェーズ1を見る</a>
+        <a href="./project-working-group-meeting-template.html">会議用テンプレートへ進む</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>最終採用セット</h2>
+      <p>今回は「迷わず会議を進める」ことを最優先にし、重い探索手法よりも、議題整理・優先順位・役割・記録に直結する手法を残します。</p>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>必須</h3>
+          <div class="pill-row">
+            <span class="pill">会議キャンバス</span>
+            <span class="pill">SMART</span>
+            <span class="pill">SIPOC</span>
+            <span class="pill">As-Is / To-Be</span>
+            <span class="pill">MoSCoW</span>
+            <span class="pill">RACI</span>
+            <span class="pill">WBS（簡易版）</span>
+            <span class="pill">DoD</span>
+            <span class="pill">Decision Log</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>補助</h3>
+          <div class="pill-row">
+            <span class="pill">カンバンボード</span>
+            <span class="pill">RAIDログ（簡易版）</span>
+            <span class="pill">KPT</span>
+          </div>
+          <p style="margin-top: 12px;">継続管理や定例運用が必要な場合だけ足します。初回会議では、必須セットだけでも成立するようにします。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>見送りセットと理由</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>見送る手法</th>
+              <th>主な理由</th>
+              <th>今回の代替</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Double Diamond / Design Thinking / JTBD / ユーザージャーニーマップ / ユーザーストーリーマッピング</td>
+              <td>利用者理解や探索の前提知識が必要で、非専門家混在の短時間会議には重い</td>
+              <td>会議キャンバス + SIPOC + As-Is / To-Be</td>
+            </tr>
+            <tr>
+              <td>Impact Mapping / ICONIX / Event Storming</td>
+              <td>構造化は強いが、抽象度が高く導入コストがある</td>
+              <td>SMART + MoSCoW + WBS</td>
+            </tr>
+            <tr>
+              <td>SWOT / TOWS / OKR / プロダクトロードマップ</td>
+              <td>戦略整理には有効だが、今回の主課題である会議の迷走防止には回り道になりやすい</td>
+              <td>SMART + Decision Log</td>
+            </tr>
+            <tr>
+              <td>FMEA / Change Impact Analysis / A3問題解決 / 5 Whys</td>
+              <td>分析や深掘りの負荷が高く、最小構成を優先する今回の方針に合わない</td>
+              <td>As-Is / To-Be + RAIDログ</td>
+            </tr>
+            <tr>
+              <td>スプリント計画＋バックログ管理 / YWT</td>
+              <td>継続運用では有効だが、初回導入時の必須要素ではない</td>
+              <td>カンバンボード + KPT</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>工程フロー</h2>
+      <p>1回の会議で迷わず進められ、中長期運用にもつながる流れに固定します。</p>
+      <div class="flow">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div>
+            <strong>会議前に枠を決める</strong>
+            <p>会議キャンバスで議題・決めること・持ち帰りを置き、SMARTで今回の到達点を一文にします。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div>
+            <strong>現状と対象範囲をそろえる</strong>
+            <p>SIPOCで対象範囲を合わせ、As-Is / To-Beで現状と理想の差を短く共有します。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div>
+            <strong>優先順位と役割を決める</strong>
+            <p>MoSCoWで優先度を付け、RACIで責任分担を決め、WBSで次アクションへ落とします。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div>
+            <strong>完了条件と記録を残す</strong>
+            <p>DoDで完了基準を合わせ、Decision Logに決定事項を残します。継続管理が要る案件だけカンバンやRAIDを追加します。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>工程ごとの使用手法とアウトプット</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>工程</th>
+              <th>使う手法</th>
+              <th>会議で残すアウトプット</th>
+              <th>必須/補助</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>開始5〜10分</td>
+              <td>会議キャンバス / SMART</td>
+              <td>今回の目的、決めること、時間内に終える範囲</td>
+              <td><span class="badge good">必須</span></td>
+            </tr>
+            <tr>
+              <td>論点合わせ</td>
+              <td>SIPOC / As-Is / To-Be</td>
+              <td>対象範囲、現状、目指す状態、ギャップ</td>
+              <td><span class="badge good">必須</span></td>
+            </tr>
+            <tr>
+              <td>意思決定</td>
+              <td>MoSCoW / RACI</td>
+              <td>優先順位、担当、承認者、相談先</td>
+              <td><span class="badge good">必須</span></td>
+            </tr>
+            <tr>
+              <td>実行化</td>
+              <td>WBS / DoD / Decision Log</td>
+              <td>次アクション、期限、完了条件、決定理由</td>
+              <td><span class="badge good">必須</span></td>
+            </tr>
+            <tr>
+              <td>継続管理</td>
+              <td>カンバン / RAID / KPT</td>
+              <td>進捗、論点、リスク、次回改善点</td>
+              <td><span class="badge low">補助</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>フェーズ2の最終確認</h2>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>この段階で合意すること</h3>
+          <ul class="list">
+            <li>今回のテンプレートは最小構成で始める</li>
+            <li>必須手法は9点、補助手法は3点に固定する</li>
+            <li>重い探索系・戦略系の手法は今回は入れない</li>
+            <li>会議後に担当・期限・決定理由が残ることを完了条件にする</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>次に渡す成果物</h3>
+          <ul class="list">
+            <li>会議で直接使う単体HTMLテンプレート</li>
+            <li>初回会議に必要な記入欄一式</li>
+            <li>継続運用時だけ使う補助欄</li>
+          </ul>
+        </article>
+      </div>
+      <div class="note">これでフェーズ2は完了です。次の単体HTMLは、ここで固定した工程フローと採用手法だけを載せた実用品です。</div>
+      <div class="links">
+        <a href="./project-working-group-meeting-template.html">会議用テンプレートを開く</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
